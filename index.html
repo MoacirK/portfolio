@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kauan Moacir | Desenvolvedor web e automação com IA</title>
+  <meta name="description" content="Kauan Moacir, 18 anos, desenvolvedor web e engenheiro de automação com IA. Sites, automações, chatbots e sistemas web.">
+  <meta property="og:title" content="Kauan Moacir | Desenvolvedor web e automação com IA">
+  <meta property="og:description" content="Sites, automações com IA, chatbots e sistemas web. Disponível para projetos.">
+  <meta property="og:image" content="assets/kauan-busto.webp">
+  <meta name="theme-color" content="#0E1331">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%237D8FFF'/><text x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial Black,Arial' font-weight='900' font-size='30' fill='%230E1331'>KM</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // Começa sempre no tema escuro; só muda se a pessoa já escolheu o claro antes
+    document.documentElement.dataset.theme = localStorage.getItem('tema') === 'light' ? 'light' : 'dark';
+    document.documentElement.classList.add('js');
+  </script>
+</head>
+<body>
+  <a class="pular" href="#ferramentas" data-i18n="pular">Pular para o conteúdo</a>
+
+  <!-- Painel de navegação: encolhe longe do mouse e abre quando ele se aproxima -->
+  <header class="painel" id="painel" data-aberto="true">
+    <div class="painel__corpo">
+      <a class="painel__marca" href="#topo" aria-label="Início" title="Início" data-i18n-aria="inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9v10.5h4.5v-6h4v6h4.5V9"/></svg></a>
+      <nav class="painel__links" aria-label="Seções" data-i18n-aria="secoes">
+        <a href="#ferramentas" data-i18n="nav.ferramentas">Ferramentas</a>
+        <a href="#sobre" data-i18n="nav.sobre">Sobre</a>
+        <a href="#atuacao" data-i18n="nav.atuacao">Atuação</a>
+        <a href="#projetos" data-i18n="nav.projetos">Projetos</a>
+        <a href="#servicos" data-i18n="nav.servicos">Serviços</a>
+        <a href="#contato" data-i18n="nav.contato">Contato</a>
+      </nav>
+      <div class="idioma" id="idioma" role="group" aria-label="Idioma" data-i18n-aria="idioma">
+        <button type="button" data-lang="pt" aria-label="Português" title="Português" aria-pressed="true">
+          <svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" fill="#009C3B"/><path d="M14 2.2 25.5 10 14 17.8 2.5 10Z" fill="#FFDF00"/><circle cx="14" cy="10" r="4.6" fill="#002776"/><path d="M9.6 9.1c3-.9 6.2-.5 8.8 1.1" stroke="#fff" stroke-width=".8" fill="none"/></svg>
+        </button>
+        <button type="button" data-lang="en" aria-label="English" title="English" aria-pressed="false">
+          <svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" fill="#B22234"/><path d="M0 2.3h28M0 5.4h28M0 8.5h28M0 11.6h28M0 14.7h28M0 17.8h28" stroke="#fff" stroke-width="1.55"/><rect width="12.5" height="10.8" fill="#3C3B6E"/><g fill="#fff"><circle cx="2.2" cy="2" r=".55"/><circle cx="5.2" cy="2" r=".55"/><circle cx="8.2" cy="2" r=".55"/><circle cx="11" cy="2" r=".55"/><circle cx="3.7" cy="4.2" r=".55"/><circle cx="6.7" cy="4.2" r=".55"/><circle cx="9.6" cy="4.2" r=".55"/><circle cx="2.2" cy="6.4" r=".55"/><circle cx="5.2" cy="6.4" r=".55"/><circle cx="8.2" cy="6.4" r=".55"/><circle cx="11" cy="6.4" r=".55"/><circle cx="3.7" cy="8.6" r=".55"/><circle cx="6.7" cy="8.6" r=".55"/><circle cx="9.6" cy="8.6" r=".55"/></g></svg>
+        </button>
+      </div>
+      <button class="painel__tema" id="tema" type="button" aria-label="Mudar para tema claro">
+        <svg class="ico-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        <svg class="ico-lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+      </button>
+    </div>
+    <div class="painel__progresso" aria-hidden="true"><span id="progresso"></span></div>
+  </header>
+
+  <main id="topo">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="nome">
+      <div class="hero__luz" aria-hidden="true"></div>
+      <h1 class="hero__nome" id="nome">
+        <span class="linha">Kauan</span>
+        <span class="linha">Moacir</span>
+      </h1>
+
+      <figure class="hero__foto" id="foto">
+        <img src="assets/kauan-busto.webp" width="562" height="780" alt="Kauan Moacir de terno preto, camisa clara e gravata" data-i18n-alt="foto.alt" fetchpriority="high">
+      </figure>
+
+      <div class="hero__texto">
+        <p class="hero__papel">
+          <span class="hero__prefixo" data-i18n="hero.prefixo">Atuo como</span>
+          <span class="rotativo" id="rotativo" aria-live="off">Web Developer</span><span class="cursor" aria-hidden="true"></span>
+        </p>
+        <p class="hero__intro" data-i18n="hero.intro">Crio sites, automações e soluções com inteligência artificial que funcionam de verdade, do layout ao servidor.</p>
+        <div class="hero__acoes">
+          <a class="botao botao--cheio magnetico" href="#projetos" data-i18n="hero.projetos">Ver projetos</a>
+          <a class="botao magnetico" href="#contato" data-i18n="hero.falar">Falar comigo</a>
+        </div>
+      </div>
+
+      <a class="hero__rolar" href="#ferramentas" aria-label="Rolar para Ferramentas" data-i18n-aria="hero.rolar">
+        <span></span>
+      </a>
+    </section>
+
+    <!-- FERRAMENTAS -->
+    <section class="ferramentas" id="ferramentas" aria-labelledby="t-ferr">
+      <div class="secao secao--topo">
+        <h2 class="secao__titulo revela" id="t-ferr" data-i18n="ferr.titulo">Ferramentas e linguagens</h2>
+        <p class="secao__sub revela" data-i18n="ferr.sub">Passe o mouse em uma delas para ver como eu uso.</p>
+      </div>
+
+      <div class="faixa revela" aria-label="Linguagens" data-i18n-aria="ferr.ling">
+        <ul class="faixa__trilho">
+          <li tabindex="0"><img src="assets/icons/html5.svg" alt="" width="40" height="40"><span><strong>HTML</strong><small data-i18n="f.html">Estrutura semântica e acessível</small></span></li>
+          <li tabindex="0"><img src="assets/icons/css3.svg" alt="" width="40" height="40"><span><strong>CSS</strong><small data-i18n="f.css">Layouts responsivos, temas e animações</small></span></li>
+          <li tabindex="0"><img src="assets/icons/javascript.svg" alt="" width="40" height="40"><span><strong>JavaScript</strong><small data-i18n="f.js">Interatividade e consumo de APIs</small></span></li>
+          <li tabindex="0"><img src="assets/icons/java.svg" alt="" width="40" height="40"><span><strong>Java</strong><small data-i18n="f.java">Orientação a objetos e back-end</small></span></li>
+          <li tabindex="0"><img src="assets/icons/python.svg" alt="" width="40" height="40"><span><strong>Python</strong><small data-i18n="f.python">Automações, scripts e integrações com IA</small></span></li>
+          <li tabindex="0"><img src="assets/icons/postgresql.svg" alt="" width="40" height="40"><span><strong>SQL</strong><small data-i18n="f.sql">Consultas e modelagem de bancos de dados</small></span></li>
+          <li tabindex="0"><img src="assets/icons/react.svg" alt="" width="40" height="40"><span><strong>React</strong><small data-i18n="f.react">Interfaces em componentes</small></span></li>
+          <li tabindex="0"><img class="inverte" src="assets/icons/nextjs.svg" alt="" width="40" height="40"><span><strong>Next.js</strong><small data-i18n="f.next">Aplicações completas com front e back-end</small></span></li>
+        </ul>
+      </div>
+
+      <div class="faixa faixa--reversa revela" aria-label="Ferramentas e plataformas" data-i18n-aria="ferr.plat">
+        <ul class="faixa__trilho">
+          <li tabindex="0"><img src="assets/icons/vscode.svg" alt="" width="40" height="40"><span><strong>VS Code</strong><small data-i18n="f.vscode">Meu editor do dia a dia</small></span></li>
+          <li tabindex="0"><img src="assets/icons/intellij.svg" alt="" width="40" height="40"><span><strong>IntelliJ IDEA</strong><small data-i18n="f.intellij">Projetos em Java</small></span></li>
+          <li tabindex="0"><img src="assets/icons/git.svg" alt="" width="40" height="40"><span><strong>Git</strong><small data-i18n="f.git">Versionamento de todo o código</small></span></li>
+          <li tabindex="0"><img class="inverte" src="assets/icons/github.svg" alt="" width="40" height="40"><span><strong>GitHub</strong><small data-i18n="f.github">Repositórios e código aberto</small></span></li>
+          <li tabindex="0"><img src="assets/icons/nodejs.svg" alt="" width="40" height="40"><span><strong>Node.js</strong><small data-i18n="f.node">APIs e funções serverless</small></span></li>
+          <li tabindex="0"><img src="assets/icons/n8n.svg" alt="" width="40" height="40"><span><strong>n8n</strong><small data-i18n="f.n8n">Fluxos de automação com IA</small></span></li>
+          <li tabindex="0"><img src="assets/icons/make.svg" alt="" width="40" height="40"><span><strong>Make</strong><small data-i18n="f.make">Integrações entre aplicativos</small></span></li>
+          <li tabindex="0"><svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path fill="#4285F4" d="M12 2c.4 5.3 4.7 9.6 10 10-5.3.4-9.6 4.7-10 10-.4-5.3-4.7-9.6-10-10 5.3-.4 9.6-4.7 10-10Z"/></svg><span><strong data-i18n="f.llm.n">LLMs e API do Gemini</strong><small data-i18n="f.llm">IA dentro dos meus sistemas</small></span></li>
+          <li tabindex="0"><img class="inverte" src="assets/icons/vercel.svg" alt="" width="40" height="40"><span><strong>Vercel</strong><small data-i18n="f.vercel">Publicação e domínio próprio</small></span></li>
+          <li tabindex="0"><img src="assets/icons/linux.svg" alt="" width="40" height="40"><span><strong>Linux</strong><small data-i18n="f.linux">Meu sistema de trabalho</small></span></li>
+          <li tabindex="0"><img src="assets/icons/figma.svg" alt="" width="40" height="40"><span><strong>Figma</strong><small data-i18n="f.figma">Rascunho de telas e protótipos</small></span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section class="secao sobre" id="sobre" aria-labelledby="t-sobre">
+      <h2 class="secao__titulo revela" id="t-sobre" data-i18n="sobre.titulo">Sobre mim</h2>
+      <div class="sobre__grade">
+        <div class="sobre__principal">
+          <div class="sobre__texto revela">
+            <p class="destaque" data-i18n="sobre.p1">Eu me chamo Kauan Moacir, tenho 18 anos e estou cursando Análise e Desenvolvimento de Sistemas.</p>
+            <p data-i18n="sobre.p2">Desde pequeno sempre fui interessado por tecnologia. Queria entender como os jogos, os aplicativos e os sites funcionavam por dentro, e essa curiosidade me levou a começar a programar.</p>
+            <p data-i18n="sobre.p2b">Com o tempo, a curiosidade virou profissão: hoje eu pego um problema real e construo a solução, testando cada parte até ela funcionar. Trabalho com desenvolvimento web e com automações que usam inteligência artificial para economizar tempo de pessoas e empresas.</p>
+            <p data-i18n="sobre.p4">Gosto de código organizado, de interfaces simples de usar e de aprender fazendo. Cada projeto novo é uma chance de ir mais longe.</p>
+          </div>
+
+          <h3 class="trajetoria__titulo revela" data-i18n="traj.titulo">Minha trajetória</h3>
+          <ol class="trajetoria revela">
+          <li><strong data-i18n="traj.1.t">Curiosidade</strong><span data-i18n="traj.1">Desde pequeno querendo entender como jogos, aplicativos e sites funcionavam por dentro.</span></li>
+          <li><strong data-i18n="traj.2.t">Primeiros códigos</strong><span data-i18n="traj.2">A curiosidade virou estudo: comecei a programar e a criar meus próprios projetos.</span></li>
+          <li><strong data-i18n="traj.3.t">Faculdade</strong><span data-i18n="traj.3">Entrei em Análise e Desenvolvimento de Sistemas para aprofundar a base técnica.</span></li>
+          <li><strong data-i18n="traj.4.t">Primeiro projeto com IA no ar</strong><span data-i18n="traj.4">Publiquei o Fundo Mágico, com a IA do Google Gemini, servidor próprio e domínio configurado.</span></li>
+          <li class="atual"><strong data-i18n="traj.5.t">Agora</strong><span data-i18n="traj.5">Aceitando projetos e construindo novas soluções com automação e IA.</span></li>
+          </ol>
+        </div>
+
+        <div class="sobre__lateral">
+        <div class="elevador" aria-hidden="true"><span class="elevador__cabo" id="cabo"></span></div>
+        <aside class="cartao revela" id="cartao" aria-label="Resumo" data-i18n-aria="cartao">
+          <div class="cartao__topo">
+            <img class="cartao__foto" src="assets/kauan-avatar.webp" alt="" width="320" height="320" loading="lazy">
+            <div>
+              <p class="cartao__nome">Kauan Moacir</p>
+              <p class="cartao__papel" data-i18n="cartao.papel">Desenvolvedor web e automação com IA</p>
+            </div>
+          </div>
+          <dl class="fichas">
+            <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><dt data-i18n="ficha.idade">Idade</dt><dd data-i18n="ficha.idade.v">18 anos</dd></div>
+            <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v6"/></svg><dt data-i18n="ficha.formacao">Formação</dt><dd data-i18n="ficha.formacao.v">Análise e Desenvolvimento de Sistemas (cursando)</dd></div>
+            <div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg><dt data-i18n="ficha.foco">Foco</dt><dd data-i18n="ficha.foco.v">Desenvolvimento web e automação com IA</dd></div>
+            <div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><dt data-i18n="ficha.idiomas">Idiomas</dt><dd data-i18n="ficha.idiomas.v">Português nativo e inglês intermediário</dd></div>
+            <div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><dt data-i18n="ficha.agora">Agora</dt><dd data-i18n="ficha.agora.v">Aceitando novos projetos</dd></div>
+          </dl>
+          <div class="cartao__links">
+            <a href="https://github.com/MoacirK" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="cheio" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 2.9.8.1-.6.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg></a>
+            <a href="https://www.linkedin.com/in/kauanmoacir" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.5v.01M12 17v-6.5M12 13.5c0-2 1.2-3 2.6-3s2.4 1 2.4 3V17"/></svg></a>
+            <a href="https://www.instagram.com/moacirk_/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" class="cheio"/></svg></a>
+            <a class="botao botao--cheio cartao__cta" href="#contato" data-i18n="cartao.cta">Falar comigo</a>
+          </div>
+        </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ATUAÇÃO -->
+    <section class="secao atuacao" id="atuacao" aria-labelledby="t-atua">
+      <h2 class="secao__titulo revela" id="t-atua" data-i18n="atua.titulo">Onde eu atuo e o que estou construindo</h2>
+      <p class="secao__sub revela" data-i18n="atua.sub">Desenvolvimento web unido à inteligência artificial. São as áreas em que já trabalho e que continuo aprofundando a cada projeto.</p>
+      <div class="atua revela">
+        <div class="atua__abas" role="tablist" aria-orientation="vertical" aria-label="Áreas de atuação" data-i18n-aria="atua.abas">
+          <button class="atua__aba" type="button" role="tab" id="aba-1" aria-controls="painel-1" aria-selected="true" tabindex="0">
+            <svg class="atua__glifo" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h5v5H4zM15 13h5v5h-5z"/><path d="M9 8.5h3.5a2 2 0 0 1 2 2V13"/><circle cx="17.5" cy="6.5" r="2.5"/><path d="M6.5 11v4a2 2 0 0 0 2 2H15"/></svg>
+            <span lang="en">AI Automation Engineer</span>
+          </button>
+          <button class="atua__aba" type="button" role="tab" id="aba-2" aria-controls="painel-2" aria-selected="false" tabindex="-1">
+            <svg class="atua__glifo" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v4a2 2 0 1 0 0 4v4h-4a2 2 0 1 1-4 0H3V9h4a2 2 0 1 0 0-4V3z"/><path d="M15 11h4a2 2 0 1 1 0 4h-4"/></svg>
+            <span lang="en">AI Solutions Engineer</span>
+          </button>
+          <button class="atua__aba" type="button" role="tab" id="aba-3" aria-controls="painel-3" aria-selected="false" tabindex="-1">
+            <svg class="atua__glifo" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 4.5-9 4.5-9-4.5z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></svg>
+            <span lang="en">Full Stack AI Developer</span>
+          </button>
+        </div>
+        <div class="atua__paineis luz-cursor">
+          <div class="atua__painel" role="tabpanel" id="painel-1" aria-labelledby="aba-1">
+            <svg class="atua__fundo" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h5v5H4zM15 13h5v5h-5z"/><path d="M9 8.5h3.5a2 2 0 0 1 2 2V13"/><circle cx="17.5" cy="6.5" r="2.5"/><path d="M6.5 11v4a2 2 0 0 0 2 2H15"/></svg>
+            <h3 lang="en">AI Automation Engineer</h3>
+            <p data-i18n="atua.1">Crio fluxos inteligentes que conectam APIs, WhatsApp, CRMs e bancos de dados usando modelos de linguagem, com n8n, Make ou código próprio.</p>
+            <h4 data-i18n="atua.exemplos">Na prática</h4>
+            <ul class="atua__exemplos">
+              <li data-i18n="atua.1.e1">Atendimento automático no WhatsApp</li>
+              <li data-i18n="atua.1.e2">Contatos do site indo direto para o CRM</li>
+              <li data-i18n="atua.1.e3">Relatórios que se montam sozinhos</li>
+            </ul>
+            <h4 data-i18n="atua.usa">Com o que eu faço</h4>
+            <ul class="atua__ferr"><li><img src="assets/icons/n8n.svg" alt="" width="20" height="20">n8n</li><li><img src="assets/icons/make.svg" alt="" width="20" height="20">Make</li><li><img src="assets/icons/python.svg" alt="" width="20" height="20">Python</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M12 2c.4 5.3 4.7 9.6 10 10-5.3.4-9.6 4.7-10 10-.4-5.3-4.7-9.6-10-10 5.3-.4 9.6-4.7 10-10Z"/></svg>Gemini</li></ul>
+          </div>
+          <div class="atua__painel" role="tabpanel" id="painel-2" aria-labelledby="aba-2" hidden>
+            <svg class="atua__fundo" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v4a2 2 0 1 0 0 4v4h-4a2 2 0 1 1-4 0H3V9h4a2 2 0 1 0 0-4V3z"/><path d="M15 11h4a2 2 0 1 1 0 4h-4"/></svg>
+            <h3 lang="en">AI Solutions Engineer</h3>
+            <p data-i18n="atua.2">Entendo a dor do cliente ou da empresa e construo a solução de ponta a ponta, unindo interface web, back-end e inteligência artificial.</p>
+            <h4 data-i18n="atua.exemplos">Na prática</h4>
+            <ul class="atua__exemplos">
+              <li data-i18n="atua.2.e1">Entendimento do processo do cliente</li>
+              <li data-i18n="atua.2.e2">Protótipo rápido para validar a ideia</li>
+              <li data-i18n="atua.2.e3">Solução publicada e funcionando</li>
+            </ul>
+            <h4 data-i18n="atua.usa">Com o que eu faço</h4>
+            <ul class="atua__ferr"><li><img src="assets/icons/javascript.svg" alt="" width="20" height="20">JavaScript</li><li><img src="assets/icons/nodejs.svg" alt="" width="20" height="20">Node.js</li><li><img src="assets/icons/python.svg" alt="" width="20" height="20">Python</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M12 2c.4 5.3 4.7 9.6 10 10-5.3.4-9.6 4.7-10 10-.4-5.3-4.7-9.6-10-10 5.3-.4 9.6-4.7 10-10Z"/></svg>Gemini</li><li><img class="inverte" src="assets/icons/vercel.svg" alt="" width="20" height="20">Vercel</li></ul>
+          </div>
+          <div class="atua__painel" role="tabpanel" id="painel-3" aria-labelledby="aba-3" hidden>
+            <svg class="atua__fundo" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 4.5-9 4.5-9-4.5z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></svg>
+            <h3 lang="en">Full Stack AI Developer</h3>
+            <p data-i18n="atua.3">Aplicações e sites completos com Next.js, React, Python ou Node.js em que a IA faz parte do produto: chatbots personalizados, sistemas com RAG e dashboards inteligentes.</p>
+            <h4 data-i18n="atua.exemplos">Na prática</h4>
+            <ul class="atua__exemplos">
+              <li data-i18n="atua.3.e1">Chatbot que responde com os dados da empresa</li>
+              <li data-i18n="atua.3.e2">Busca inteligente em documentos (RAG)</li>
+              <li data-i18n="atua.3.e3">Painéis com resumos feitos por IA</li>
+            </ul>
+            <h4 data-i18n="atua.usa">Com o que eu faço</h4>
+            <ul class="atua__ferr"><li><img class="inverte" src="assets/icons/nextjs.svg" alt="" width="20" height="20">Next.js</li><li><img src="assets/icons/react.svg" alt="" width="20" height="20">React</li><li><img src="assets/icons/nodejs.svg" alt="" width="20" height="20">Node.js</li><li><img src="assets/icons/python.svg" alt="" width="20" height="20">Python</li><li><img src="assets/icons/postgresql.svg" alt="" width="20" height="20">SQL</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJETOS -->
+    <section class="secao projetos" id="projetos" aria-labelledby="t-proj">
+      <h2 class="secao__titulo revela" id="t-proj" data-i18n="proj.titulo">Projetos</h2>
+      <p class="secao__sub revela" data-i18n="proj.sub">Trabalhos publicados, com código aberto no GitHub.</p>
+
+      <article class="projeto revela">
+        <a class="projeto__imagem inclina" href="https://fundomagico.moacirk.com.br/" target="_blank" rel="noopener">
+          <img src="assets/fundo-magico.webp" width="1000" height="781" alt="Tela do Fundo Mágico com um fundo de aurora aplicado à página" data-i18n-alt="fm.alt" loading="lazy">
+        </a>
+        <div class="projeto__info">
+          <h3>Fundo Mágico</h3>
+          <p data-i18n="fm.desc">Você descreve o fundo que imagina e a inteligência artificial do Google Gemini cria o HTML e o CSS. O resultado é aplicado na hora à própria página, e o código gerado fica disponível para copiar.</p>
+          <ul class="projeto__pontos">
+            <li data-i18n="fm.1">Back-end serverless na Vercel, com a chave da API protegida no servidor</li>
+            <li data-i18n="fm.2">Limite de requisições por IP e validação das respostas da IA</li>
+            <li data-i18n="fm.3">Exemplos que funcionam sem IA e 14 testes automatizados</li>
+            <li data-i18n="fm.4">Domínio próprio com HTTPS</li>
+          </ul>
+          <ul class="tags" aria-label="Tecnologias" data-i18n-aria="tecnologias">
+            <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Node.js</li><li>Gemini</li><li>Vercel</li>
+          </ul>
+          <div class="projeto__links">
+            <a class="botao botao--cheio magnetico" href="https://fundomagico.moacirk.com.br/" target="_blank" rel="noopener" data-i18n="fm.abrir">Abrir o site</a>
+            <a class="botao magnetico" href="https://github.com/MoacirK/spc-fundo-magico" target="_blank" rel="noopener" data-i18n="fm.codigo">Ver código</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="projeto projeto--invertido revela">
+        <div class="projeto__imagem projeto__imagem--mini inclina" aria-hidden="true">
+          <div class="mini">
+            <div class="mini__barra"><i></i><i></i><i></i></div>
+            <div class="mini__corpo">
+              <div class="mini__nome">Kauan<br>Moacir</div>
+              <div class="mini__foto"><img src="assets/kauan-busto.webp" alt="" loading="lazy"></div>
+            </div>
+          </div>
+        </div>
+        <div class="projeto__info">
+          <h3 data-i18n="pf.titulo">Portfólio pessoal</h3>
+          <p data-i18n="pf.desc">Este site. Feito do zero, sem frameworks, para apresentar quem eu sou, o que eu uso e o que eu já construí.</p>
+          <ul class="projeto__pontos">
+            <li data-i18n="pf.1">Tema escuro e claro, em português e em inglês</li>
+            <li data-i18n="pf.2">Menu que encolhe longe do mouse e abre quando ele se aproxima</li>
+            <li data-i18n="pf.3">Responsivo, acessível por teclado e respeita quem prefere menos animação</li>
+          </ul>
+          <ul class="tags" aria-label="Tecnologias" data-i18n-aria="tecnologias">
+            <li>HTML</li><li>CSS</li><li>JavaScript</li>
+          </ul>
+          <div class="projeto__links">
+            <a class="botao magnetico" href="#topo" data-i18n="pf.voltar">Voltar ao início</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- SERVIÇOS -->
+    <section class="secao servicos" id="servicos" aria-labelledby="t-serv">
+      <div class="servicos__topo">
+        <h2 class="secao__titulo revela" id="t-serv" data-i18n="serv.titulo">Precisa de um site, de uma automação ou de IA no seu negócio? É só me chamar.</h2>
+        <div class="servicos__chamada revela">
+          <p class="secao__sub" data-i18n="serv.sub">Atendo pessoas, pequenos negócios e empresas que querem tirar uma ideia do papel. Você fala o que precisa e eu cuido do resto, do design à publicação.</p>
+          <span class="botao-anel"><a class="botao botao--cheio botao--destaque magnetico" href="#contato"><span data-i18n="serv.cta">Pedir um orçamento</span><span class="botao--destaque__seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></span>
+        </div>
+      </div>
+
+      <ul class="servicos__grade">
+        <li class="servico revela luz-cursor">
+          <svg class="servico__icone" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M3 8h18"/></svg>
+          <h3 data-i18n="serv.1.t">Sites e landing pages</h3>
+          <p data-i18n="serv.1">Páginas rápidas, bonitas no celular e prontas para aparecer no Google.</p>
+          <ul class="servico__inclui">
+              <li data-i18n="serv.1.i1">Layout responsivo para celular e computador</li>
+              <li data-i18n="serv.1.i2">Otimização para buscadores (SEO)</li>
+              <li data-i18n="serv.1.i3">Publicação com domínio próprio e HTTPS</li>
+          </ul>
+          <p class="servico__ideal"><span data-i18n="serv.ideal">Ideal para</span> <strong data-i18n="serv.1.ideal">Profissionais autônomos, lojas e eventos</strong></p>
+        </li>
+        <li class="servico revela luz-cursor">
+          <svg class="servico__icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h5v5H4zM15 13h5v5h-5z"/><path d="M9 8.5h3.5a2 2 0 0 1 2 2V13"/><path d="M6.5 11v4a2 2 0 0 0 2 2H15"/></svg>
+          <h3 data-i18n="serv.2.t">Automações com IA</h3>
+          <p data-i18n="serv.2">Fluxos que fazem por você as tarefas repetitivas e deixam os dados sempre organizados.</p>
+          <ul class="servico__inclui">
+              <li data-i18n="serv.2.i1">Mensagens automáticas no WhatsApp</li>
+              <li data-i18n="serv.2.i2">Dados indo sozinhos para planilhas e CRMs</li>
+              <li data-i18n="serv.2.i3">Resumos e relatórios gerados por IA</li>
+          </ul>
+          <p class="servico__ideal"><span data-i18n="serv.ideal">Ideal para</span> <strong data-i18n="serv.2.ideal">Negócios que perdem tempo com tarefas manuais</strong></p>
+        </li>
+        <li class="servico revela luz-cursor">
+          <svg class="servico__icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c.3 4 3 6.7 7 7-4 .3-6.7 3-7 7-.3-4-3-6.7-7-7 4-.3 6.7-3 7-7Z"/><path d="M19 15c.1 1.6 1.4 2.9 3 3-1.6.1-2.9 1.4-3 3-.1-1.6-1.4-2.9-3-3 1.6-.1 2.9-1.4 3-3Z"/></svg>
+          <h3 data-i18n="serv.3.t">Integração com IA</h3>
+          <p data-i18n="serv.3">Coloco inteligência artificial dentro do seu site ou sistema, de forma segura e com custo sob controle.</p>
+          <ul class="servico__inclui">
+              <li data-i18n="serv.3.i1">Geração de textos, resumos e respostas</li>
+              <li data-i18n="serv.3.i2">Chave da API protegida no servidor</li>
+              <li data-i18n="serv.3.i3">Validação das respostas e limite de uso</li>
+          </ul>
+          <p class="servico__ideal"><span data-i18n="serv.ideal">Ideal para</span> <strong data-i18n="serv.3.ideal">Quem já tem um site ou sistema e quer ir além</strong></p>
+        </li>
+        <li class="servico revela luz-cursor">
+          <svg class="servico__icone" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+          <h3 data-i18n="serv.4.t">Sistemas web</h3>
+          <p data-i18n="serv.4">Painéis, cadastros e ferramentas internas sob medida para o seu processo.</p>
+          <ul class="servico__inclui">
+              <li data-i18n="serv.4.i1">Telas de cadastro e painéis de controle</li>
+              <li data-i18n="serv.4.i2">Acesso por login e permissões por perfil</li>
+              <li data-i18n="serv.4.i3">Banco de dados organizado e seguro</li>
+          </ul>
+          <p class="servico__ideal"><span data-i18n="serv.ideal">Ideal para</span> <strong data-i18n="serv.4.ideal">Empresas que ainda controlam tudo em planilhas</strong></p>
+        </li>
+      </ul>
+
+      <h3 class="etapas__titulo revela" data-i18n="etapas">Como funciona</h3>
+      <ol class="etapas revela">
+        <li><strong data-i18n="et.1.t">Conversa</strong><span data-i18n="et.1">Você me conta a ideia e o que precisa.</span></li>
+        <li><strong data-i18n="et.2.t">Proposta</strong><span data-i18n="et.2">Combinamos escopo, prazo e valor.</span></li>
+        <li><strong data-i18n="et.3.t">Desenvolvimento</strong><span data-i18n="et.3">Mostro o andamento e ajusto com você.</span></li>
+        <li><strong data-i18n="et.4.t">Entrega</strong><span data-i18n="et.4">Publico no ar e explico como usar.</span></li>
+      </ol>
+    </section>
+
+    <!-- CONTATO -->
+    <section class="secao contato" id="contato" aria-labelledby="t-cont">
+      <h2 class="secao__titulo revela" id="t-cont" data-i18n="cont.titulo">Vamos conversar</h2>
+      <p class="secao__sub revela" data-i18n="cont.sub">Me mande uma mensagem por qualquer um destes canais. Respondo rápido.</p>
+      <ul class="redes">
+        <li class="revela">
+          <a class="luz-cursor" href="https://www.instagram.com/moacirk_/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" class="cheio"/></svg>
+            <span><strong>Instagram</strong><small>@moacirk_</small></span>
+            <svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+        </li>
+        <li class="revela">
+          <a class="luz-cursor" href="https://github.com/MoacirK" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="cheio" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 2.9.8.1-.6.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg>
+            <span><strong>GitHub</strong><small>MoacirK</small></span>
+            <svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+        </li>
+        <li class="revela">
+          <a class="luz-cursor" href="https://www.linkedin.com/in/kauanmoacir" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.5v.01M12 17v-6.5M12 13.5c0-2 1.2-3 2.6-3s2.4 1 2.4 3V17"/></svg>
+            <span><strong>LinkedIn</strong><small>kauanmoacir</small></span>
+            <svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>© <span id="ano">2026</span> Kauan Moacir</p>
+    <a href="#topo" data-i18n="rodape.topo">Voltar ao topo</a>
+  </footer>
+
+  <script src="i18n.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
