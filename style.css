@@ -362,7 +362,7 @@ p { margin: 0; }
 
 .fichas { margin: 0; display: grid; }
 .fichas div {
-  display: grid; grid-template-columns: 1.25rem 5.5rem 1fr; gap: .8rem; align-items: start;
+  display: grid; grid-template-columns: 1.25rem 6rem 1fr; gap: .8rem; align-items: start;
   padding: .85rem 0; border-top: 1px solid var(--linha);
 }
 .fichas svg { width: 1.25rem; height: 1.25rem; translate: 0 .1rem; fill: none; stroke: var(--acento-txt); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -784,7 +784,7 @@ a.projeto__imagem:hover img, a.projeto__imagem:hover video { transform: scale(1.
   .painel__links a { padding: .45rem .6rem; font-size: .9rem; }
   .painel[data-aberto="true"] .painel__status { display: none; }
 
-  .fichas div { grid-template-columns: 1.25rem 5rem 1fr; }
+  .fichas div { grid-template-columns: 1.25rem 5.9rem 1fr; gap: .65rem; }
 }
 
 /* Em telas de toque, a descrição das ferramentas aparece sempre */
@@ -910,6 +910,8 @@ body.trocando main, body.trocando .rodape { opacity: .25; }
 .fichas > div:nth-child(3) { transition-delay: .24s !important; }
 .fichas > div:nth-child(4) { transition-delay: .36s !important; }
 .fichas > div:nth-child(5) { transition-delay: .48s !important; }
+.fichas > div:nth-child(6) { transition-delay: .6s !important; }
+.fichas > div:nth-child(7) { transition-delay: .72s !important; }
 
 /* Topo some suavemente ao rolar (parallax) */
 .hero__nome, .hero__texto { will-change: transform; }
