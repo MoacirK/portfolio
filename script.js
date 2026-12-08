@@ -3,14 +3,26 @@ const menosMovimento = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const temMouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
 // ---------- Faixas de ferramentas: duplica os itens para o movimento não ter fim ----------
+// Cada metade do trilho precisa ser mais larga que a tela; senão, em telas largas,
+// sobra um buraco no fim da faixa antes do movimento recomeçar.
 if (!menosMovimento) {
+  const larguraAlvo = Math.max(innerWidth, screen.width || 0) * 1.15;
   document.querySelectorAll('.faixa__trilho').forEach((trilho) => {
-    [...trilho.children].forEach((item) => {
-      const copia = item.cloneNode(true);
-      copia.setAttribute('aria-hidden', 'true');
-      copia.removeAttribute('tabindex');
-      trilho.appendChild(copia);
-    });
+    const itens = [...trilho.children];
+    const vao = parseFloat(getComputedStyle(trilho).columnGap) || 0;
+    const conjunto = trilho.scrollWidth + vao;
+    const vezes = Math.max(1, Math.ceil(larguraAlvo / conjunto)); // conjuntos por metade
+    for (let i = 1; i < vezes * 2; i++) {
+      itens.forEach((item) => {
+        const copia = item.cloneNode(true);
+        copia.setAttribute('aria-hidden', 'true');
+        copia.removeAttribute('tabindex');
+        trilho.appendChild(copia);
+      });
+    }
+    // mantém a mesma velocidade, não importa quantas cópias entraram
+    const base = parseFloat(getComputedStyle(trilho).animationDuration) || 45;
+    trilho.style.animationDuration = `${base * vezes}s`;
   });
 }
 
@@ -50,6 +62,13 @@ function aplicarIdioma(novo) {
   document.title = en ? META_EN.titulo : META_PT.titulo;
   document.querySelector('meta[name="description"]').content = en ? META_EN.descricao : META_PT.descricao;
   botoesIdioma.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === novo)));
+  // mensagem pronta do WhatsApp no idioma escolhido
+  const mensagem = en
+    ? 'Hi, Kauan! I saw your portfolio and would like a quote.'
+    : 'Olá, Kauan! Vi seu portfólio e quero pedir um orçamento.';
+  document.querySelectorAll('[data-whatsapp]').forEach((a) => {
+    a.href = `https://wa.me/5587996211083?text=${encodeURIComponent(mensagem)}`;
+  });
   aplicarTema(raiz.dataset.theme);
 }
 
@@ -416,3 +435,183 @@ function seguirLinha(lista, raioPonto, horizontalNoPc) {
 }
 seguirLinha(document.querySelector('.trajetoria'), 10, false);
 seguirLinha(document.querySelector('.etapas'), 20, true);
+
+// ---------- Fundo Mágico: "Ver detalhes" troca o texto da direita ----------
+(() => {
+  const fm = document.querySelector('.fm');
+  if (!fm) return;
+  const resumo = fm.querySelector('.fm__resumo');
+  const detalhes = fm.querySelector('.fm__detalhes');
+  const botaoVer = fm.querySelector('.fm__ver');
+  const botaoVoltar = fm.querySelector('.fm__voltar');
+  const artigo = fm.closest('.projeto');
+  const abas = [...fm.querySelectorAll('.fm__aba')];
+  const paineis = abas.map((a) => document.getElementById(a.getAttribute('aria-controls')));
+
+  function mostrar(face, focar) {
+    const aberto = face === 'detalhes';
+    fm.dataset.face = face;
+    artigo.classList.toggle('fm-aberto', aberto);
+    resumo.inert = aberto;
+    detalhes.inert = !aberto;
+    botaoVer.setAttribute('aria-expanded', String(aberto));
+    if (focar) setTimeout(() => (aberto ? botaoVoltar : botaoVer).focus({ preventScroll: true }), menosMovimento ? 0 : 350);
+  }
+
+  function selecionar(aba, focar) {
+    const n = abas.indexOf(aba);
+    abas.forEach((a, i) => {
+      const ativa = i === n;
+      a.setAttribute('aria-selected', String(ativa));
+      a.tabIndex = ativa ? 0 : -1;
+      paineis[i].classList.toggle('ativo', ativa);
+      paineis[i].inert = !ativa;
+    });
+    fm.style.setProperty('--aba', n);
+    if (focar) aba.focus();
+  }
+
+  botaoVer.addEventListener('click', () => mostrar('detalhes', true));
+  botaoVoltar.addEventListener('click', () => mostrar('resumo', true));
+  abas.forEach((aba) => {
+    aba.addEventListener('click', () => selecionar(aba));
+    aba.addEventListener('keydown', (e) => {
+      const n = abas.indexOf(aba);
+      const alvo = { ArrowRight: n + 1, ArrowLeft: n - 1, Home: 0, End: abas.length - 1 }[e.key];
+      if (alvo === undefined) return;
+      e.preventDefault();
+      selecionar(abas[(alvo + abas.length) % abas.length], true);
+    });
+  });
+  fm.addEventListener('keydown', (e) => { if (e.key === 'Escape' && fm.dataset.face === 'detalhes') mostrar('resumo', true); });
+
+  selecionar(abas[0]);
+  mostrar('resumo');
+})();
+
+// ---------- Ferramentas: as peças das faixas voam até a lista completa e voltam ----------
+(() => {
+  const secao = document.getElementById('ferramentas');
+  const botao = document.querySelector('.ferr-mais__botao');
+  const area = document.getElementById('ferr-todas');
+  if (!secao || !botao || !area) return;
+  const cards = [...area.querySelectorAll('.ferr-todas__grade li')];
+  const pecasFaixa = () => [...secao.querySelectorAll('.faixa__trilho li')];
+  const nome = (el) => el.querySelector('strong').dataset.i18n || el.querySelector('strong').textContent.trim();
+  const DURACAO = 750;
+  let ocupado = false;
+
+  // a cópia da peça mais visível na tela (as faixas têm cada ferramenta repetida)
+  function maisVisivel(lista) {
+    const meio = innerWidth / 2;
+    let melhor = null, distancia = Infinity;
+    lista.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      const d = Math.abs(r.left + r.width / 2 - meio) + (r.right < 0 || r.left > innerWidth ? 1e5 : 0);
+      if (d < distancia) { distancia = d; melhor = el; }
+    });
+    return melhor;
+  }
+  function voador(origem, r) {
+    const v = origem.cloneNode(true);
+    v.removeAttribute('style'); v.removeAttribute('tabindex');
+    v.className = 'voador';
+    v.setAttribute('aria-hidden', 'true');
+    Object.assign(v.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
+    document.body.appendChild(v);
+    return v;
+  }
+  function voar(v, de, para, atraso) {
+    return v.animate([
+      { left: de.left + 'px', top: de.top + 'px', width: de.width + 'px', height: de.height + 'px' },
+      { left: para.left + 'px', top: para.top + 'px', width: para.width + 'px', height: para.height + 'px' },
+    ], { duration: DURACAO, delay: atraso, easing: 'cubic-bezier(.65,0,.25,1)', fill: 'forwards' }).finished;
+  }
+  // posição na página (não na tela): assim a peça acompanha a rolagem durante o voo
+  const retangulo = (el) => { const r = el.getBoundingClientRect(); return { left: r.left + scrollX, top: r.top + scrollY, width: r.width, height: r.height }; };
+
+  const caixa = secao.querySelector('.faixas');
+  const alturaFaixas = () => { const h = caixa.style.height; caixa.style.height = ''; const a = caixa.scrollHeight; caixa.style.height = h; return a; };
+
+  async function abrir() {
+    // 1. congela as faixas e guarda onde cada ferramenta está
+    secao.classList.add('ferr-parada');
+    const pecas = cards.map((c) => maisVisivel(pecasFaixa().filter((p) => nome(p) === nome(c))));
+    const origens = pecas.map((p) => p && retangulo(p));
+    const voadores = cards.map((c, i) => pecas[i] && voador(pecas[i], origens[i]));
+    secao.classList.add('ferr-escondidas');
+    // 2. mede onde cada card vai ficar com a lista aberta
+    const h = caixa.offsetHeight;
+    secao.classList.add('ferr-aberta');
+    area.classList.add('aberta', 'montando');
+    botao.setAttribute('aria-expanded', 'true');
+    area.inert = false;
+    const destinos = cards.map(retangulo);
+    // 3. a área das faixas recolhe suave enquanto cada peça voa para o seu canto
+    caixa.animate([{ height: h + 'px' }, { height: '0px' }], { duration: DURACAO, easing: 'cubic-bezier(.65,0,.25,1)' });
+    await Promise.all(voadores.map((v, i) => v && voar(v, origens[i], destinos[i], i * 22)));
+    area.classList.remove('montando');
+    voadores.forEach((v) => v && v.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250, fill: 'forwards' }).finished.then(() => v.remove()));
+  }
+
+  async function fechar() {
+    // 1. guarda onde cada card está
+    const origens = cards.map(retangulo);
+    const voadores = cards.map((c, i) => voador(c, origens[i]));
+    // 2. tira a lista e mede onde cada peça fica na faixa
+    area.classList.remove('aberta');
+    secao.classList.remove('ferr-aberta');
+    botao.setAttribute('aria-expanded', 'false');
+    area.inert = true;
+    const h = alturaFaixas();
+    const destinos = cards.map((c) => {
+      const p = maisVisivel(pecasFaixa().filter((x) => nome(x) === nome(c)));
+      return p ? retangulo(p) : null;
+    });
+    // 3. a área das faixas abre suave e cada card volta para a faixa
+    caixa.animate([{ height: '0px' }, { height: h + 'px' }], { duration: DURACAO, easing: 'cubic-bezier(.65,0,.25,1)' });
+    await Promise.all(voadores.map((v, i) => destinos[i] ? voar(v, origens[i], destinos[i], i * 18) : v.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'forwards' }).finished));
+    secao.classList.remove('ferr-escondidas');
+    voadores.forEach((v) => v.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'forwards' }).finished.then(() => v.remove()));
+    // 4. voltam a andar
+    setTimeout(() => secao.classList.remove('ferr-parada'), 220);
+  }
+
+  function semAnimacao(aberto) {
+    secao.classList.toggle('ferr-aberta', aberto);
+    area.classList.toggle('aberta', aberto);
+    botao.setAttribute('aria-expanded', String(aberto));
+    area.inert = !aberto;
+  }
+
+  botao.addEventListener('click', async () => {
+    if (ocupado) return;
+    const vaiAbrir = botao.getAttribute('aria-expanded') !== 'true';
+    if (menosMovimento || !('animate' in Element.prototype)) return semAnimacao(vaiAbrir);
+    ocupado = true;
+    try { await (vaiAbrir ? abrir() : fechar()); } finally { ocupado = false; }
+  });
+  semAnimacao(false);
+})();
+
+/* Fundo Mágico: o vídeo só roda enquanto aparece na tela */
+(() => {
+  const video = document.querySelector('.fm__video');
+  if (!video) return;
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)');
+  let naTela = false;
+  const atualizar = () => {
+    if (naTela && !calmo.matches && !document.hidden) video.play().catch(() => {});
+    else video.pause();
+  };
+  new IntersectionObserver(([e]) => { naTela = e.isIntersecting; atualizar(); }, { threshold: 0.25 }).observe(video);
+  document.addEventListener('visibilitychange', atualizar);
+  calmo.addEventListener('change', atualizar);
+})();
+
+/* Setinha do topo some assim que a página é rolada */
+(() => {
+  const marcar = () => document.documentElement.classList.toggle('rolou', scrollY > 30);
+  addEventListener('scroll', marcar, { passive: true });
+  marcar();
+})();
