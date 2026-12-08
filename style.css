@@ -1645,7 +1645,7 @@ html:not(.js) .ferr-mais { display: none; }
 }
 .musica-aviso.some { opacity: 0; transform: translate(-50%, -6px); transition: opacity .35s ease, transform .35s ease; animation: none; }
 .musica-aviso::before {
-  content: ''; position: absolute; top: -5px; left: 50%; width: 10px; height: 10px;
+  content: ''; position: absolute; top: -5px; left: var(--seta, 50%); width: 10px; height: 10px;
   background: inherit; transform: translateX(-50%) rotate(45deg); border-radius: 2px;
 }
 @keyframes musica-chama {

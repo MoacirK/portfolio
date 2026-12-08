@@ -806,6 +806,8 @@ seguirLinha(document.querySelector('.etapas'), 20, true);
   }
 
   botao.addEventListener('click', () => {
+    // o toque que trouxe o clima de Natal não pode desligar logo em seguida
+    if (performance.now() - chegouEm < 1000) return;
     seguradaPelaMusica = false;
     ligada = !ligada;
     sessionStorage.setItem('neve', ligada ? 'on' : 'off');
@@ -814,6 +816,7 @@ seguirLinha(document.querySelector('.etapas'), 20, true);
   // enquanto a música espera o primeiro clique, neve e enfeites esperam junto;
   // no clique, o clima de Natal inteiro chega de uma vez
   let seguradaPelaMusica = false;
+  let chegouEm = -Infinity;
   document.addEventListener('natal:esperar', () => {
     if (!ligada) return;
     seguradaPelaMusica = true; ligada = false; atualizar();
@@ -821,6 +824,7 @@ seguirLinha(document.querySelector('.etapas'), 20, true);
   document.addEventListener('natal:chegar', () => {
     if (!seguradaPelaMusica) return;
     seguradaPelaMusica = false; ligada = true; atualizar();
+    chegouEm = performance.now();
   });
   botoesIdioma.forEach((b) => b.addEventListener('click', () => setTimeout(rotular)));
   document.addEventListener('visibilitychange', () => (document.hidden ? parar() : iniciar()));
@@ -1047,8 +1051,13 @@ seguirLinha(document.querySelector('.etapas'), 20, true);
   function posicionarAviso() {
     const r = botao.getBoundingClientRect();
     aviso.style.top = `${r.bottom + 14}px`;
+    // o balão fica dentro da tela, mas a setinha sempre aponta para o botão
+    const centro = r.left + r.width / 2;
     const meio = aviso.offsetWidth / 2 + 8;
-    aviso.style.left = `${Math.min(Math.max(r.left + r.width / 2, meio), innerWidth - meio)}px`;
+    const esquerda = Math.min(Math.max(centro, meio), innerWidth - meio);
+    aviso.style.left = `${esquerda}px`;
+    const seta = Math.min(Math.max(centro - (esquerda - aviso.offsetWidth / 2), 14), aviso.offsetWidth - 14);
+    aviso.style.setProperty('--seta', `${seta}px`);
   }
   let tempoAviso = 0;
   function esperar(sim) {
