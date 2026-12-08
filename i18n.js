@@ -164,7 +164,7 @@ const TRADUCOES_EN = {
   'serv.1.i2': 'Search engine optimization (SEO)',
   'serv.1.i3': 'Launch with a custom domain and HTTPS',
   'serv.1.ideal': 'Freelancers, shops and events',
-  'serv.2.t': 'AI automations',
+  'serv.2.t': 'Automations',
   'serv.2': 'Workflows that handle repetitive tasks for you and keep your data always organized.',
   'serv.2.i1': 'Automated WhatsApp messages',
   'serv.2.i2': 'Data flowing into spreadsheets and CRMs on its own',

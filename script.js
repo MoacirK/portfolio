@@ -111,12 +111,12 @@ aplicarIdioma(idioma);
 const rotativo = document.getElementById('rotativo');
 const CARGOS = [
   'Web Developer',
-  'AI Automation Engineer',
+  'Automation Engineer',
   'AI Solutions Engineer',
   'Full Stack AI Developer',
 ];
 if (menosMovimento) {
-  rotativo.textContent = 'Web Developer & AI Automation Engineer';
+  rotativo.textContent = 'Web Developer & Automation Engineer';
 } else {
   let i = 0;
   const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
