@@ -991,315 +991,23 @@ seguirLinha(document.querySelector('.etapas'), 20, true);
 })();
 
 /* ---------- Natal: música instrumental (Jingle Bells, domínio público) ----------
-   Tocada pelo próprio navegador, sem arquivo de áudio. Arranjo em loop (~2min30):
-   introdução com celesta e guizos → estrofe → refrão duas vezes com segunda voz e
-   glockenspiel → refrão um tom acima → final, e volta ao começo.
-   Instrumentos: celesta (melodia), glockenspiel, cordas de fundo, contrabaixo,
-   pizzicato, guizos de trenó e bateria de vassourinha, tudo numa sala com eco natural.
+   Arranjo próprio (celesta, glockenspiel, cordas, contrabaixo, guizos e vassourinha),
+   já gravado em assets/musica-natal.mp3 por ferramentas/musica-natal.js. Tocar um
+   arquivo pronto é leve até em celular fraco; gerar o som na hora fazia a música
+   travar e parar. Fica em loop.
    Tenta começar sozinha ao abrir o site. Quando o navegador bloqueia som automático,
-   começa no primeiro toque, clique ou tecla da pessoa na página. */
+   começa no primeiro toque, clique ou tecla da pessoa, junto com o clima de Natal. */
 (() => {
   if (!raiz.classList.contains('natal')) return;
   const botao = document.getElementById('musica-botao');
-  const Ctx = window.AudioContext || window.webkitAudioContext;
   if (!botao) return;
-  if (!Ctx) { botao.hidden = true; return; }
-
-  // ----- partitura -----
-  const SEMI = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
-  const freq = (nome, tom = 0) => {
-    const m = /^([A-G])(#?)(\d)$/.exec(nome);
-    const midi = 12 * (+m[3] + 1) + SEMI[m[1]] + (m[2] ? 1 : 0) + tom;
-    return 440 * 2 ** ((midi - 69) / 12);
-  };
-  const ESCALA = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
-  // a nota uma terça abaixo, dentro de dó maior (segunda voz do refrão)
-  const terca = (nome) => {
-    const i = ESCALA.indexOf(nome[0]); const o = +nome.slice(-1);
-    return ESCALA[(i + 5) % 7] + (i < 2 ? o - 1 : o);
-  };
-
-  const EV = []; // { b: batida, tipo, f: frequência ou lista, d: duração em batidas, v: volume }
-  const add = (b, tipo, f, d, v = 1) => EV.push({ b, tipo, f, d, v });
-
-  function melodia(inicio, notas, tom, { segunda = false, glock = false, v = 1 } = {}) {
-    let b = inicio;
-    notas.forEach(([n, d]) => {
-      add(b, 'celesta', freq(n, tom), d, v);
-      if (segunda) add(b, 'celesta2', freq(terca(n), tom), d, v * 0.55);
-      if (glock) add(b, 'glock', freq(n, tom + 12), d, v * 0.5);
-      b += d;
-    });
-  }
-
-  const ACORDE = {
-    C: { baixo: ['C3', 'G2'], pad: ['C4', 'E4', 'G4'], pizz: ['E4', 'G4', 'C5'] },
-    Am: { baixo: ['A2', 'E3'], pad: ['A3', 'C4', 'E4'], pizz: ['C4', 'E4', 'A4'] },
-    F: { baixo: ['F2', 'C3'], pad: ['A3', 'C4', 'F4'], pizz: ['F4', 'A4', 'C5'] },
-    G: { baixo: ['G2', 'D3'], pad: ['B3', 'D4', 'G4'], pizz: ['D4', 'G4', 'B4'] },
-    G7: { baixo: ['G2', 'D3'], pad: ['B3', 'F4', 'G4'], pizz: ['D4', 'F4', 'B4'] },
-    D7: { baixo: ['D3', 'A2'], pad: ['C4', 'F#4', 'A4'], pizz: ['F#4', 'A4', 'C5'] },
-  };
-  // estilo: quanto mais para o fim, mais cheio
-  function acompanhar(compasso, acordes, tom, estilo) {
-    acordes.forEach((nome, i) => {
-      const a = ACORDE[nome]; const b = (compasso + i) * 4;
-      const proximo = acordes[i + 1];
-      add(b, 'pad', a.pad.map((n) => freq(n, tom)), 4, estilo === 'intro' ? 0.6 : 1);
-      if (estilo !== 'intro') {
-        add(b, 'baixo', freq(a.baixo[0], tom), 1.6);
-        add(b + 2, 'baixo', freq(a.baixo[1], tom), 1.2);
-        // nota de passagem levando ao próximo acorde
-        if (proximo && proximo !== nome) add(b + 3.5, 'baixo', freq(a.baixo[1], tom) * 2 ** (-2 / 12), 0.5, 0.7);
-        add(b + 1, 'pizz', a.pizz.map((n) => freq(n, tom)), 0.5, estilo === 'refrao' ? 1 : 0.7);
-        add(b + 3, 'pizz', a.pizz.map((n) => freq(n, tom)), 0.5, estilo === 'refrao' ? 1 : 0.7);
-        add(b + 1, 'caixa', 0, 0, estilo === 'refrao' ? 1 : 0.7);
-        add(b + 3, 'caixa', 0, 0, estilo === 'refrao' ? 1 : 0.7);
-        add(b, 'bumbo', 0, 0, 1);
-        if (estilo === 'refrao') add(b + 2, 'bumbo', 0, 0, 0.8);
-      }
-      for (let k = 0; k < 8; k++) add(b + k / 2, 'guizo', 0, 0, (k % 2 ? 0.55 : 1) * (estilo === 'intro' ? 0.7 : 1));
-    });
-  }
-
-  const ESTROFE = [
-    ['G4', 1], ['E5', 1], ['D5', 1], ['C5', 1], ['G4', 3], ['G4', .5], ['G4', .5],
-    ['G4', 1], ['E5', 1], ['D5', 1], ['C5', 1], ['A4', 4],
-    ['A4', 1], ['F5', 1], ['E5', 1], ['D5', 1], ['B4', 4],
-    ['G5', 1], ['G5', 1], ['F5', 1], ['D5', 1], ['E5', 4],
-    ['G4', 1], ['E5', 1], ['D5', 1], ['C5', 1], ['G4', 4],
-    ['G4', 1], ['E5', 1], ['D5', 1], ['C5', 1], ['A4', 3], ['A4', 1],
-    ['A4', 1], ['F5', 1], ['E5', 1], ['D5', 1], ['G5', 1], ['G5', 1], ['G5', 1], ['G5', 1],
-    ['A5', 1], ['G5', 1], ['F5', 1], ['D5', 1], ['C5', 2], ['G4', 2],
-  ];
-  const SINOS = [['E5', 1], ['E5', 1], ['E5', 2], ['E5', 1], ['E5', 1], ['E5', 2], ['E5', 1], ['G5', 1], ['C5', 1.5], ['D5', .5], ['E5', 4]];
-  const DIVERSAO = [['F5', 1], ['F5', 1], ['F5', 1.5], ['F5', .5], ['F5', 1], ['E5', 1], ['E5', 1], ['E5', .5], ['E5', .5], ['E5', 1], ['D5', 1], ['D5', 1], ['E5', 1], ['D5', 2], ['G5', 2]];
-  const FIM = [['F5', 1], ['F5', 1], ['F5', 1.5], ['F5', .5], ['F5', 1], ['E5', 1], ['E5', 1], ['E5', .5], ['E5', .5], ['G5', 1], ['G5', 1], ['F5', 1], ['D5', 1], ['C5', 4]];
-  const REFRAO = [...SINOS, ...DIVERSAO, ...SINOS, ...FIM];
-  const ACORDES_ESTROFE = ['C', 'C', 'C', 'F', 'F', 'G', 'G', 'C', 'C', 'C', 'C', 'F', 'F', 'G', 'G', 'G7'];
-  const ACORDES_REFRAO = ['C', 'C', 'C', 'C', 'F', 'C', 'D7', 'G', 'C', 'C', 'C', 'C', 'F', 'C', 'G7', 'C'];
-
-  // 1) introdução: celesta em arpejos sobre C – Am – F – G
-  const ARPEJOS = { C: ['C5', 'E5', 'G5', 'C6'], Am: ['A4', 'C5', 'E5', 'A5'], F: ['F4', 'A4', 'C5', 'F5'], G: ['G4', 'B4', 'D5', 'G5'] };
-  ['C', 'Am', 'F', 'G'].forEach((nome, c) => {
-    const notas = ARPEJOS[nome];
-    for (let k = 0; k < 8; k++) add(c * 4 + k / 2, 'celesta', freq(notas[[0, 1, 2, 3, 2, 1, 2, 3][k]]), 0.5, 0.55);
-  });
-  acompanhar(0, ['C', 'Am', 'F', 'G'], 0, 'intro');
-  add(15, 'caixa', 0, 0, 0.6); add(15.5, 'caixa', 0, 0, 0.8);
-  // 2) estrofe
-  melodia(16, ESTROFE, 0);
-  acompanhar(4, ACORDES_ESTROFE, 0, 'estrofe');
-  // 3) refrão duas vezes: a segunda com segunda voz e glockenspiel
-  melodia(80, REFRAO, 0, { glock: true });
-  acompanhar(20, ACORDES_REFRAO, 0, 'refrao');
-  melodia(144, REFRAO, 0, { segunda: true, glock: true });
-  acompanhar(36, ACORDES_REFRAO, 0, 'refrao');
-  // 4) refrão um tom acima, com tudo
-  add(206, 'bumbo', 0, 0, 0.8); add(207, 'caixa', 0, 0, 0.9); add(207.5, 'caixa', 0, 0, 1);
-  melodia(208, REFRAO, 2, { segunda: true, glock: true, v: 1.05 });
-  acompanhar(52, ACORDES_REFRAO, 2, 'refrao');
-  // 5) final: "jingle all the way" devagar e um acorde que soa até sumir
-  melodia(272, [['F5', 1], ['F5', 1], ['G5', 1], ['G5', 1], ['C6', 4]], 2, { segunda: true, glock: true });
-  acompanhar(68, ['G7', 'C'], 2, 'estrofe');
-  for (let k = 0; k < 6; k++) add(280 + k / 3, 'glock', freq(['C5', 'E5', 'G5', 'C6', 'E6', 'G6'][k], 2), 2, 0.5);
-  const VOLTA = 70 * 4 + 4; // 70 compassos + 1 de respiro antes de recomeçar
-  EV.sort((a, b) => a.b - b.b);
-
-  const BATIDA = 60 / 138;
-  const BALANCO = 0.06; // colcheias levemente "suingadas"
-
-  // ----- som -----
-  // Para não travar, a música não é sintetizada ao vivo: cada trecho de 16 batidas
-  // (~7s) é "gravado" antes num contexto de áudio offline, fora da tela, e depois
-  // só reproduzido. O próximo trecho é gravado enquanto o atual toca.
-  let ctx, mestre, ruido, impulso, tocando = false, relogio = 0;
-  let inicio = null, proximo = 0, gravando = false;
-  let ac, faixas; // contexto e faixas do trecho sendo gravado
+  const audio = new Audio();
+  audio.loop = true;
+  audio.preload = 'auto';
+  audio.src = 'assets/musica-natal.mp3';
+  if (navigator.audioSession) navigator.audioSession.type = 'playback'; // iPhone: toca mesmo no modo silencioso
+  let tocando = false;
   let quer = sessionStorage.getItem('musica') !== 'off';
-
-  // onde cada trecho começa (em batidas): o primeiro é curtinho para a música começar
-  // quase na hora; os outros têm 16 batidas
-  const INICIOS = [0];
-  for (let b = 4; b < VOLTA; b += 16) INICIOS.push(b);
-  const TRECHOS = INICIOS.length;
-  const CAUDA = 3;   // segundos extras para o som e o eco terminarem
-  // batida (desde o começo) em que o trecho n começa, contando as voltas
-  const batidaDo = (n) => Math.floor(n / TRECHOS) * VOLTA + INICIOS[n % TRECHOS];
-  let primeiro = null; // o primeiro trecho, já gravado antes do clique
-
-  // buffer que serve tanto para o contexto ao vivo quanto para os de gravação
-  const novoBuffer = (canais, tamanho, taxa) => {
-    try { return new AudioBuffer({ numberOfChannels: canais, length: tamanho, sampleRate: taxa }); }
-    catch (e) { return ctx.createBuffer(canais, tamanho, taxa); }
-  };
-
-  function montar() {
-    ctx = new Ctx();
-    mestre = ctx.createGain(); mestre.gain.value = 0;
-    const comp = ctx.createDynamicsCompressor();
-    comp.threshold.value = -16; comp.ratio.value = 3; comp.attack.value = 0.01; comp.release.value = 0.2;
-    mestre.connect(comp).connect(ctx.destination);
-    const taxa = ctx.sampleRate;
-    // eco de sala: ruído que vai sumindo, em estéreo
-    impulso = novoBuffer(2, Math.floor(taxa * 2.6), taxa);
-    for (let c = 0; c < 2; c++) {
-      const d = impulso.getChannelData(c);
-      for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length) ** 3;
-    }
-    ruido = novoBuffer(1, taxa, taxa);
-    const d = ruido.getChannelData(0);
-    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-    // grava o começo da música já ao abrir a página (gravar não precisa de clique),
-    // assim o som sai no instante do clique
-    primeiro = gravar(0);
-  }
-
-  // grava o trecho k (0 a TRECHOS-1) e devolve o áudio pronto
-  function gravar(k) {
-    const b0 = INICIOS[k], b1 = INICIOS[k + 1] ?? VOLTA;
-    const taxa = ctx.sampleRate;
-    const Off = window.OfflineAudioContext || window.webkitOfflineAudioContext;
-    ac = new Off(2, Math.ceil(((b1 - b0) * BATIDA + CAUDA) * taxa), taxa);
-    const reverb = ac.createConvolver(); reverb.buffer = impulso;
-    const molhado = ac.createGain(); molhado.gain.value = 0.55;
-    reverb.connect(molhado).connect(ac.destination);
-    // cada instrumento tem sua faixa: posição no estéreo e quanto vai para a sala
-    const faixa = (pan, envio) => {
-      const g = ac.createGain();
-      const p = ac.createStereoPanner ? ac.createStereoPanner() : null;
-      if (p) { p.pan.value = pan; g.connect(p); } const saida = p || g;
-      saida.connect(ac.destination);
-      const e = ac.createGain(); e.gain.value = envio; saida.connect(e).connect(reverb);
-      return g;
-    };
-    faixas = {
-      celesta: faixa(0.05, 0.35), celesta2: faixa(-0.3, 0.4), glock: faixa(0.35, 0.45),
-      pad: faixa(0, 0.5), baixo: faixa(0, 0.06), pizz: faixa(-0.2, 0.25),
-      guizo: faixa(0.4, 0.2), bateria: faixa(0, 0.12),
-    };
-    EV.forEach((e) => {
-      if (e.b < b0 || e.b >= b1) return;
-      const fora = e.b % 1 === 0.5 ? BALANCO : 0; // contratempo levemente atrasado
-      tocarEvento(e, (e.b - b0 + fora) * BATIDA);
-    });
-    const pronto = ac.startRendering();
-    ac = null; faixas = null;
-    return pronto;
-  }
-
-  const env = (g, t, pico, ataque, fim) => {
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(pico, t + ataque);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + fim);
-  };
-  const osc = (tipo, f, t, fim, destino) => {
-    const o = ac.createOscillator(); o.type = tipo; o.frequency.value = f;
-    o.connect(destino); o.start(t); o.stop(t + fim + 0.05); return o;
-  };
-
-  // celesta: FM com brilho no ataque que vai amaciando
-  function celesta(t, f, d, v, destino) {
-    const fim = Math.max(1.1, d * BATIDA * 1.6);
-    const g = ac.createGain(); env(g, t, 0.2 * v, 0.004, fim); g.connect(destino);
-    const portadora = osc('sine', f, t, fim, g);
-    const mod = ac.createGain();
-    mod.gain.setValueAtTime(f * 1.4, t); mod.gain.exponentialRampToValueAtTime(f * 0.08, t + 0.35);
-    mod.connect(portadora.frequency);
-    osc('sine', f * 3, t, fim, mod);
-    const brilho = ac.createGain(); env(brilho, t, 0.05 * v, 0.002, 0.25); brilho.connect(destino);
-    osc('sine', f * 4, t, 0.25, brilho);
-  }
-  function glock(t, f, v) {
-    const g = ac.createGain(); env(g, t, 0.12 * v, 0.002, 1.3); g.connect(faixas.glock);
-    osc('sine', f, t, 1.3, g);
-    const p = ac.createGain(); env(p, t, 0.035 * v, 0.002, 0.4); p.connect(faixas.glock);
-    osc('sine', f * 2.76, t, 0.4, p);
-  }
-  // cordas de fundo: serras levemente desafinadas, filtradas, entrando devagar
-  function pad(t, notas, d, v) {
-    const dur = d * BATIDA;
-    const g = ac.createGain();
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.linearRampToValueAtTime(0.022 * v, t + 0.35);
-    g.gain.setValueAtTime(0.022 * v, t + dur - 0.05);
-    g.gain.linearRampToValueAtTime(0.0001, t + dur + 0.4);
-    const filtro = ac.createBiquadFilter(); filtro.type = 'lowpass'; filtro.frequency.value = 1300; filtro.Q.value = 0.4;
-    filtro.connect(g).connect(faixas.pad);
-    notas.forEach((f) => [-7, 7].forEach((c) => { osc('sawtooth', f, t, dur + 0.4, filtro).detune.value = c; }));
-  }
-  // contrabaixo dedilhado
-  function baixo(t, f, d, v) {
-    const fim = d * BATIDA * 0.95;
-    const g = ac.createGain(); env(g, t, 0.36 * v, 0.008, fim);
-    const filtro = ac.createBiquadFilter(); filtro.type = 'lowpass';
-    filtro.frequency.setValueAtTime(1100, t); filtro.frequency.exponentialRampToValueAtTime(380, t + 0.25);
-    filtro.connect(g).connect(faixas.baixo);
-    osc('triangle', f, t, fim, filtro); osc('sine', f / 2, t, fim, filtro);
-  }
-  function pizz(t, notas, v) {
-    const g = ac.createGain(); env(g, t, 0.05 * v, 0.004, 0.22);
-    const filtro = ac.createBiquadFilter(); filtro.type = 'lowpass'; filtro.frequency.value = 2600;
-    filtro.connect(g).connect(faixas.pizz);
-    notas.forEach((f) => osc('triangle', f, t, 0.22, filtro));
-  }
-  function barulho(t, dur, filtros, pico, decai, destino) {
-    const s = ac.createBufferSource(); s.buffer = ruido;
-    let no = s;
-    filtros.forEach(([tipo, f, q]) => { const b = ac.createBiquadFilter(); b.type = tipo; b.frequency.value = f; b.Q.value = q; no.connect(b); no = b; });
-    const g = ac.createGain(); env(g, t, pico, 0.002, decai);
-    no.connect(g).connect(destino);
-    s.start(t, Math.random() * 0.8); s.stop(t + dur);
-  }
-  // guizos de trenó: três batidinhas metálicas quase juntas
-  function guizo(t, v) {
-    for (let k = 0; k < 3; k++) barulho(t + k * 0.011, 0.1, [['highpass', 6500, 0.7], ['bandpass', 9800, 1.4]], 0.09 * v * (1 - k * 0.25), 0.07, faixas.guizo);
-  }
-  function bumbo(t, v) {
-    const g = ac.createGain(); env(g, t, 0.5 * v, 0.003, 0.32); g.connect(faixas.bateria);
-    const o = osc('sine', 120, t, 0.32, g);
-    o.frequency.setValueAtTime(120, t); o.frequency.exponentialRampToValueAtTime(45, t + 0.12);
-  }
-  // caixa com vassourinha
-  function caixa(t, v) {
-    barulho(t, 0.2, [['bandpass', 2200, 0.6]], 0.11 * v, 0.17, faixas.bateria);
-  }
-
-  function tocarEvento(e, t) {
-    switch (e.tipo) {
-      case 'celesta': return celesta(t, e.f, e.d, e.v, faixas.celesta);
-      case 'celesta2': return celesta(t, e.f, e.d, e.v, faixas.celesta2);
-      case 'glock': return glock(t, e.f, e.v);
-      case 'pad': return pad(t, e.f, e.d, e.v);
-      case 'baixo': return baixo(t, e.f, e.d, e.v);
-      case 'pizz': return pizz(t, e.f, e.v);
-      case 'guizo': return guizo(t, e.v);
-      case 'bumbo': return bumbo(t, e.v);
-      case 'caixa': return caixa(t, e.v);
-    }
-  }
-
-  // mantém o próximo trecho gravado e na fila, um pouco antes da hora de tocar
-  function agendar() {
-    if (gravando) return;
-    if (inicio !== null && inicio + batidaDo(proximo) * BATIDA - ctx.currentTime > 5) return;
-    gravando = true;
-    const n = proximo;
-    const pedido = n === 0 && primeiro ? primeiro : gravar(n % TRECHOS);
-    if (n === 0) primeiro = null;
-    pedido.then((audio) => {
-      gravando = false;
-      if (inicio === null) inicio = ctx.currentTime + 0.05; // primeiro trecho: começa já
-      const t = inicio + batidaDo(n) * BATIDA;
-      const agora = ctx.currentTime;
-      const fonte = ctx.createBufferSource();
-      fonte.buffer = audio;
-      fonte.connect(mestre);
-      if (t >= agora) fonte.start(t);
-      else if (agora - t < audio.duration) fonte.start(agora, agora - t);
-      proximo = n + 1;
-    }, () => { gravando = false; });
-  }
 
   function rotular() {
     const en = idioma === 'en';
@@ -1348,34 +1056,20 @@ seguirLinha(document.querySelector('.etapas'), 20, true);
     tempoAviso = setTimeout(() => esperar(false), 7000);
   }
 
-  // pede para o navegador liberar o som. Quando ele bloqueia, essa promessa pode
-  // ficar esperando para sempre, então não espera mais que meio segundo
-  async function liberar() {
-    if (!ctx) montar();
-    if (navigator.audioSession) navigator.audioSession.type = 'playback'; // iPhone: toca mesmo no modo silencioso
-    const pedido = ctx.resume().catch(() => {});
-    if (ctx.state !== 'running') await Promise.race([pedido, new Promise((r) => setTimeout(r, 500))]);
-    return ctx.state === 'running';
-  }
-  async function tocar() {
-    if (!(await liberar()) || document.hidden) return false;
-    // depois de uma pausa, continua de onde parou (o relógio do som fica congelado na pausa)
-    if (!relogio) { relogio = setInterval(agendar, 250); agendar(); }
-    mestre.gain.cancelScheduledValues(ctx.currentTime);
-    mestre.gain.setTargetAtTime(0.5, ctx.currentTime, 0.06);
-    tocando = true; rotular(); esperar(false);
-    return true;
+  // play() tem que ser chamado no mesmo instante do clique (sem esperar nada antes),
+  // senão o navegador não reconhece o gesto e bloqueia o som
+  function tocar() {
+    if (document.hidden) return Promise.resolve(false);
+    let pedido;
+    try { pedido = audio.play(); } catch (e) { return Promise.resolve(false); }
+    return Promise.resolve(pedido).then(() => {
+      tocando = true; rotular(); esperar(false);
+      return true;
+    }, () => false);
   }
   function pausar() {
     tocando = false; rotular(); esperar(false);
-    if (!ctx) return;
-    mestre.gain.cancelScheduledValues(ctx.currentTime);
-    mestre.gain.setTargetAtTime(0, ctx.currentTime, 0.12);
-    setTimeout(() => {
-      if (tocando) return;
-      clearInterval(relogio); relogio = 0;
-      ctx.suspend();
-    }, 500);
+    audio.pause(); // ao tocar de novo, continua de onde parou
   }
 
   botao.addEventListener('click', () => {
@@ -1398,7 +1092,7 @@ seguirLinha(document.querySelector('.etapas'), 20, true);
   if (quer) {
     // quase sempre o navegador bloqueia o som antes do primeiro clique: já começa
     // segurando neve e enfeites, para não piscarem na tela e sumirem em seguida
-    const politica = navigator.getAutoplayPolicy ? navigator.getAutoplayPolicy('audiocontext') : '';
+    const politica = navigator.getAutoplayPolicy ? navigator.getAutoplayPolicy('mediaelement') : '';
     const ativo = navigator.userActivation ? navigator.userActivation.hasBeenActive : false;
     if (politica !== 'allowed' && !ativo) document.dispatchEvent(new Event('natal:esperar'));
     // escuta os gestos desde já, para não perder um toque rápido logo ao abrir
@@ -1416,8 +1110,8 @@ seguirLinha(document.querySelector('.etapas'), 20, true);
   botoesIdioma.forEach((b) => b.addEventListener('click', () => setTimeout(rotular)));
   // aba escondida: silencia e volta quando a pessoa retorna
   document.addEventListener('visibilitychange', () => {
-    if (!ctx || !tocando) return;
-    if (document.hidden) ctx.suspend(); else ctx.resume();
+    if (!tocando) return;
+    if (document.hidden) audio.pause(); else audio.play().catch(() => {});
   });
   rotular();
 })();

@@ -1246,6 +1246,7 @@ html:not(.js) .ferr-mais { display: none; }
 .ambiente i {
   position: absolute; display: block;
   width: 70vmax; height: 70vmax; border-radius: 50%;
+  will-change: transform; /* cada luz vira uma camada: mover não custa redesenhar */
 }
 .ambiente i:nth-child(1) {
   top: -30vmax; left: -20vmax;
@@ -1271,8 +1272,8 @@ html:not(.js) .ferr-mais { display: none; }
   .ambiente i:nth-child(3) { display: none; }
   .ambiente i { animation-duration: 60s; }
 }
-/* aparelhos fracos: luzes paradas e faixas sem a máscara das bordas */
-.leve .ambiente i { animation: none; }
+/* aparelhos fracos: duas luzes em vez de três, e faixas sem a máscara das bordas */
+.leve .ambiente i:nth-child(3) { display: none; }
 .leve .faixa { -webkit-mask-image: none; mask-image: none; }
 /* animações que não aparecem na tela ficam pausadas */
 .fora .faixa__trilho, .fora .em-breve__relogio line { animation-play-state: paused; }
@@ -1441,7 +1442,7 @@ html:not(.js) .ferr-mais { display: none; }
 }
 .pisca__fio { position: absolute; left: 0; top: 0; width: 100%; height: 20px; overflow: visible; }
 .pisca__fio path { fill: none; stroke: color-mix(in srgb, var(--tinta) 40%, transparent); stroke-width: 1.4; vector-effect: non-scaling-stroke; }
-.pisca__grupo { position: absolute; inset: 0; animation: pisca-acende 1.8s ease-in-out infinite alternate; }
+.pisca__grupo { position: absolute; inset: 0; will-change: opacity; animation: pisca-acende 1.8s ease-in-out infinite alternate; }
 .pisca__grupo--1 { animation-delay: -.6s; }
 .pisca__grupo--2 { animation-delay: -1.2s; }
 .pisca i {
@@ -1455,8 +1456,9 @@ html:not(.js) .ferr-mais { display: none; }
   background: color-mix(in srgb, var(--tinta) 55%, #2A3A30);
 }
 @keyframes pisca-acende { 0%, 35% { opacity: 1; } 65%, 100% { opacity: .22; } }
-.pisca.parado .pisca__grupo, .leve .pisca__grupo { animation-play-state: paused; }
-.leve .pisca__grupo { animation: none; }
+.pisca.parado .pisca__grupo { animation-play-state: paused; }
+/* aparelhos fracos: as luzes piscam em degraus (acende/apaga), com bem menos quadros */
+.leve .pisca__grupo { animation-timing-function: steps(2, jump-none); animation-duration: 1.4s; }
 
 /* bolas de Natal penduradas no topo */
 .enfeites { position: absolute; left: 0; right: 0; top: 0; height: 0; z-index: 1; pointer-events: none; }
