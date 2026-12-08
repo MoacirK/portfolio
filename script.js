@@ -1,6 +1,9 @@
 const raiz = document.documentElement;
 const menosMovimento = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const temMouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
+// Aparelho fraco (poucos núcleos ou pouca memória): usa a versão mais leve das animações
+const aparelhoFraco = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
+if (aparelhoFraco) document.documentElement.classList.add('leve');
 
 // ---------- Faixas de ferramentas: duplica os itens para o movimento não ter fim ----------
 // Cada metade do trilho precisa ser mais larga que a tela; senão, em telas largas,
@@ -204,7 +207,10 @@ function atualizarProgresso() {
   const total = document.documentElement.scrollHeight - innerHeight;
   barra.style.transform = `scaleX(${total > 0 ? scrollY / total : 0})`;
 }
-addEventListener('scroll', atualizarProgresso, { passive: true });
+let pedidoProgresso = 0;
+addEventListener('scroll', () => {
+  if (!pedidoProgresso) pedidoProgresso = requestAnimationFrame(() => { pedidoProgresso = 0; atualizarProgresso(); });
+}, { passive: true });
 atualizarProgresso();
 
 const links = [...document.querySelectorAll('.painel__links a')];
@@ -250,7 +256,14 @@ if (temMouse && !menosMovimento) {
   const luz = document.querySelector('.hero__luz');
   let dentro = false;
   // Escuta a página toda (não só o bloco central), para a luz seguir o mouse até as laterais da tela
+  let ultimoMouse = null, pedidoMouse = 0;
   document.addEventListener('mousemove', (e) => {
+    ultimoMouse = e;
+    if (!pedidoMouse) pedidoMouse = requestAnimationFrame(moverHero);
+  }, { passive: true });
+  function moverHero() {
+    pedidoMouse = 0;
+    const e = ultimoMouse;
     const r = hero.getBoundingClientRect();
     if (e.clientY < r.top || e.clientY > r.bottom) {
       if (dentro) {
@@ -272,7 +285,7 @@ if (temMouse && !menosMovimento) {
     luz.style.setProperty('--lx', `${e.clientX - rl.left}px`);
     luz.style.setProperty('--ly', `${e.clientY - rl.top}px`);
     luz.style.opacity = '1';
-  });
+  }
   document.addEventListener('mouseleave', () => { luz.style.opacity = '0'; dentro = false; });
 
   // Botões magnéticos
@@ -467,7 +480,6 @@ seguirLinha(document.querySelector('.etapas'), 20, true);
       paineis[i].classList.toggle('ativo', ativa);
       paineis[i].inert = !ativa;
     });
-    fm.style.setProperty('--aba', n);
     if (focar) aba.focus();
   }
 
@@ -614,4 +626,12 @@ seguirLinha(document.querySelector('.etapas'), 20, true);
   const marcar = () => document.documentElement.classList.toggle('rolou', scrollY > 30);
   addEventListener('scroll', marcar, { passive: true });
   marcar();
+})();
+
+/* Pausa as animações contínuas quando a parte delas não está na tela */
+(() => {
+  const obs = new IntersectionObserver((entradas) => {
+    entradas.forEach((e) => e.target.classList.toggle('fora', !e.isIntersecting));
+  }, { rootMargin: '100px 0px' });
+  document.querySelectorAll('.ferramentas, .em-breve').forEach((el) => obs.observe(el));
 })();
