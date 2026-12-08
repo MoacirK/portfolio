@@ -252,6 +252,49 @@ p { margin: 0; }
   .hero__nome .linha:nth-child(2) { animation-delay: .12s; }
   .hero__texto { animation: aparece .8s .5s ease both; }
 }
+
+/* Entrada: o nome é digitado no centro e voa para o lugar (ver script.js) */
+.com-entrada body > :not(.entrada, .ambiente) { transition: opacity .9s .15s ease; }
+.entrando body > :not(.entrada, .ambiente) { opacity: 0; }
+.entrando body { overflow: hidden; }
+.entrando .enfeites { display: none; }
+/* a foto e o texto do topo esperam a entrada terminar para animar */
+.entrando .hero__foto img, .entrando .hero__foto::before, .entrando .hero__texto { animation-play-state: paused; }
+/* o nome de verdade fica escondido enquanto o "voador" está na tela */
+:is(.entrando, .nome-voando) .hero__nome { visibility: hidden; }
+:is(.entrando, .nome-voando) :is(.gorro-nome, .meia) { display: none; }
+.com-entrada .hero__nome .linha { animation: none; }
+
+.entrada { position: fixed; inset: 0; z-index: 200; cursor: pointer; }
+.entrada__nome {
+  position: absolute; top: 0; left: 0; margin: 0;
+  color: var(--tinta);
+  white-space: nowrap;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+.entrada__nome--2 { color: transparent; -webkit-text-stroke: 2px var(--tinta); }
+/* cada letra surge desfocada e sobe um pouquinho */
+.entrada__nome .letra {
+  display: inline-block;
+  opacity: 0; transform: translateY(.14em) scale(.96); filter: blur(10px);
+  transition: opacity .32s ease, transform .45s cubic-bezier(.2,.9,.25,1.15), filter .4s ease;
+}
+.entrada__nome .letra.on { opacity: 1; transform: none; filter: blur(0); }
+/* cursor de digitação */
+.entrada__cursor {
+  display: inline-block; vertical-align: baseline;
+  width: .055em; height: .72em; margin: 0 -.055em 0 .04em;
+  border-radius: .02em;
+  background: var(--acento);
+  box-shadow: 0 0 .25em color-mix(in srgb, var(--acento) 70%, transparent);
+  animation: cursor-pisca 1s steps(1) infinite;
+  transition: opacity .3s ease;
+}
+.entrada__cursor.digitando { animation: none; }
+.entrada__cursor.some { opacity: 0; }
+@keyframes cursor-pisca { 50% { opacity: 0; } }
+
 @keyframes sobe { from { transform: translateY(10%); opacity: 0; } }
 @keyframes nome { from { transform: translateY(40%); opacity: 0; } }
 @keyframes aparece { from { opacity: 0; } }
@@ -1287,3 +1330,213 @@ html:not(.js) .ferr-mais { display: none; }
 [data-theme="light"] .atua__sombra { background: linear-gradient(90deg, rgba(16, 26, 51, .05), rgba(16, 26, 51, .35)); }
 [data-theme="light"] .atua__face--verso .atua__sombra { background: linear-gradient(270deg, rgba(16, 26, 51, .05), rgba(16, 26, 51, .35)); }
 [data-theme="light"] .atua__reflexo { background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .55) 50%, transparent 65%); }
+
+/* =========================================================
+   Clima de Natal (1º/dez a 6/jan): neve, luzes e gorro
+   ========================================================= */
+.neve {
+  position: fixed; inset: 0; z-index: -1;
+  width: 100%; height: 100%;
+  pointer-events: none; display: none;
+}
+.natal.neve-ligada .neve { display: block; }
+/* o botão da neve liga e desliga todos os enfeites de Natal juntos */
+.natal:not(.neve-ligada) :is(.gorro-nome, .meia, .pisca, .enfeites, .painel__marca svg.gorro) { display: none !important; }
+
+/* luzes do fundo em vermelho, verde e dourado */
+.natal.neve-ligada .ambiente {
+  --amb-1: rgba(229, 72, 77, .17);
+  --amb-2: rgba(46, 160, 90, .15);
+  --amb-3: rgba(242, 183, 5, .11);
+}
+.natal.neve-ligada[data-theme="light"] .ambiente {
+  --amb-1: rgba(214, 48, 49, .12);
+  --amb-2: rgba(30, 140, 75, .12);
+  --amb-3: rgba(242, 183, 5, .16);
+}
+
+/* gorro de Papai Noel no botão de início */
+.painel__marca { position: relative; }
+.painel__marca svg.gorro {
+  display: none; position: absolute; top: -6px; right: -8px;
+  width: 1.5rem; height: auto; stroke: none;
+  transform: rotate(16deg); transform-origin: 30% 90%;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .35));
+}
+.natal .painel__marca svg.gorro { display: block; }
+.gorro__pano { fill: #D93A3A; }
+.gorro__aba, .gorro__pompom { fill: #F4F6FB; }
+@media (hover: hover) {
+  .natal .painel__marca:hover svg.gorro { animation: gorro-balanca .6s ease-in-out; }
+}
+@keyframes gorro-balanca { 30% { transform: rotate(4deg); } 70% { transform: rotate(22deg); } }
+
+/* botão para ligar e desligar a neve */
+.painel__neve {
+  display: none; place-items: center; flex: none; cursor: pointer;
+  width: 2.4rem; height: 2.4rem; border-radius: 50%;
+  border: 1px solid var(--linha); background: transparent; color: var(--tinta-2);
+  transition: background-color .25s, color .25s, border-color .25s, transform .4s cubic-bezier(.2,.8,.2,1);
+}
+.natal .painel__neve { display: grid; }
+.painel__neve svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.painel__neve[aria-pressed="true"] { background: color-mix(in srgb, #9FD3FF 22%, transparent); border-color: color-mix(in srgb, #9FD3FF 55%, transparent); color: var(--tinta); }
+.painel__neve:hover { transform: rotate(60deg); }
+
+/* gorro em cima do "K" de Kauan, com a ponta balançando no vento */
+.gorro-nome {
+  position: absolute; top: 0; left: 0; width: .62em; z-index: 2;
+  pointer-events: none;
+  filter: drop-shadow(0 .03em .04em rgba(0, 0, 0, .35));
+  transform-origin: 36% 78%;
+  transform: rotate(-6deg);
+}
+.gorro-nome svg, .meia svg { display: block; width: 100%; height: auto; overflow: visible; }
+.gorro-nome__ponta { transform-box: view-box; transform-origin: 112px 46px; }
+@media (prefers-reduced-motion: no-preference) {
+  .gorro-nome { animation: gorro-chega .9s 1s cubic-bezier(.3,1.4,.5,1) both, gorro-vento-base 3.6s 2s ease-in-out infinite; }
+  .gorro-nome__ponta { animation: gorro-vento 2.8s ease-in-out infinite; }
+}
+@keyframes gorro-chega { from { opacity: 0; transform: translateY(-.4em) rotate(-20deg); } to { opacity: 1; transform: rotate(-6deg); } }
+/* o gorro inteiro oscila de leve */
+@keyframes gorro-vento-base { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(-2deg); } }
+/* a ponta tremula em rajadas, como pano no vento */
+@keyframes gorro-vento {
+  0% { transform: rotate(0deg) skewX(0deg); }
+  14% { transform: rotate(-9deg) skewX(-4deg); }
+  26% { transform: rotate(-3deg) skewX(2deg); }
+  40% { transform: rotate(-12deg) skewX(-5deg); }
+  52% { transform: rotate(-5deg) skewX(1deg); }
+  68% { transform: rotate(-10deg) skewX(-3deg); }
+  84% { transform: rotate(-2deg) skewX(2deg); }
+  100% { transform: rotate(0deg) skewX(0deg); }
+}
+
+/* meias de Natal penduradas nas pontas do "M" de Moacir */
+.meia {
+  position: absolute; top: 0; left: 0; width: .17em; z-index: 2;
+  pointer-events: none;
+  filter: drop-shadow(0 .02em .03em rgba(0, 0, 0, .35));
+  transform-origin: 50% 1%;   /* o ganchinho */
+}
+.meia--esq svg { transform: scaleX(-1); }   /* pé virado para fora */
+@media (prefers-reduced-motion: no-preference) {
+  .meia { animation: meia-chega .8s cubic-bezier(.3,1.5,.5,1) both, meia-balanca 3.2s ease-in-out infinite; }
+  .meia--esq { animation-delay: 1.3s, 2.1s; }
+  .meia--dir { animation-delay: 1.5s, 2.3s; animation-duration: .8s, 3.7s; }
+}
+@keyframes meia-chega { from { opacity: 0; transform: translateY(-.3em) rotate(18deg); } to { opacity: 1; transform: rotate(0deg); } }
+@keyframes meia-balanca {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(7deg); }
+  55% { transform: rotate(-5deg); }
+  80% { transform: rotate(3deg); }
+}
+
+/* pisca-pisca: fio com lâmpadas que acendem em três tempos */
+.natal .projeto__imagem, .natal .em-breve, .natal #cartao { position: relative; }
+.pisca {
+  position: absolute; left: 18px; right: 18px; top: 0; height: 26px;
+  z-index: 4; pointer-events: none;
+}
+.pisca__fio { position: absolute; left: 0; top: 0; width: 100%; height: 20px; overflow: visible; }
+.pisca__fio path { fill: none; stroke: color-mix(in srgb, var(--tinta) 40%, transparent); stroke-width: 1.4; vector-effect: non-scaling-stroke; }
+.pisca__grupo { position: absolute; inset: 0; animation: pisca-acende 1.8s ease-in-out infinite alternate; }
+.pisca__grupo--1 { animation-delay: -.6s; }
+.pisca__grupo--2 { animation-delay: -1.2s; }
+.pisca i {
+  position: absolute; top: 12px; width: 7px; height: 10px; margin-left: -3.5px;
+  border-radius: 45% 45% 50% 50% / 40% 40% 60% 60%;
+  background: radial-gradient(circle at 40% 30%, #fff 0 14%, var(--c) 48%);
+  box-shadow: 0 0 9px 2px color-mix(in srgb, var(--c) 75%, transparent);
+}
+.pisca i::before {
+  content: ""; position: absolute; top: -3px; left: 1.5px; width: 4px; height: 4px; border-radius: 1px;
+  background: color-mix(in srgb, var(--tinta) 55%, #2A3A30);
+}
+@keyframes pisca-acende { 0%, 35% { opacity: 1; } 65%, 100% { opacity: .22; } }
+.pisca.parado .pisca__grupo, .leve .pisca__grupo { animation-play-state: paused; }
+.leve .pisca__grupo { animation: none; }
+
+/* bolas de Natal penduradas no topo */
+.enfeites { position: absolute; left: 0; right: 0; top: 0; height: 0; z-index: 1; pointer-events: none; }
+.enfeite {
+  position: absolute; top: 0; width: var(--tam); margin-left: calc(var(--tam) / -2);
+  transform-origin: 50% 0;
+  animation:
+    var(--chegada),
+    balanca var(--dur) ease-in-out var(--atraso) infinite alternate;
+  /* a descida fica igual em todas as listas de animação: assim o navegador entende que é
+     a mesma, já terminada, e ela não se repete quando a bola é empurrada */
+  --chegada: enfeite-cai 1.1s cubic-bezier(.3,1.5,.45,1) calc(var(--i) * 140ms + 200ms) both;
+}
+@keyframes balanca { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+/* quando o clima de Natal chega, cada bola desce do topo e quica no fio, uma depois da outra */
+@keyframes enfeite-cai {
+  0% { translate: 0 calc(-100% - 30px); opacity: 0; }
+  20% { opacity: 1; }
+  100% { translate: 0 0; opacity: 1; }
+}
+.enfeite.empurrao { animation: var(--chegada), empurrao 1.8s cubic-bezier(.3,.7,.4,1); }
+@keyframes empurrao {
+  0% { transform: rotate(0); } 15% { transform: rotate(20deg); } 35% { transform: rotate(-13deg); }
+  55% { transform: rotate(8deg); } 75% { transform: rotate(-3deg); } 100% { transform: rotate(0); }
+}
+.enfeite__fio {
+  display: block; width: 1.5px; height: var(--fio); margin: 0 auto;
+  background: linear-gradient(color-mix(in srgb, var(--tinta) 10%, transparent), color-mix(in srgb, var(--tinta) 50%, transparent));
+}
+.enfeite__tampa {
+  display: block; width: calc(var(--tam) * .34); height: calc(var(--tam) * .2); margin: 0 auto -2px;
+  border-radius: 2px 2px 1px 1px;
+  background: linear-gradient(90deg, #A87A22, #F7DC86 45%, #B8892A);
+}
+.enfeite__bola {
+  position: relative; display: block; overflow: hidden;
+  width: var(--tam); height: var(--tam); border-radius: 50%;
+  pointer-events: auto; cursor: grab;
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, .95) 0 5%, rgba(255, 255, 255, 0) 20%),
+    radial-gradient(circle at 40% 35%, color-mix(in srgb, var(--cor) 65%, #fff), var(--cor) 45%, color-mix(in srgb, var(--cor) 50%, #000) 100%);
+  box-shadow: 0 8px 18px -6px color-mix(in srgb, var(--cor) 70%, transparent);
+}
+/* faixa dourada no meio da bola */
+.enfeite__bola::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 44%; height: 14%;
+  background: linear-gradient(90deg, rgba(247, 220, 134, .25), rgba(247, 220, 134, .8) 40%, rgba(247, 220, 134, .3));
+}
+.enfeites.parado .enfeite { animation-play-state: paused; }
+.enfeite--cel { display: none; }
+@media (max-width: 900px) { .enfeite--pc { display: none; } .enfeite--cel { display: block; } }
+@media (prefers-reduced-motion: reduce) { .enfeite, .pisca__grupo, .gorro-nome, .gorro-nome__ponta, .meia { animation: none !important; } }
+
+/* botão da música de Natal */
+.painel__musica { display: none; }
+.natal .painel__musica { display: grid; }
+.painel__musica[aria-pressed="true"] { background: color-mix(in srgb, #F2B705 22%, transparent); border-color: color-mix(in srgb, #F2B705 55%, transparent); color: var(--tinta); }
+.painel__musica:hover { transform: scale(1.08); }
+.painel__musica[aria-pressed="true"] svg { animation: musica-pulsa 1.1s ease-in-out infinite; }
+@keyframes musica-pulsa { 50% { transform: scale(1.15) rotate(-6deg); } }
+/* enquanto o navegador segura o som: anel pulsando e um balãozinho explicando */
+.painel__musica { position: relative; }
+.painel__musica[data-espera] { animation: musica-chama 1.6s ease-out infinite; }
+.musica-aviso {
+  position: fixed; z-index: 60; transform: translateX(-50%);
+  white-space: nowrap; pointer-events: none;
+  padding: .45rem .85rem; border-radius: 999px;
+  font-size: .78rem; font-weight: 600;
+  color: #2A1A00; background: #F2C744;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .35);
+  animation: musica-balao .5s .6s cubic-bezier(.3,1.4,.5,1) both;
+}
+.musica-aviso.some { opacity: 0; transform: translate(-50%, -6px); transition: opacity .35s ease, transform .35s ease; animation: none; }
+.musica-aviso::before {
+  content: ''; position: absolute; top: -5px; left: 50%; width: 10px; height: 10px;
+  background: inherit; transform: translateX(-50%) rotate(45deg); border-radius: 2px;
+}
+@keyframes musica-chama {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, #F2C744 70%, transparent); }
+  100% { box-shadow: 0 0 0 12px transparent; }
+}
+@keyframes musica-balao { from { opacity: 0; transform: translate(-50%, -6px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@media (prefers-reduced-motion: reduce) { .painel__musica[aria-pressed="true"] svg, .painel__musica[data-espera], .musica-aviso { animation: none; } }

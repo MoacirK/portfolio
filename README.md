@@ -23,6 +23,9 @@ Mostra quem eu sou, as ferramentas que uso, os projetos publicados e como me con
 - Menu flutuante que encolhe longe do mouse e abre quando ele se aproxima.
 - Fundo com luzes suaves em movimento e animações que acompanham a rolagem.
 - Responsivo do celular a telas grandes.
+- Entrada animada: o nome é digitado no centro da tela e desliza até o lugar dele (uma vez por visita).
+- Clima de Natal de 1º de dezembro a 6 de janeiro: neve, gorro, meias, pisca-piscas e bolas penduradas, com um botão para desligar tudo. Para testar fora da época, abra o site com `?natal=1`.
+- Música de Natal instrumental (Jingle Bells, domínio público) gerada pelo próprio navegador com Web Audio, sem arquivo de áudio. Começa no primeiro clique, porque os navegadores bloqueiam som automático.
 - Acessível: navegação por teclado, textos alternativos e rótulos para leitores de tela.
 - Respeita quem pede menos movimento no sistema (`prefers-reduced-motion`).
 - Leve: HTML, CSS e JavaScript puros, sem frameworks e sem etapa de build. Imagens em WebP e vídeo comprimido, que só toca quando aparece na tela.

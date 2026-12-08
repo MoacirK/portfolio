@@ -22,16 +22,36 @@
     // Começa sempre no tema escuro; só muda se a pessoa já escolheu o claro antes
     document.documentElement.dataset.theme = localStorage.getItem('tema') === 'light' ? 'light' : 'dark';
     document.documentElement.classList.add('js');
+    // Clima de Natal: só de 1º de dezembro a 6 de janeiro (ou ?natal=1 / ?natal=0 para testar)
+    (function () {
+      var d = new Date(), m = d.getMonth(), dia = d.getDate();
+      var q = new URLSearchParams(location.search).get('natal');
+      var natal = q === '1' || (q !== '0' && ((m === 11) || (m === 0 && dia <= 6)));
+      if (natal) document.documentElement.classList.add('natal');
+    })();
+    // Entrada: o nome é digitado no meio da tela e depois vai para o lugar dele.
+    // Uma vez por visita, no topo da página, e só para quem não pediu menos movimento.
+    (function () {
+      try {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches || sessionStorage.getItem('entrada')) return;
+        if (location.hash && location.hash !== '#topo') return;
+        var h = document.documentElement;
+        h.classList.add('com-entrada', 'entrando');
+        // segurança: se algo falhar, o site aparece mesmo assim
+        setTimeout(function () { h.classList.remove('entrando', 'nome-voando'); }, 7000);
+      } catch (e) {}
+    })();
   </script>
 </head>
 <body>
   <div class="ambiente" aria-hidden="true"><i></i><i></i><i></i></div>
+  <canvas class="neve" id="neve" aria-hidden="true"></canvas>
   <a class="pular" href="#ferramentas" data-i18n="pular">Pular para o conteúdo</a>
 
   <!-- Painel de navegação: encolhe longe do mouse e abre quando ele se aproxima -->
   <header class="painel" id="painel" data-aberto="true">
     <div class="painel__corpo">
-      <a class="painel__marca" href="#topo" aria-label="Início" title="Início" data-i18n-aria="inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9v10.5h4.5v-6h4v6h4.5V9"/></svg></a>
+      <a class="painel__marca" href="#topo" aria-label="Início" title="Início" data-i18n-aria="inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9v10.5h4.5v-6h4v6h4.5V9"/></svg><svg class="gorro" viewBox="0 0 32 28" aria-hidden="true"><path class="gorro__pano" d="M4 21C6 11 12 4 21 4c4 0 6 3 7 7l-3 1c-1-2-2-3-4-3-5 0-9 5-11 12z"/><rect class="gorro__aba" x="2" y="19" width="20" height="6" rx="3"/><circle class="gorro__pompom" cx="27" cy="12" r="3.2"/></svg></a>
       <nav class="painel__links" aria-label="Seções" data-i18n-aria="secoes">
         <a href="#ferramentas" data-i18n="nav.ferramentas">Ferramentas</a>
         <a href="#sobre" data-i18n="nav.sobre">Sobre</a>
@@ -48,6 +68,12 @@
           <svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" fill="#B22234"/><path d="M0 2.3h28M0 5.4h28M0 8.5h28M0 11.6h28M0 14.7h28M0 17.8h28" stroke="#fff" stroke-width="1.55"/><rect width="12.5" height="10.8" fill="#3C3B6E"/><g fill="#fff"><circle cx="2.2" cy="2" r=".55"/><circle cx="5.2" cy="2" r=".55"/><circle cx="8.2" cy="2" r=".55"/><circle cx="11" cy="2" r=".55"/><circle cx="3.7" cy="4.2" r=".55"/><circle cx="6.7" cy="4.2" r=".55"/><circle cx="9.6" cy="4.2" r=".55"/><circle cx="2.2" cy="6.4" r=".55"/><circle cx="5.2" cy="6.4" r=".55"/><circle cx="8.2" cy="6.4" r=".55"/><circle cx="11" cy="6.4" r=".55"/><circle cx="3.7" cy="8.6" r=".55"/><circle cx="6.7" cy="8.6" r=".55"/><circle cx="9.6" cy="8.6" r=".55"/></g></svg>
         </button>
       </div>
+      <button class="painel__neve" id="neve-botao" type="button" aria-pressed="true" aria-label="Desligar neve e enfeites" title="Desligar neve e enfeites">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9.5 3.5 12 6l2.5-2.5M9.5 20.5 12 18l2.5 2.5M3.6 10.4 6.9 9.5 6 6.1M18 17.9l-.9-3.4 3.3-.9M3.6 13.6l3.3.9-.9 3.4M18 6.1l-.9 3.4 3.3.9"/></svg>
+      </button>
+      <button class="painel__neve painel__musica" id="musica-botao" type="button" aria-pressed="false" aria-label="Tocar música de Natal" title="Tocar música de Natal">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+      </button>
       <button class="painel__tema" id="tema" type="button" aria-label="Mudar para tema claro">
         <svg class="ico-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
         <svg class="ico-lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
