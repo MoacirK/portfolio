@@ -10,11 +10,11 @@ Mostra quem eu sou, as ferramentas que uso, os projetos publicados e como me con
 - **Início:** apresentação e atalhos para os projetos e o contato.
 - **Ferramentas e linguagens:** faixas que andam na horizontal. O botão "Ver todas as ferramentas" leva cada peça até a lista completa, e ela volta para a faixa ao recolher.
 - **Sobre mim:** quem eu sou, formação, foco atual e minha trajetória, numa linha do tempo que acompanha a rolagem.
+- **Serviços:** o que eu ofereço e as etapas de um projeto, com pedido de orçamento direto pelo WhatsApp.
 - **Onde eu atuo:** as áreas em que trabalho e o que estou construindo.
 - **Projetos:**
   - **Fundo Mágico:** gerador de fundos para páginas com o Google Gemini. Tem vídeo de demonstração e o painel "Ver detalhes" com o que aprendi, a evolução do projeto, como ele funciona e os links para o site e o código.
   - **Portfólio pessoal:** este site.
-- **Serviços:** o que eu ofereço e as etapas de um projeto, com pedido de orçamento direto pelo WhatsApp.
 - **Contato:** WhatsApp, Instagram, GitHub e LinkedIn.
 
 ## Recursos

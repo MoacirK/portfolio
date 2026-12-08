@@ -708,6 +708,24 @@ seguirLinha(document.querySelector('.etapas'), 20, true);
   const marcar = () => document.documentElement.classList.toggle('rolou', scrollY > 30);
   addEventListener('scroll', marcar, { passive: true });
   marcar();
+  // celular: a mãozinha de "arraste para cima" aparece um pouco depois do topo pronto.
+  // Na primeira rolagem ela sai de cena e não volta mais nesta visita.
+  const mao = document.querySelector('.deslize');
+  if (!mao) return;
+  if (sessionStorage.getItem('deslizou') || scrollY > 30) { mao.remove(); return; }
+  let tempo = 0;
+  const mostrar = () => { tempo = setTimeout(() => mao.classList.add('mostrar'), 900); };
+  if (raiz.classList.contains('entrando')) document.addEventListener('entrada:fim', mostrar, { once: true });
+  else mostrar();
+  const sair = () => {
+    if (scrollY <= 30) return;
+    removeEventListener('scroll', sair);
+    clearTimeout(tempo);
+    sessionStorage.setItem('deslizou', '1');
+    mao.classList.add('indo');
+    setTimeout(() => mao.remove(), 600);
+  };
+  addEventListener('scroll', sair, { passive: true });
 })();
 
 /* Pausa as animações contínuas quando a parte delas não está na tela */

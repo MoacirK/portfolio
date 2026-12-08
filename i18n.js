@@ -45,6 +45,8 @@ const TRADUCOES_EN = {
   'hero.projetos': 'See projects',
   'hero.falar': 'Get in touch',
   'hero.rolar': 'Scroll to Tools',
+  'hero.deslize': 'Swipe up to see more',
+  'hero.deslize.aria': 'Scroll to see more',
 
   'sobre.titulo': 'About me',
   'sobre.p1': 'My name is Kauan Moacir, I’m 18 and I’m studying Systems Analysis and Development.',
@@ -152,7 +154,7 @@ const TRADUCOES_EN = {
   'cont.wpp': 'Chat now',
   'cont.wpp.aria': 'Chat on WhatsApp',
   'proj.breve.t': 'More projects coming soon',
-  'proj.breve.d': 'I am building new work with automation and artificial intelligence.',
+  'proj.breve.d': 'I am building new work.',
 
   'serv.titulo': 'Need a website, an automation or AI in your business? Just reach out.',
   'serv.sub': 'I work with individuals, small businesses and companies that want to turn an idea into reality. You tell me what you need and I take care of the rest, from design to launch.',
