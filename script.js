@@ -368,6 +368,88 @@ if (!menosMovimento) {
       if (e.key === 'End') { e.preventDefault(); selecionar(abas[abas.length - 1], true); }
     });
   });
+
+  // Clicar no cartão vira ele por inteiro, como uma carta: a área atual fica
+  // na frente e a próxima no verso. O giro de 180° é um movimento só, sem pausa.
+  const caixa = document.querySelector('.atua__paineis');
+  const palco = caixa.parentElement;
+  const DURACAO = 1000;
+  let girando = false;
+
+  // cópia do cartão para servir de face da carta durante o giro
+  function face(lado) {
+    const f = caixa.cloneNode(true);
+    f.removeAttribute('title');
+    f.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+    f.classList.add('atua__face', `atua__face--${lado}`);
+    const luz = document.createElement('span');
+    luz.className = 'atua__sombra';
+    f.append(luz);
+    if (lado === 'verso') {
+      const brilho = document.createElement('span');
+      brilho.className = 'atua__reflexo';
+      f.append(brilho);
+    }
+    return f;
+  }
+
+  caixa.addEventListener('click', async (e) => {
+    if (girando || e.target.closest('a, button')) return;
+    const atual = abas.findIndex((a) => a.getAttribute('aria-selected') === 'true');
+    const proxima = abas[(atual + 1) % abas.length];
+    if (menosMovimento) { selecionar(proxima); return; }
+    girando = true;
+    try {
+      const rPalco = palco.getBoundingClientRect();
+      const rCaixa = caixa.getBoundingClientRect();
+      const alturaAntes = caixa.offsetHeight;
+      const frente = face('frente');
+      selecionar(proxima);
+      caixa.getAnimations({ subtree: true }).forEach((a) => { // verso já pronto, sem entrada
+        if (a.effect && a.effect.getComputedTiming().endTime !== Infinity) a.finish();
+      });
+      const alturaDepois = caixa.offsetHeight;
+      const verso = face('verso');
+
+      const carta = document.createElement('div');
+      carta.className = 'atua__carta';
+      carta.setAttribute('aria-hidden', 'true');
+      carta.style.cssText = `left:${rCaixa.left - rPalco.left}px; top:${rCaixa.top - rPalco.top}px; width:${rCaixa.width}px;`;
+      frente.style.height = `${alturaAntes}px`;
+      verso.style.height = `${alturaDepois}px`;
+      carta.append(frente, verso);
+      if (getComputedStyle(palco).position === 'static') palco.style.position = 'relative';
+      palco.append(carta);
+      caixa.style.visibility = 'hidden';
+
+      const tempo = { duration: DURACAO, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' };
+      const anims = [
+        carta.animate([
+          { transform: 'perspective(1800px) rotateY(0deg) rotateX(0deg) scale(1)' },
+          { transform: 'perspective(1800px) rotateY(-90deg) rotateX(4deg) scale(.88)', offset: .5 },
+          { transform: 'perspective(1800px) rotateY(-180deg) rotateX(0deg) scale(1)' },
+        ], tempo),
+        // a frente escurece ao se afastar da luz; o verso clareia ao chegar
+        frente.querySelector('.atua__sombra').animate([{ opacity: 0 }, { opacity: .8, offset: .5 }, { opacity: .8 }], tempo),
+        verso.querySelector('.atua__sombra').animate([{ opacity: .8 }, { opacity: .8, offset: .5 }, { opacity: 0 }], tempo),
+        verso.querySelector('.atua__reflexo').animate([
+          { opacity: 0, transform: 'translateX(-60%)' },
+          { opacity: 0, transform: 'translateX(-60%)', offset: .5 },
+          { opacity: 1, offset: .75 },
+          { opacity: 0, transform: 'translateX(60%)' },
+        ], tempo),
+      ];
+      if (Math.abs(alturaDepois - alturaAntes) > 2) {
+        anims.push(caixa.animate([{ height: `${alturaAntes}px` }, { height: `${alturaDepois}px` }], { duration: DURACAO, easing: 'cubic-bezier(.65,0,.35,1)' }));
+      }
+      await Promise.all(anims.map((a) => a.finished));
+      caixa.style.visibility = '';
+      carta.remove();
+      caixa.getAnimations().forEach((a) => a.cancel());
+    } finally {
+      girando = false;
+    }
+  });
 })();
 
 // ---------- Cartão do "Sobre mim" desce como um elevador ----------
@@ -633,5 +715,5 @@ seguirLinha(document.querySelector('.etapas'), 20, true);
   const obs = new IntersectionObserver((entradas) => {
     entradas.forEach((e) => e.target.classList.toggle('fora', !e.isIntersecting));
   }, { rootMargin: '100px 0px' });
-  document.querySelectorAll('.ferramentas, .em-breve').forEach((el) => obs.observe(el));
+  document.querySelectorAll('.ferramentas, .em-breve, .atua__paineis').forEach((el) => obs.observe(el));
 })();

@@ -1233,3 +1233,57 @@ html:not(.js) .ferr-mais { display: none; }
 .leve .faixa { -webkit-mask-image: none; mask-image: none; }
 /* animações que não aparecem na tela ficam pausadas */
 .fora .faixa__trilho, .fora .em-breve__relogio line { animation-play-state: paused; }
+
+/* Onde eu atuo: o cartão é clicável e gira para a próxima área */
+.atua__paineis { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.atua__painel h3 { padding-right: 3rem; }
+.atua__dica {
+  position: absolute; top: 1rem; right: 1rem; z-index: 1;
+  display: grid; place-items: center;
+  width: 2.6rem; height: 2.6rem; border-radius: 50%;
+  background: color-mix(in srgb, var(--acento) 16%, transparent);
+  color: var(--acento-txt); pointer-events: none;
+  transition: background-color .25s, transform .25s;
+}
+.atua__dica svg {
+  width: 1.35rem; height: 1.35rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+  transform-origin: 50% 85%;
+  animation: atua-toque 2.4s ease-in-out infinite;
+}
+/* onda do clique, sincronizada com o toque do dedo */
+.atua__dica::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  border: 2px solid var(--acento); opacity: 0;
+  animation: atua-onda 2.4s ease-out infinite;
+}
+@keyframes atua-toque { 0%, 55%, 100% { transform: translate(0, 0) scale(1); } 25% { transform: translate(-1px, 2px) scale(.84); } }
+@keyframes atua-onda { 0%, 22% { transform: scale(.7); opacity: 0; } 28% { opacity: .8; } 65%, 100% { transform: scale(1.55); opacity: 0; } }
+@media (hover: hover) {
+  .atua__paineis:hover .atua__dica { background: color-mix(in srgb, var(--acento) 28%, transparent); transform: scale(1.06); }
+}
+.fora .atua__dica svg, .fora .atua__dica::after { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .atua__dica svg, .atua__dica::after { animation: none; } }
+
+/* carta do giro: duas faces (atual e próxima área) que viram juntas */
+.atua__carta {
+  position: absolute; z-index: 5; pointer-events: none;
+  transform-style: preserve-3d; transform-origin: 50% 50%;
+}
+.atua__face {
+  position: absolute; top: 0; left: 0; width: 100%; min-height: 0 !important;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+}
+.atua__face--verso { transform: rotateY(180deg); }
+.atua__face .atua__painel > *, .atua__face .atua__dica svg, .atua__face .atua__dica::after { animation: none !important; }
+.atua__sombra, .atua__reflexo {
+  position: absolute; inset: 0; z-index: 3; border-radius: inherit; pointer-events: none; opacity: 0;
+}
+.atua__sombra { background: linear-gradient(90deg, rgba(5, 8, 25, .2), rgba(5, 8, 25, .85)); }
+.atua__face--verso .atua__sombra { background: linear-gradient(270deg, rgba(5, 8, 25, .2), rgba(5, 8, 25, .85)); }
+.atua__reflexo {
+  inset: 0 -30%;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .16) 48%, rgba(190, 200, 255, .22) 52%, transparent 65%);
+}
+[data-theme="light"] .atua__sombra { background: linear-gradient(90deg, rgba(16, 26, 51, .05), rgba(16, 26, 51, .35)); }
+[data-theme="light"] .atua__face--verso .atua__sombra { background: linear-gradient(270deg, rgba(16, 26, 51, .05), rgba(16, 26, 51, .35)); }
+[data-theme="light"] .atua__reflexo { background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .55) 50%, transparent 65%); }

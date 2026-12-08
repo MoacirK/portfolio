@@ -68,6 +68,7 @@ const TRADUCOES_EN = {
   'cartao.cta': 'Get in touch',
   'ficha.idade': 'Age',
   'ficha.idade.v': '18 years old',
+  'atua.proximo': 'Click to see the next area',
   'ficha.local': 'Location',
   'ficha.local.v': 'Solidão, PE, Brazil',
   'ficha.atend': 'Clients',
