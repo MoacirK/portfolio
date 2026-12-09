@@ -53,7 +53,7 @@ const TRADUCOES_EN = {
   'sobre.p2': 'I’ve been interested in technology since I was a kid. I wanted to understand how games, apps and websites worked on the inside, and that curiosity led me to start programming.',
   'sobre.p2b': 'Over time, that curiosity became my profession: today I take a real problem and build the solution, testing every part until it works. I work with web development and with AI-powered automations that save time for people and companies.',
   'sobre.p3': 'I’ve already shipped a project that uses AI to generate page backgrounds from a text description, with its own server, a custom domain and a protected API key.',
-  'sobre.p4': 'I like organized code, interfaces that are easy to use and learning by doing. Every new project is a chance to go further.',
+  'sobre.p4': 'I like organized code, interfaces that are easy to use and learning by doing. Every new project is something new to learn.',
   'traj.titulo': 'My journey',
   'traj.1.t': 'Curiosity',
   'traj.1': 'Since I was a kid, wanting to understand how games, apps and websites worked on the inside.',

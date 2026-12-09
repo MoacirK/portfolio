@@ -1059,6 +1059,15 @@ seguirLinha(document.querySelector('.etapas'), 20, true);
     const seta = Math.min(Math.max(centro - (esquerda - aviso.offsetWidth / 2), 14), aviso.offsetWidth - 14);
     aviso.style.setProperty('--seta', `${seta}px`);
   }
+  // o menu abre e fecha com animação e o botão muda de lugar:
+  // enquanto o balão está na tela, ele acompanha o botão a cada quadro
+  let quadro = 0;
+  function seguir() {
+    cancelAnimationFrame(quadro);
+    if (!aviso.isConnected) return;
+    posicionarAviso();
+    quadro = requestAnimationFrame(seguir);
+  }
   let tempoAviso = 0;
   function esperar(sim) {
     clearTimeout(tempoAviso);
@@ -1067,12 +1076,10 @@ seguirLinha(document.querySelector('.etapas'), 20, true);
       aviso.textContent = botao.dataset.aviso;
       aviso.classList.remove('some');
       document.body.append(aviso);
-      posicionarAviso();
-      addEventListener('resize', posicionarAviso);
+      seguir();
     } else if (aviso.isConnected) {
       // some com um fade curtinho
       aviso.classList.add('some');
-      removeEventListener('resize', posicionarAviso);
       tempoAviso = setTimeout(() => aviso.remove(), 400);
     }
   }

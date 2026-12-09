@@ -5,6 +5,8 @@ Mostra quem eu sou, as ferramentas que uso, os projetos publicados e como me con
 
 **No ar:** [moacirk.com.br](https://moacirk.com.br)
 
+![Início do portfólio: o nome Kauan Moacir, a frase de apresentação e a foto](assets/preview.webp)
+
 ## O que tem no site
 
 - **Início:** apresentação e atalhos para os projetos e o contato.
