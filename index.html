@@ -35,7 +35,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261215f">
+  <link rel="stylesheet" href="style.css?v=20261215h">
   <script>
     // Começa sempre no tema escuro; só muda se a pessoa já escolheu o claro antes
     document.documentElement.dataset.theme = localStorage.getItem('tema') === 'light' ? 'light' : 'dark';
@@ -136,7 +136,7 @@
         <p class="hero__intro" data-i18n="hero.intro">Sites, automações e soluções com inteligência artificial que funcionam de verdade, do layout ao servidor.</p>
         <div class="hero__acoes">
           <a class="botao botao--verde magnetico" href="#projetos"><span data-i18n="hero.projetos">Ver projetos</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-          <a class="botao botao--linha magnetico" href="/servicos/" data-i18n="hero.servicos">Serviços e preços</a>
+          <a class="botao botao--linha magnetico" href="/servicos/" target="_blank" rel="noopener" data-i18n="hero.servicos">Serviços e preços</a>
         </div>
       </div>
 
@@ -286,7 +286,7 @@
         <h2 class="secao__titulo revela" id="t-serv" data-i18n="serv.titulo">Precisa de um site, de uma automação ou de um chatbot?</h2>
         <div class="servicos__chamada revela">
           <p class="secao__sub" data-i18n="serv.sub">Planos, preços, clientes e exemplos funcionando estão no meu site de serviços.</p>
-          <span class="botao-anel"><a class="botao botao--cheio botao--destaque magnetico" href="/servicos/"><span data-i18n="serv.cta">Ver serviços e planos</span><span class="botao--destaque__seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></span>
+          <span class="botao-anel"><a class="botao botao--cheio botao--destaque magnetico" href="/servicos/" target="_blank" rel="noopener"><span data-i18n="serv.cta">Ver serviços e planos</span><span class="botao--destaque__seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></span>
         </div>
       </div>
 
@@ -296,7 +296,7 @@
       </svg>
       <ul class="servicos__grade">
         <li class="servico revela luz-cursor">
-          <a class="servico__link" href="/servicos/#planos">
+          <a class="servico__link" href="/servicos/#planos" target="_blank" rel="noopener">
             <svg class="servico__icone" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M3 8h18"/></svg>
             <h3 data-i18n="serv.1.t">Sites e landing pages</h3>
             <p data-i18n="serv.1">Páginas rápidas, bonitas no celular e com pedido direto no WhatsApp.</p>
@@ -304,7 +304,7 @@
           </a>
         </li>
         <li class="servico revela luz-cursor">
-          <a class="servico__link" href="/servicos/#solucoes">
+          <a class="servico__link" href="/servicos/#solucoes" target="_blank" rel="noopener">
             <svg class="servico__icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9l-3 3 3 3M16 9l3 3-3 3M13.5 6l-3 12"/></svg>
             <h3 data-i18n="serv.2.t">Automações com Python</h3>
             <p data-i18n="serv.2">Robôs que preenchem sistemas no navegador e organizam planilhas sozinhos.</p>
@@ -312,7 +312,7 @@
           </a>
         </li>
         <li class="servico revela luz-cursor">
-          <a class="servico__link" href="/servicos/#solucoes">
+          <a class="servico__link" href="/servicos/#solucoes" target="_blank" rel="noopener">
             <svg class="servico__icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg>
             <h3 data-i18n="serv.3.t">Chatbot com IA</h3>
             <p data-i18n="serv.3">Atendimento no site ou no WhatsApp que responde seus clientes na hora.</p>
@@ -320,7 +320,7 @@
           </a>
         </li>
         <li class="servico revela luz-cursor">
-          <a class="servico__link" href="/servicos/#solucoes">
+          <a class="servico__link" href="/servicos/#solucoes" target="_blank" rel="noopener">
             <svg class="servico__icone" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
             <h3 data-i18n="serv.4.t">Sistemas web</h3>
             <p data-i18n="serv.4">Painéis com login para controlar pedidos, cadastros e etapas.</p>
@@ -566,7 +566,7 @@
     <a href="#topo" data-i18n="rodape.topo">Voltar ao topo</a>
   </footer>
 
-  <script src="i18n.js?v=20261215f"></script>
-  <script src="script.js?v=20261215f"></script>
+  <script src="i18n.js?v=20261215h"></script>
+  <script src="script.js?v=20261215h"></script>
 </body>
 </html>

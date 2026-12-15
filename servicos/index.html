@@ -158,13 +158,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261215f">
+  <link rel="stylesheet" href="style.css?v=20261215h">
   <script>
     document.documentElement.classList.add('js');
     // Se algum script falhar, o conteúdo aparece mesmo assim.
     window.addEventListener('error', () => document.documentElement.classList.remove('js'));
+    // Chegou por um link de seção (ex.: #planos): a página abre no topo primeiro,
+    // para a pessoa ver que é uma página nova, e só depois desce até a seção.
+    if (location.hash.length > 1) {
+      window.secaoInicial = location.hash;
+      history.replaceState(null, '', location.pathname + location.search);
+    }
   </script>
-  <script src="script.js?v=20261215f" defer></script>
+  <script src="script.js?v=20261215h" defer></script>
 </head>
 <body>
 

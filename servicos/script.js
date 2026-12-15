@@ -299,3 +299,24 @@ document.querySelectorAll('.plano, .regra, .solucao, .inclui').forEach((cartao) 
   addEventListener('resize', posicionar);
   if (document.fonts) document.fonts.ready.then(posicionar);
 })();
+
+/* Aberta por um link de seção: espera um pouco no topo e desce suave até ela */
+(function () {
+  const alvoHash = window.secaoInicial;
+  if (!alvoHash) return;
+  let alvo = null;
+  try { alvo = document.querySelector(alvoHash); } catch (erro) { return; }
+  if (!alvo) return;
+  window.scrollTo(0, 0);
+  const descer = () => {
+    alvo.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
+    history.replaceState(null, '', location.pathname + location.search + alvoHash);
+  };
+  // se a pessoa rolar sozinha durante a pausa, não puxa a página
+  let cancelado = false;
+  const cancelar = () => { cancelado = true; };
+  addEventListener('wheel', cancelar, { once: true, passive: true });
+  addEventListener('touchmove', cancelar, { once: true, passive: true });
+  addEventListener('keydown', cancelar, { once: true });
+  setTimeout(() => { if (!cancelado) descer(); }, 1600);
+})();
