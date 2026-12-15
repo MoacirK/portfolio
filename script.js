@@ -96,7 +96,7 @@ function aplicarTema(tema) {
     ? { dark: 'Switch to light theme', light: 'Switch to dark theme' }
     : { dark: 'Mudar para tema claro', light: 'Mudar para tema escuro' };
   botaoTema.setAttribute('aria-label', rotulos[tema]);
-  corMeta.setAttribute('content', tema === 'dark' ? '#0E1331' : '#DDE7F3');
+  corMeta.setAttribute('content', tema === 'dark' ? '#1E0B3D' : '#EDE5F8');
 }
 
 botaoTema.addEventListener('click', () => {
@@ -107,29 +107,36 @@ botaoTema.addEventListener('click', () => {
 
 aplicarIdioma(idioma);
 
-// ---------- Cargos que se escrevem sozinhos no topo ----------
+// ---------- O que eu faço, escrito sozinho no topo ----------
 const rotativo = document.getElementById('rotativo');
-const CARGOS = [
-  'Web Developer',
-  'Automation Engineer',
-  'AI Solutions Engineer',
-  'Full Stack AI Developer',
-];
+const FRASES = {
+  pt: ['sites modernos', 'automações em Python', 'chatbots com IA', 'sistemas web'],
+  en: ['modern websites', 'Python automations', 'AI chatbots', 'web systems'],
+};
+const FIXO = { pt: 'sites, automações e chatbots com IA', en: 'websites, automations and AI chatbots' };
 if (menosMovimento) {
-  rotativo.textContent = 'Web Developer & Automation Engineer';
+  rotativo.textContent = FIXO[idioma];
+  botoesIdioma.forEach((b) => b.addEventListener('click', () => setTimeout(() => { rotativo.textContent = FIXO[idioma]; }, 220)));
 } else {
+  rotativo.textContent = FRASES[idioma][0];
   let i = 0;
+  // trocou o idioma: a frase da vez já aparece no idioma novo
+  botoesIdioma.forEach((b) => b.addEventListener('click', () => setTimeout(() => { rotativo.textContent = FRASES[idioma][i]; }, 220)));
   const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
   (async function ciclo() {
-    await esperar(1600);
+    await esperar(1800);
     for (;;) {
-      const atual = CARGOS[i];
-      for (let n = atual.length; n >= 0; n--) { rotativo.textContent = atual.slice(0, n); await esperar(28); }
-      i = (i + 1) % CARGOS.length;
-      const prox = CARGOS[i];
+      const lingua = idioma;
+      for (let n = rotativo.textContent.length; n >= 0 && lingua === idioma; n--) { rotativo.textContent = rotativo.textContent.slice(0, n); await esperar(40); }
+      const lista = FRASES[idioma];
+      i = (i + 1) % lista.length;
+      const prox = lista[i];
       await esperar(220);
-      for (let n = 1; n <= prox.length; n++) { rotativo.textContent = prox.slice(0, n); await esperar(55); }
-      await esperar(2200);
+      for (let n = 1; n <= prox.length; n++) {
+        if (FRASES[idioma] !== lista) break; // trocou o idioma no meio: para de escrever a frase antiga
+        rotativo.textContent = prox.slice(0, n); await esperar(75);
+      }
+      await esperar(1800);
     }
   })();
 }
@@ -235,17 +242,19 @@ if (menosMovimento || !('IntersectionObserver' in window)) {
   // irmãos aparecem em sequência, um pouco depois do outro
   revelaveis.forEach((el) => {
     const irmaos = [...el.parentElement.children].filter((c) => c.classList.contains('revela'));
-    el.style.setProperty('--atraso', `${irmaos.indexOf(el) * 90}ms`);
+    el.style.setProperty('--atraso', `${Math.min(irmaos.indexOf(el), 3) * 100}ms`);
   });
-  const obsRevela = new IntersectionObserver((entradas) => {
-    entradas.forEach((ent) => {
-      if (ent.isIntersecting) {
-        ent.target.classList.add('visivel');
-        obsRevela.unobserve(ent.target);
-      }
-    });
-  }, { rootMargin: '0px 0px -10% 0px' });
-  revelaveis.forEach((el) => obsRevela.observe(el));
+  // entra ao aparecer e recolhe ao sair da tela, para animar de novo na volta
+  // Um vigia mostra ao entrar; outro só esconde quando o elemento já saiu com folga da
+  // tela. Sem a folga, o elemento escondido desce, volta a entrar e fica piscando na borda.
+  const mostrar = (entradas) => entradas.forEach((ent) => { if (ent.isIntersecting) ent.target.classList.add('visivel'); });
+  const obsRevela = new IntersectionObserver(mostrar, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+  // títulos começam recortados (área zero): para eles basta encostar na tela
+  const obsTitulos = new IntersectionObserver(mostrar, { threshold: 0, rootMargin: '0px 0px -60px 0px' });
+  const obsSaida = new IntersectionObserver((entradas) => entradas.forEach((ent) => {
+    if (!ent.isIntersecting) ent.target.classList.remove('visivel');
+  }), { threshold: 0, rootMargin: '80px 0px 80px 0px' });
+  revelaveis.forEach((el) => { (el.matches('.secao__titulo') ? obsTitulos : obsRevela).observe(el); obsSaida.observe(el); });
 }
 
 // ---------- Efeitos que seguem o mouse ----------
@@ -301,8 +310,8 @@ if (temMouse && !menosMovimento) {
   document.querySelectorAll('.luz-cursor').forEach((c) => {
     c.addEventListener('mousemove', (e) => {
       const r = c.getBoundingClientRect();
-      c.style.setProperty('--mx', `${e.clientX - r.left}px`);
-      c.style.setProperty('--my', `${e.clientY - r.top}px`);
+      c.style.setProperty('--mouse-x', `${e.clientX - r.left}px`);
+      c.style.setProperty('--mouse-y', `${e.clientY - r.top}px`);
     });
   });
 
@@ -325,16 +334,25 @@ document.getElementById('ano').textContent = new Date().getFullYear();
 if (!menosMovimento) {
   const nome = document.querySelector('.hero__nome');
   const textoHero = document.querySelector('.hero__texto');
+  const palavraFundo = document.querySelector('.hero__fundo');
+  const localHero = document.querySelector('.hero__local');
   let pedido = 0;
   addEventListener('scroll', () => {
     if (pedido) return;
     pedido = requestAnimationFrame(() => {
       pedido = 0;
       const y = Math.min(scrollY, innerHeight);
-      nome.style.transform = `translateY(${y * 0.35}px)`;
-      nome.style.opacity = String(1 - y / (innerHeight * 0.9));
-      // no celular o texto fica parado, senão encosta na seção de baixo
-      textoHero.style.transform = innerWidth > 900 ? `translateY(${y * 0.15}px)` : '';
+      // o texto desce devagar (no celular fica parado, senão encosta na seção de baixo)
+      const desceTexto = innerWidth > 900 ? y * 0.15 : 0;
+      // o nome desce menos que o texto: os dois se afastam e nunca se encostam
+      nome.style.transform = `translateY(${desceTexto - y * 0.08}px)`;
+      nome.style.opacity = String(Math.max(0, 1 - y / (innerHeight * 0.9)));
+      if (palavraFundo) {
+        palavraFundo.style.translate = `0 ${y * 0.28}px`;
+        palavraFundo.style.setProperty('--sumir', String(Math.max(0, 1 - y / (innerHeight * 0.55))));
+      }
+      textoHero.style.transform = desceTexto ? `translateY(${desceTexto}px)` : '';
+      if (localHero) localHero.style.transform = textoHero.style.transform;
     });
   }, { passive: true });
 }
@@ -529,7 +547,6 @@ function seguirLinha(lista, raioPonto, horizontalNoPc) {
   atualizar();
 }
 seguirLinha(document.querySelector('.trajetoria'), 10, false);
-seguirLinha(document.querySelector('.etapas'), 20, true);
 
 // ---------- Fundo Mágico: "Ver detalhes" troca o texto da direita ----------
 (() => {
@@ -714,7 +731,9 @@ seguirLinha(document.querySelector('.etapas'), 20, true);
   if (!mao) return;
   if (sessionStorage.getItem('deslizou') || scrollY > 30) { mao.remove(); return; }
   let tempo = 0;
-  const mostrar = () => { tempo = setTimeout(() => mao.classList.add('mostrar'), 900); };
+  // aparece por poucos segundos e sai sozinha, para não ficar em cima do texto
+  const esconder = () => { mao.classList.add('indo'); setTimeout(() => mao.remove(), 600); };
+  const mostrar = () => { tempo = setTimeout(() => { mao.classList.add('mostrar'); tempo = setTimeout(esconder, 3500); }, 900); };
   if (raiz.classList.contains('entrando')) document.addEventListener('entrada:fim', mostrar, { once: true });
   else mostrar();
   const sair = () => {
@@ -771,7 +790,7 @@ seguirLinha(document.querySelector('.etapas'), 20, true);
     const passo = Math.min(3, (t - (ultimo || t)) / 16.7);
     ultimo = t;
     ctx.clearRect(0, 0, w, h);
-    ctx.fillStyle = raiz.dataset.theme === 'light' ? '#7F95C2' : '#FFFFFF';
+    ctx.fillStyle = raiz.dataset.theme === 'light' ? '#9A86C2' : '#FFFFFF';
     for (const f of flocos) {
       f.y += f.v * passo;
       f.fase += 0.012 * passo;
@@ -1025,11 +1044,12 @@ seguirLinha(document.querySelector('.etapas'), 20, true);
   if (!botao) return;
   const audio = new Audio();
   audio.loop = true;
-  audio.preload = 'auto';
+  audio.preload = 'none'; // só baixa quando a pessoa pede para tocar
   audio.src = 'assets/musica-natal.mp3';
   if (navigator.audioSession) navigator.audioSession.type = 'playback'; // iPhone: toca mesmo no modo silencioso
   let tocando = false;
-  let quer = sessionStorage.getItem('musica') !== 'off';
+  // só toca quando a pessoa aperta o botão de música (nunca começa sozinha)
+  let quer = sessionStorage.getItem('musica') === 'on';
 
   function rotular() {
     const en = idioma === 'en';
@@ -1213,19 +1233,19 @@ seguirLinha(document.querySelector('.etapas'), 20, true);
 
   async function digitar() {
     palavras[0].prepend(cursor);
-    await espera(550);
+    await espera(260);
     for (const p of palavras) {
-      if (p !== palavras[0]) { p.prepend(cursor); if (!pulou) await espera(130); }
+      if (p !== palavras[0]) { p.prepend(cursor); if (!pulou) await espera(70); }
       cursor.classList.add('digitando');
       for (const s of p.querySelectorAll('.letra')) {
         s.classList.add('on');
         s.after(cursor);
         // ritmo humano: um pouco irregular
-        if (!pulou) await espera(70 + Math.random() * 55);
+        if (!pulou) await espera(38 + Math.random() * 30);
       }
       cursor.classList.remove('digitando');
     }
-    if (!pulou) await espera(560);
+    if (!pulou) await espera(260);
   }
 
   async function voar() {
@@ -1238,7 +1258,7 @@ seguirLinha(document.querySelector('.etapas'), 20, true);
     raiz.classList.add('nome-voando');
     raiz.classList.remove('entrando');
     const destinos = reais.map((l) => l.getBoundingClientRect());
-    const DUR = 1250;
+    const DUR = 900;
     const voos = palavras.map((p, i) => {
       const a = posicoes[i], b = destinos[i];
       const meio = { x: a.x + (b.x - a.x) * 0.5, y: a.y + (b.y - a.y) * 0.5 };
@@ -1249,7 +1269,7 @@ seguirLinha(document.querySelector('.etapas'), 20, true);
         { transform: `translate(${a.x}px, ${a.y}px) scale(${escala})` },
         { transform: `translate(${meio.x}px, ${meio.y}px) scale(${esc})`, offset: 0.5 },
         { transform: `translate(${b.x}px, ${b.y}px) scale(1)` },
-      ], { duration: DUR, delay: i * 90, easing: 'cubic-bezier(.65,0,.25,1)', fill: 'forwards' });
+      ], { duration: DUR, delay: i * 60, easing: 'cubic-bezier(.65,0,.25,1)', fill: 'forwards' });
     });
     // segurança: se a aba ficar em segundo plano ou algo segurar a animação, termina assim mesmo
     await Promise.race([Promise.all(voos.map((v) => v.finished.catch(() => {}))), espera(DUR + 1500)]);
@@ -1269,4 +1289,54 @@ seguirLinha(document.querySelector('.etapas'), 20, true);
     removeEventListener('resize', centralizar);
     await voar();
   });
+})();
+
+// ---------- Feixe de luz desenhado conforme a rolagem ----------
+(function () {
+  const svg = document.getElementById('feixe-serv');
+  if (!svg) return;
+  const grade = document.querySelector('.servicos__grade');
+  const caminho = svg.querySelector('path');
+  const total = caminho.getTotalLength();
+  caminho.style.strokeDasharray = total;
+  caminho.style.strokeDashoffset = menosMovimento ? 0 : total;
+  function posicionar() {
+    svg.style.top = `${grade.offsetTop}px`;
+    svg.style.height = `${grade.offsetHeight}px`;
+  }
+  function desenhar() {
+    pedido = 0;
+    const r = grade.getBoundingClientRect();
+    // começa quando a grade entra por baixo e termina quando passa do meio da tela
+    const p = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight * 0.6 + r.height * 0.5)));
+    caminho.style.strokeDashoffset = total * (1 - p);
+  }
+  let pedido = 0;
+  posicionar();
+  addEventListener('resize', posicionar);
+  if (menosMovimento) return;
+  addEventListener('scroll', () => { if (!pedido) pedido = requestAnimationFrame(desenhar); }, { passive: true });
+  desenhar();
+})();
+
+// ---------- A palavra "Portfólio" fica atrás do "Kauan", no fundo ----------
+(() => {
+  const fundo = document.querySelector('.hero__fundo');
+  const nome = document.getElementById('nome');
+  const linha = nome && nome.querySelector('.linha');
+  if (!fundo || !linha) return;
+  const alinhar = () => {
+    const meio = nome.offsetTop + linha.offsetTop + linha.offsetHeight / 2;
+    // a palavra fica um pouco acima: o "Kauan" cobre a metade de baixo dela
+    fundo.style.top = `${Math.round(meio - fundo.offsetHeight * (innerWidth > 900 ? 0.78 : 0.5))}px`;
+  };
+  alinhar();
+  addEventListener('resize', alinhar);
+  if (document.fonts) document.fonts.ready.then(alinhar);
+})();
+
+// ---------- Órbitas atrás da foto: param se a pessoa pediu menos movimento ----------
+(() => {
+  const svg = document.querySelector('.hero__orbitas svg');
+  if (svg && menosMovimento && svg.pauseAnimations) svg.pauseAnimations();
 })();

@@ -9,24 +9,42 @@
   <meta property="og:description" content="Sites, automações com IA, chatbots e sistemas web. Disponível para projetos.">
   <meta property="og:image" content="https://moacirk.com.br/assets/kauan-busto.webp">
   <meta property="og:url" content="https://moacirk.com.br/">
+  <meta property="og:type" content="profile">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://moacirk.com.br/">
-  <meta name="theme-color" content="#0E1331">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Kauan Moacir",
+    "url": "https://moacirk.com.br/",
+    "image": "https://moacirk.com.br/assets/kauan-busto.webp",
+    "jobTitle": "Desenvolvedor web e de automações",
+    "address": { "@type": "PostalAddress", "addressLocality": "Solidão", "addressRegion": "PE", "addressCountry": "BR" },
+    "sameAs": [
+      "https://github.com/MoacirK",
+      "https://www.linkedin.com/in/kauanmoacir",
+      "https://www.instagram.com/moacirk_/"
+    ]
+  }
+  </script>
+  <meta name="theme-color" content="#1E0B3D">
   <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20261215f">
   <script>
     // Começa sempre no tema escuro; só muda se a pessoa já escolheu o claro antes
     document.documentElement.dataset.theme = localStorage.getItem('tema') === 'light' ? 'light' : 'dark';
     document.documentElement.classList.add('js');
-    // Clima de Natal: só de 1º de dezembro a 6 de janeiro (ou ?natal=1 / ?natal=0 para testar)
+    // Clima de Natal (neve, enfeites e música): desligado por padrão
     (function () {
       var d = new Date(), m = d.getMonth(), dia = d.getDate();
       var q = new URLSearchParams(location.search).get('natal');
-      var natal = q === '1' || (q !== '0' && ((m === 11) || (m === 0 && dia <= 6)));
+      var natal = q === '1'; // decoração de Natal desligada; ?natal=1 mostra de novo
       if (natal) document.documentElement.classList.add('natal');
     })();
     // Entrada: o nome é digitado no meio da tela e depois vai para o lugar dele.
@@ -46,20 +64,21 @@
 <body>
   <div class="ambiente" aria-hidden="true"><i></i><i></i><i></i></div>
   <canvas class="neve" id="neve" aria-hidden="true"></canvas>
-  <a class="pular" href="#ferramentas" data-i18n="pular">Pular para o conteúdo</a>
 
   <!-- Painel de navegação: encolhe longe do mouse e abre quando ele se aproxima -->
   <header class="painel" id="painel" data-aberto="true">
     <div class="painel__corpo">
-      <a class="painel__marca" href="#topo" aria-label="Início" title="Início" data-i18n-aria="inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9v10.5h4.5v-6h4v6h4.5V9"/></svg><svg class="gorro" viewBox="0 0 32 28" aria-hidden="true"><path class="gorro__pano" d="M4 21C6 11 12 4 21 4c4 0 6 3 7 7l-3 1c-1-2-2-3-4-3-5 0-9 5-11 12z"/><rect class="gorro__aba" x="2" y="19" width="20" height="6" rx="3"/><circle class="gorro__pompom" cx="27" cy="12" r="3.2"/></svg></a>
+      <a class="painel__marca" href="#topo" aria-label="Início" title="Início" data-i18n-aria="inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9v10.5h4.5v-6h4v6h4.5V9"/></svg><span class="painel__km" aria-hidden="true">KM<span>.</span></span><svg class="gorro" viewBox="0 0 32 28" aria-hidden="true"><path class="gorro__pano" d="M4 21C6 11 12 4 21 4c4 0 6 3 7 7l-3 1c-1-2-2-3-4-3-5 0-9 5-11 12z"/><rect class="gorro__aba" x="2" y="19" width="20" height="6" rx="3"/><circle class="gorro__pompom" cx="27" cy="12" r="3.2"/></svg></a>
       <nav class="painel__links" aria-label="Seções" data-i18n-aria="secoes">
-        <a href="#ferramentas" data-i18n="nav.ferramentas">Ferramentas</a>
+        <a class="so-pc" href="#inicio" data-i18n="nav.inicio">Início</a>
+        <a class="so-cel" href="#ferramentas" data-i18n="nav.ferramentas">Ferramentas</a>
         <a href="#sobre" data-i18n="nav.sobre">Sobre</a>
         <a href="#servicos" data-i18n="nav.servicos">Serviços</a>
-        <a href="#atuacao" data-i18n="nav.atuacao">Atuação</a>
+        <a class="so-cel" href="#atuacao" data-i18n="nav.atuacao">Atuação</a>
         <a href="#projetos" data-i18n="nav.projetos">Projetos</a>
         <a href="#contato" data-i18n="nav.contato">Contato</a>
       </nav>
+      <div class="painel__acoes">
       <div class="idioma" id="idioma" role="group" aria-label="Idioma" data-i18n-aria="idioma">
         <button type="button" data-lang="pt" aria-label="Português" title="Português" aria-pressed="true">
           <svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" fill="#009C3B"/><path d="M14 2.2 25.5 10 14 17.8 2.5 10Z" fill="#FFDF00"/><circle cx="14" cy="10" r="4.6" fill="#002776"/><path d="M9.6 9.1c3-.9 6.2-.5 8.8 1.1" stroke="#fff" stroke-width=".8" fill="none"/></svg>
@@ -78,45 +97,66 @@
         <svg class="ico-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
         <svg class="ico-lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
       </button>
+      </div>
     </div>
-    <div class="painel__progresso" aria-hidden="true"><span id="progresso"></span></div>
   </header>
 
+  <div class="leitura" aria-hidden="true"><span id="progresso"></span></div>
   <main id="topo">
     <!-- HERO -->
-    <section class="hero" aria-labelledby="nome">
+    <section class="hero" id="inicio" aria-labelledby="nome">
       <div class="hero__luz" aria-hidden="true"></div>
+      <p class="hero__status"><span class="ponto" aria-hidden="true"></span><span data-i18n="hero.status">Disponível para projetos</span></p>
+
       <h1 class="hero__nome" id="nome">
         <span class="linha">Kauan</span>
-        <span class="linha">Moacir</span>
+        <span class="linha">Moacir<span class="hero__ponto-final" aria-hidden="true">.</span></span>
       </h1>
 
       <figure class="hero__foto" id="foto">
+        <div class="hero__orbitas" aria-hidden="true"><svg viewBox="0 0 900 600" preserveAspectRatio="xMidYMid meet">
+          <g transform="rotate(-18 470 320)">
+            <path id="orb-1" class="orb-linha" d="M70 320a400 150 0 1 0 800 0a400 150 0 1 0 -800 0Z"/>
+            <circle class="orb-ponto" r="7"><animateMotion dur="18s" repeatCount="indefinite"><mpath href="#orb-1"/></animateMotion></circle>
+            <circle class="orb-ponto" r="7"><animateMotion dur="18s" begin="-10s" repeatCount="indefinite"><mpath href="#orb-1"/></animateMotion></circle>
+          </g>
+          <g transform="rotate(-14 650 370)">
+            <path id="orb-2" class="orb-linha orb-linha--2" d="M370 370a280 105 0 1 0 560 0a280 105 0 1 0 -560 0Z"/>
+            <circle class="orb-ponto" r="6"><animateMotion dur="12s" begin="-4s" repeatCount="indefinite"><mpath href="#orb-2"/></animateMotion></circle>
+          </g>
+        </svg></div>
         <img src="assets/kauan-busto.webp" width="562" height="780" alt="Kauan Moacir de terno preto, camisa clara e gravata" data-i18n-alt="foto.alt" fetchpriority="high">
       </figure>
 
       <div class="hero__texto">
         <p class="hero__papel">
-          <span class="hero__prefixo" data-i18n="hero.prefixo">Atuo como</span>
-          <span class="rotativo" id="rotativo" aria-live="off">Web Developer</span><span class="cursor" aria-hidden="true"></span>
+          <span class="hero__prefixo" data-i18n="hero.prefixo">Eu crio</span>
+          <span class="rotativo" id="rotativo" aria-live="off">sites modernos</span><span class="cursor" aria-hidden="true"></span>
         </p>
-        <p class="hero__intro" data-i18n="hero.intro">Crio sites, automações e soluções com inteligência artificial que funcionam de verdade, do layout ao servidor.</p>
+        <p class="hero__intro" data-i18n="hero.intro">Sites, automações e soluções com inteligência artificial que funcionam de verdade, do layout ao servidor.</p>
         <div class="hero__acoes">
-          <a class="botao botao--cheio magnetico" href="#projetos" data-i18n="hero.projetos">Ver projetos</a>
-          <a class="botao magnetico" href="#contato" data-i18n="hero.falar">Falar comigo</a>
+          <a class="botao botao--verde magnetico" href="#projetos"><span data-i18n="hero.projetos">Ver projetos</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          <a class="botao botao--linha magnetico" href="/servicos/" data-i18n="hero.servicos">Serviços e preços</a>
         </div>
       </div>
 
+      <p class="hero__local"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-i18n="hero.local">Solidão, Brasil</span><span class="hero__sep" aria-hidden="true">•</span><span data-i18n="hero.remoto">Atendo remotamente no mundo todo</span></p>
+
       <a class="hero__rolar" href="#ferramentas" aria-label="Rolar para Ferramentas" data-i18n-aria="hero.rolar">
+        <span class="hero__rolar-txt" data-i18n="hero.rolar.txt">Role para ver mais</span>
         <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
       </a>
+      <div class="hero__redes">
+        <a href="https://github.com/MoacirK" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 2.9.8.1-.6.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg></a>
+        <a href="https://www.linkedin.com/in/kauanmoacir" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.5v.01M12 17v-6.5M12 13.5c0-2 1.2-3 2.6-3s2.4 1 2.4 3V17"/></svg></a>
+      </div>
     </section>
 
     <!-- FERRAMENTAS -->
     <section class="ferramentas" id="ferramentas" aria-labelledby="t-ferr">
       <div class="secao secao--topo">
         <h2 class="secao__titulo revela" id="t-ferr" data-i18n="ferr.titulo">Ferramentas e linguagens</h2>
-        <p class="secao__sub revela" data-i18n="ferr.sub">Passe o mouse em uma delas para ver como eu uso.</p>
+        <p class="secao__sub revela" data-i18n="ferr.sub">Passe o mouse ou toque em uma delas para ver como eu uso.</p>
       </div>
 
       <div class="faixas">
@@ -243,75 +283,51 @@
     <!-- SERVIÇOS -->
     <section class="secao servicos" id="servicos" aria-labelledby="t-serv">
       <div class="servicos__topo">
-        <h2 class="secao__titulo revela" id="t-serv" data-i18n="serv.titulo">Precisa de um site, de uma automação ou de IA no seu negócio? É só me chamar.</h2>
+        <h2 class="secao__titulo revela" id="t-serv" data-i18n="serv.titulo">Precisa de um site, de uma automação ou de um chatbot?</h2>
         <div class="servicos__chamada revela">
-          <p class="secao__sub" data-i18n="serv.sub">Atendo pessoas, pequenos negócios e empresas que querem tirar uma ideia do papel. Você fala o que precisa e eu cuido do resto, do design à publicação.</p>
-          <span class="botao-anel"><a class="botao botao--cheio botao--destaque magnetico" href="https://wa.me/5587996211083?text=Ol%C3%A1%2C%20Kauan!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20pedir%20um%20or%C3%A7amento." data-whatsapp target="_blank" rel="noopener"><span data-i18n="serv.cta">Pedir orçamento no WhatsApp</span><span class="botao--destaque__seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></span>
+          <p class="secao__sub" data-i18n="serv.sub">Planos, preços, clientes e exemplos funcionando estão no meu site de serviços.</p>
+          <span class="botao-anel"><a class="botao botao--cheio botao--destaque magnetico" href="/servicos/"><span data-i18n="serv.cta">Ver serviços e planos</span><span class="botao--destaque__seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></span>
         </div>
       </div>
 
+      <svg class="feixe" id="feixe-serv" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
+        <defs><linearGradient id="feixe-cor" x1="0" x2="1"><stop offset="0" stop-color="#8B5CF6"/><stop offset=".55" stop-color="#10B981"/><stop offset="1" stop-color="#34D399"/></linearGradient></defs>
+        <path d="M-20 240 C 180 40, 380 300, 600 150 S 1000 20, 1220 120"/>
+      </svg>
       <ul class="servicos__grade">
         <li class="servico revela luz-cursor">
-          <svg class="servico__icone" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M3 8h18"/></svg>
-          <div class="servico__cabeca">
+          <a class="servico__link" href="/servicos/#planos">
+            <svg class="servico__icone" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M3 8h18"/></svg>
             <h3 data-i18n="serv.1.t">Sites e landing pages</h3>
-            <p data-i18n="serv.1">Páginas rápidas, bonitas no celular e prontas para aparecer no Google.</p>
-          </div>
-          <ul class="servico__inclui">
-              <li data-i18n="serv.1.i1">Layout responsivo para celular e computador</li>
-              <li data-i18n="serv.1.i2">Otimização para buscadores (SEO)</li>
-              <li data-i18n="serv.1.i3">Publicação com domínio próprio e HTTPS</li>
-          </ul>
-          <p class="servico__ideal"><span data-i18n="serv.ideal">Ideal para</span> <strong data-i18n="serv.1.ideal">Profissionais autônomos, lojas e eventos</strong></p>
+            <p data-i18n="serv.1">Páginas rápidas, bonitas no celular e com pedido direto no WhatsApp.</p>
+            <span class="servico__acao"><span data-i18n="serv.ver.planos">Ver planos</span> <span aria-hidden="true">→</span></span>
+          </a>
         </li>
         <li class="servico revela luz-cursor">
-          <svg class="servico__icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h5v5H4zM15 13h5v5h-5z"/><path d="M9 8.5h3.5a2 2 0 0 1 2 2V13"/><path d="M6.5 11v4a2 2 0 0 0 2 2H15"/></svg>
-          <div class="servico__cabeca">
-            <h3 data-i18n="serv.2.t">Automações</h3>
-            <p data-i18n="serv.2">Fluxos que fazem por você as tarefas repetitivas e deixam os dados sempre organizados.</p>
-          </div>
-          <ul class="servico__inclui">
-              <li data-i18n="serv.2.i1">Mensagens automáticas no WhatsApp</li>
-              <li data-i18n="serv.2.i2">Dados indo sozinhos para planilhas e CRMs</li>
-              <li data-i18n="serv.2.i3">Resumos e relatórios gerados por IA</li>
-          </ul>
-          <p class="servico__ideal"><span data-i18n="serv.ideal">Ideal para</span> <strong data-i18n="serv.2.ideal">Negócios que perdem tempo com tarefas manuais</strong></p>
+          <a class="servico__link" href="/servicos/#solucoes">
+            <svg class="servico__icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9l-3 3 3 3M16 9l3 3-3 3M13.5 6l-3 12"/></svg>
+            <h3 data-i18n="serv.2.t">Automações com Python</h3>
+            <p data-i18n="serv.2">Robôs que preenchem sistemas no navegador e organizam planilhas sozinhos.</p>
+            <span class="servico__acao"><span data-i18n="serv.ver.detalhes">Ver detalhes</span> <span aria-hidden="true">→</span></span>
+          </a>
         </li>
         <li class="servico revela luz-cursor">
-          <svg class="servico__icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c.3 4 3 6.7 7 7-4 .3-6.7 3-7 7-.3-4-3-6.7-7-7 4-.3 6.7-3 7-7Z"/><path d="M19 15c.1 1.6 1.4 2.9 3 3-1.6.1-2.9 1.4-3 3-.1-1.6-1.4-2.9-3-3 1.6-.1 2.9-1.4 3-3Z"/></svg>
-          <div class="servico__cabeca">
-            <h3 data-i18n="serv.3.t">Integração com IA</h3>
-            <p data-i18n="serv.3">Coloco inteligência artificial dentro do seu site ou sistema, de forma segura e com custo sob controle.</p>
-          </div>
-          <ul class="servico__inclui">
-              <li data-i18n="serv.3.i1">Geração de textos, resumos e respostas</li>
-              <li data-i18n="serv.3.i2">Chave da API protegida no servidor</li>
-              <li data-i18n="serv.3.i3">Validação das respostas e limite de uso</li>
-          </ul>
-          <p class="servico__ideal"><span data-i18n="serv.ideal">Ideal para</span> <strong data-i18n="serv.3.ideal">Quem já tem um site ou sistema e quer ir além</strong></p>
+          <a class="servico__link" href="/servicos/#solucoes">
+            <svg class="servico__icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg>
+            <h3 data-i18n="serv.3.t">Chatbot com IA</h3>
+            <p data-i18n="serv.3">Atendimento no site ou no WhatsApp que responde seus clientes na hora.</p>
+            <span class="servico__acao"><span data-i18n="serv.ver.detalhes">Ver detalhes</span> <span aria-hidden="true">→</span></span>
+          </a>
         </li>
         <li class="servico revela luz-cursor">
-          <svg class="servico__icone" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
-          <div class="servico__cabeca">
+          <a class="servico__link" href="/servicos/#solucoes">
+            <svg class="servico__icone" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
             <h3 data-i18n="serv.4.t">Sistemas web</h3>
-            <p data-i18n="serv.4">Painéis, cadastros e ferramentas internas sob medida para o seu processo.</p>
-          </div>
-          <ul class="servico__inclui">
-              <li data-i18n="serv.4.i1">Telas de cadastro e painéis de controle</li>
-              <li data-i18n="serv.4.i2">Acesso por login e permissões por perfil</li>
-              <li data-i18n="serv.4.i3">Banco de dados organizado e seguro</li>
-          </ul>
-          <p class="servico__ideal"><span data-i18n="serv.ideal">Ideal para</span> <strong data-i18n="serv.4.ideal">Empresas que ainda controlam tudo em planilhas</strong></p>
+            <p data-i18n="serv.4">Painéis com login para controlar pedidos, cadastros e etapas.</p>
+            <span class="servico__acao"><span data-i18n="serv.ver.detalhes">Ver detalhes</span> <span aria-hidden="true">→</span></span>
+          </a>
         </li>
       </ul>
-
-      <h3 class="etapas__titulo revela" data-i18n="etapas">Como funciona</h3>
-      <ol class="etapas revela">
-        <li><strong data-i18n="et.1.t">Conversa</strong><span data-i18n="et.1">Você me conta a ideia e o que precisa.</span></li>
-        <li><strong data-i18n="et.2.t">Proposta</strong><span data-i18n="et.2">Combinamos escopo, prazo e valor.</span></li>
-        <li><strong data-i18n="et.3.t">Desenvolvimento</strong><span data-i18n="et.3">Mostro o andamento e ajusto com você.</span></li>
-        <li><strong data-i18n="et.4.t">Entrega</strong><span data-i18n="et.4">Publico no ar e explico como usar.</span></li>
-      </ol>
     </section>
 
     <!-- ATUAÇÃO -->
@@ -322,22 +338,22 @@
         <div class="atua__abas" role="tablist" aria-orientation="vertical" aria-label="Áreas de atuação" data-i18n-aria="atua.abas">
           <button class="atua__aba" type="button" role="tab" id="aba-1" aria-controls="painel-1" aria-selected="true" tabindex="0">
             <svg class="atua__glifo" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h5v5H4zM15 13h5v5h-5z"/><path d="M9 8.5h3.5a2 2 0 0 1 2 2V13"/><circle cx="17.5" cy="6.5" r="2.5"/><path d="M6.5 11v4a2 2 0 0 0 2 2H15"/></svg>
-            <span lang="en">Automation Engineer</span>
+            <span data-i18n="atua.1.t">Automações que trabalham por você</span>
           </button>
           <button class="atua__aba" type="button" role="tab" id="aba-2" aria-controls="painel-2" aria-selected="false" tabindex="-1">
             <svg class="atua__glifo" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v4a2 2 0 1 0 0 4v4h-4a2 2 0 1 1-4 0H3V9h4a2 2 0 1 0 0-4V3z"/><path d="M15 11h4a2 2 0 1 1 0 4h-4"/></svg>
-            <span lang="en">AI Solutions Engineer</span>
+            <span data-i18n="atua.2.t">Soluções com IA do começo ao fim</span>
           </button>
           <button class="atua__aba" type="button" role="tab" id="aba-3" aria-controls="painel-3" aria-selected="false" tabindex="-1">
             <svg class="atua__glifo" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 4.5-9 4.5-9-4.5z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></svg>
-            <span lang="en">Full Stack AI Developer</span>
+            <span data-i18n="atua.3.t">Sites e sistemas com IA</span>
           </button>
         </div>
         <div class="atua__paineis luz-cursor" title="Clique para ver a próxima área" data-i18n-title="atua.proximo">
           <span class="atua__dica" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-.6a6 6 0 0 1-4.7-2.3L4.4 15.9a1.6 1.6 0 0 1 2.4-2.1L9 16"/></svg></span>
           <div class="atua__painel" role="tabpanel" id="painel-1" aria-labelledby="aba-1">
             <svg class="atua__fundo" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h5v5H4zM15 13h5v5h-5z"/><path d="M9 8.5h3.5a2 2 0 0 1 2 2V13"/><circle cx="17.5" cy="6.5" r="2.5"/><path d="M6.5 11v4a2 2 0 0 0 2 2H15"/></svg>
-            <h3 lang="en">Automation Engineer</h3>
+            <h3 data-i18n="atua.1.t">Automações que trabalham por você</h3>
             <p data-i18n="atua.1">Crio fluxos inteligentes que conectam APIs, WhatsApp, CRMs e bancos de dados usando modelos de linguagem, com n8n, Make ou código próprio.</p>
             <h4 data-i18n="atua.exemplos">Na prática</h4>
             <ul class="atua__exemplos">
@@ -350,7 +366,7 @@
           </div>
           <div class="atua__painel" role="tabpanel" id="painel-2" aria-labelledby="aba-2" hidden>
             <svg class="atua__fundo" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v4a2 2 0 1 0 0 4v4h-4a2 2 0 1 1-4 0H3V9h4a2 2 0 1 0 0-4V3z"/><path d="M15 11h4a2 2 0 1 1 0 4h-4"/></svg>
-            <h3 lang="en">AI Solutions Engineer</h3>
+            <h3 data-i18n="atua.2.t">Soluções com IA do começo ao fim</h3>
             <p data-i18n="atua.2">Entendo a dor do cliente ou da empresa e construo a solução de ponta a ponta, unindo interface web, back-end e inteligência artificial.</p>
             <h4 data-i18n="atua.exemplos">Na prática</h4>
             <ul class="atua__exemplos">
@@ -363,12 +379,12 @@
           </div>
           <div class="atua__painel" role="tabpanel" id="painel-3" aria-labelledby="aba-3" hidden>
             <svg class="atua__fundo" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 4.5-9 4.5-9-4.5z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></svg>
-            <h3 lang="en">Full Stack AI Developer</h3>
-            <p data-i18n="atua.3">Aplicações e sites completos com Next.js, React, Python ou Node.js em que a IA faz parte do produto: chatbots personalizados, sistemas com RAG e dashboards inteligentes.</p>
+            <h3 data-i18n="atua.3.t">Sites e sistemas com IA</h3>
+            <p data-i18n="atua.3">Aplicações e sites completos com Next.js, React, Python ou Node.js em que a IA faz parte do produto: chatbots personalizados, busca inteligente nos documentos da empresa e painéis com resumos automáticos.</p>
             <h4 data-i18n="atua.exemplos">Na prática</h4>
             <ul class="atua__exemplos">
               <li data-i18n="atua.3.e1">Chatbot que responde com os dados da empresa</li>
-              <li data-i18n="atua.3.e2">Busca inteligente em documentos (RAG)</li>
+              <li data-i18n="atua.3.e2">Busca inteligente nos documentos da empresa</li>
               <li data-i18n="atua.3.e3">Painéis com resumos feitos por IA</li>
             </ul>
             <h4 data-i18n="atua.usa">Com o que eu faço</h4>
@@ -383,7 +399,7 @@
       <h2 class="secao__titulo revela" id="t-proj" data-i18n="proj.titulo">Projetos</h2>
       <p class="secao__sub revela" data-i18n="proj.sub">Trabalhos publicados, com código aberto no GitHub.</p>
 
-      <article class="projeto projeto--fm revela" id="fundo-magico">
+      <article class="projeto projeto--fm borda-luz revela" id="fundo-magico">
         <a class="projeto__imagem inclina" href="https://fundomagico.moacirk.com.br/" target="_blank" rel="noopener">
           <video class="fm__video" width="1000" height="780" muted loop playsinline preload="metadata" poster="assets/fundo-magico-poster.webp" aria-label="Demonstração do Fundo Mágico: o pedido é enviado e o fundo da página muda na hora" data-i18n-aria="fm.video">
             <source src="assets/fundo-magico.mp4" type="video/mp4">
@@ -392,7 +408,8 @@
         </a>
         <div class="projeto__info fm" data-face="resumo">
           <div class="fm__face fm__resumo" id="fm-resumo">
-            <h3 style="--i:0">Fundo Mágico</h3>
+            <p class="projeto__selo" style="--i:0" data-i18n="fm.selo">Projeto em destaque · Web app + IA</p>
+            <h3 style="--i:0">Fundo <span class="verde">Mágico</span></h3>
             <p style="--i:1" data-i18n="fm.desc">Você descreve o fundo que imagina e a inteligência artificial do Google Gemini cria o HTML e o CSS. O resultado é aplicado na hora à própria página, e o código gerado fica disponível para copiar.</p>
             <ul class="projeto__pontos" style="--i:2">
               <li data-i18n="fm.1">Back-end serverless na Vercel, com a chave da API protegida no servidor</li>
@@ -549,7 +566,7 @@
     <a href="#topo" data-i18n="rodape.topo">Voltar ao topo</a>
   </footer>
 
-  <script src="i18n.js"></script>
-  <script src="script.js"></script>
+  <script src="i18n.js?v=20261215f"></script>
+  <script src="script.js?v=20261215f"></script>
 </body>
 </html>
