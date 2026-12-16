@@ -320,7 +320,7 @@ p { margin: 0; }
   transform-origin: 0 0;
   will-change: transform;
 }
-.entrada__nome--2 { color: transparent; -webkit-text-stroke: 2px var(--tinta); }
+.entrada__nome--2 { color: var(--tinta); -webkit-text-stroke: 0; }
 /* cada letra surge desfocada e sobe um pouquinho */
 .entrada__nome .letra {
   display: inline-block;
@@ -1997,4 +1997,31 @@ h1, h2, h3 { letter-spacing: -.03em; }
 @media (min-width: 901px) {
   /* a foto desce até o pé do topo sem deixar o topo mais alto que a tela */
   .hero__foto { margin-bottom: calc(-1 * clamp(1.5rem, 4vh, 3rem)); }
+}
+
+/* =========================================================
+   Celular leve (16/12): sem desfoque e sem redesenhar a cada quadro
+   ========================================================= */
+@media (max-width: 900px), (pointer: coarse) {
+  *, *::before, *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  .painel { background: rgba(32, 14, 66, .97); }
+  [data-theme="light"] .painel { background: rgba(240, 233, 250, .97); }
+  /* as luzes do fundo ficam paradas: com elas mexendo, tudo por cima era redesenhado */
+  .ambiente i { animation: none !important; will-change: auto; }
+  /* borda girando do Fundo Mágico fica parada */
+  .borda-luz::after, .projeto--fm::after { animation: none !important; }
+  /* entrada sem desfoque */
+  .revela { filter: none !important; }
+  /* órbitas: o conjunto gira devagar em vez de redesenhar as bolinhas com brilho */
+  .orb-ponto { filter: none; }
+  .hero__orbitas { animation: orbitas-giram 14s ease-in-out infinite alternate; will-change: transform; }
+  @keyframes orbitas-giram { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero__orbitas { animation: none; }
+}
+
+/* entrada no celular: letras surgem sem desfoque, que pesa */
+@media (max-width: 900px), (pointer: coarse) {
+  .entrada__nome .letra { filter: none; transition: opacity .32s ease, transform .45s cubic-bezier(.2,.9,.25,1.15); }
 }

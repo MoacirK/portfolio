@@ -865,3 +865,64 @@ details[open] { background: rgb(255 255 255 / .06); border-color: rgb(188 159 23
   .menu.is-aberto { opacity: 1; transition: opacity .2s; }
   .menu a, .menu.is-aberto a { opacity: 1; transform: none; filter: none; transition: none; }
 }
+
+/* =========================================================
+   Celular leve (16/12): só animações que a placa de vídeo faz sozinha
+   (mover, girar, aumentar e sumir). Nada de desfoque nem de redesenhar.
+   ========================================================= */
+
+/* Menu: sai do botão crescendo, sem recorte nem desfoque */
+@media (max-width: 52rem) {
+  .menu, .menu.is-aberto {
+    clip-path: none; animation: none;
+    transform-origin: var(--ox) var(--oy);
+    background: #2A1258;
+    box-shadow: 0 1.4rem 3rem -1rem rgb(0 0 0 / .6);
+  }
+  .menu {
+    opacity: 0; transform: scale(.3);
+    transition: transform .3s cubic-bezier(.55, 0, .7, .2), opacity .25s ease, visibility 0s .3s;
+  }
+  .menu.is-aberto {
+    opacity: 1; transform: none;
+    transition: transform .55s cubic-bezier(.34, 1.4, .64, 1), opacity .2s ease, visibility 0s;
+  }
+  /* onda verde que sai da borda: um anel que aumenta e some */
+  .menu::before {
+    content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none;
+    border: 2px solid #2DF240; opacity: 0;
+  }
+  .menu.is-aberto::before { animation: menu-onda .8s .15s ease-out both; }
+  @keyframes menu-onda { 0% { opacity: .8; transform: scale(1); } 100% { opacity: 0; transform: scale(1.06, 1.1); } }
+  .menu a, .menu.is-aberto a { filter: none; }
+  .menu a { opacity: 0; transform: translateX(1.2rem); transition: opacity .15s, transform .15s, background-color .2s, color .2s; }
+  .menu.is-aberto a {
+    opacity: 1; transform: none;
+    transition: opacity .3s calc(.1s + var(--i, 0) * .05s), transform .45s calc(.1s + var(--i, 0) * .05s) cubic-bezier(.34, 1.5, .64, 1), background-color .2s, color .2s;
+  }
+  .menu-botao { transition: transform .45s cubic-bezier(.34, 1.5, .64, 1), background-color .3s, border-color .3s; }
+}
+
+@media (max-width: 62rem), (pointer: coarse) {
+  /* desfoque por trás é o que mais pesa no celular: some, e os fundos ficam firmes */
+  *, *::before, *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  .topo { background: rgb(30 11 61 / .97); }
+  .retrato__selo, .cartao-flutuante { background: rgb(30 11 61 / .95); }
+  /* entrada dos cartões sem desfoque */
+  [data-reveal] { filter: none !important; }
+  /* borda girando redesenha a cada quadro: fica parada */
+  .borda-luz::after, .plano--anual::after, .plano--anual::before { animation: none !important; }
+  /* circuito: em vez de redesenhar o desenho todo, ele flutua inteiro */
+  .circuito * { animation: none !important; }
+  .circuito { animation: circuito-flutua 7s ease-in-out infinite; will-change: transform; }
+  @keyframes circuito-flutua { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-6px, -10px); } }
+  .hero__brilho, .cartao-flutuante, .mock__navegador, .mock__celular { will-change: transform; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .circuito { animation: none; }
+}
+@media (max-width: 62rem), (pointer: coarse) {
+  /* no topo do celular só o circuito se mexe; o resto fica parado e leve */
+  .hero__brilho, .cartao-flutuante { animation: none !important; }
+  .menu { will-change: transform, opacity; }
+}

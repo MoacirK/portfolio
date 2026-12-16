@@ -1338,5 +1338,7 @@ seguirLinha(document.querySelector('.trajetoria'), 10, false);
 // ---------- Órbitas atrás da foto: param se a pessoa pediu menos movimento ----------
 (() => {
   const svg = document.querySelector('.hero__orbitas svg');
-  if (svg && menosMovimento && svg.pauseAnimations) svg.pauseAnimations();
+  // no celular as bolinhas param (o conjunto gira pelo CSS): redesenhar o desenho todo pesa
+  const celular = matchMedia('(max-width: 900px), (pointer: coarse)').matches;
+  if (svg && (menosMovimento || celular) && svg.pauseAnimations) svg.pauseAnimations();
 })();
