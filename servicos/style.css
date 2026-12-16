@@ -906,7 +906,8 @@ details[open] { background: rgb(255 255 255 / .06); border-color: rgb(188 159 23
 @media (max-width: 62rem), (pointer: coarse) {
   /* desfoque por trás é o que mais pesa no celular: some, e os fundos ficam firmes */
   *, *::before, *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
-  .topo { background: rgb(30 11 61 / .97); }
+  .topo, .topo.is-rolado { background: none; }
+  .topo__barra, .topo.is-rolado .topo__barra { background: rgb(26 13 52); }
   .retrato__selo, .cartao-flutuante { background: rgb(30 11 61 / .95); }
   /* entrada dos cartões sem desfoque */
   [data-reveal] { filter: none !important; }
@@ -924,4 +925,10 @@ details[open] { background: rgb(255 255 255 / .06); border-color: rgb(188 159 23
 }
 @media (max-width: 62rem), (pointer: coarse) {
   .menu { will-change: transform, opacity; }
+}
+
+/* Celular: sem o desfoque, as regras ficam com fundo firme e o feixe mais apagado, para o texto ler bem (16/12) */
+@media (max-width: 62rem), (pointer: coarse) {
+  .regra { background: rgb(24 14 48 / .96); }
+  .feixe { opacity: .45; }
 }
