@@ -912,8 +912,9 @@ details[open] { background: rgb(255 255 255 / .06); border-color: rgb(188 159 23
   [data-reveal] { filter: none !important; }
   /* borda girando redesenha a cada quadro: fica parada */
   .borda-luz::after, .plano--anual::after, .plano--anual::before { animation: none !important; }
-  /* circuito: em vez de redesenhar o desenho todo, ele flutua inteiro */
-  .circuito * { animation: none !important; }
+  /* circuito: continua vivo no celular, mas sem o brilho borrado que pesa a cada quadro */
+  .circuito .pulsos path, .circuito circle { filter: none !important; }
+  .circuito .pulsos path { stroke-width: 3.5; }
   .circuito { animation: circuito-flutua 7s ease-in-out infinite; will-change: transform; }
   @keyframes circuito-flutua { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-6px, -10px); } }
   .hero__brilho, .cartao-flutuante, .mock__navegador, .mock__celular { will-change: transform; }
@@ -922,7 +923,5 @@ details[open] { background: rgb(255 255 255 / .06); border-color: rgb(188 159 23
   .circuito { animation: none; }
 }
 @media (max-width: 62rem), (pointer: coarse) {
-  /* no topo do celular só o circuito se mexe; o resto fica parado e leve */
-  .hero__brilho, .cartao-flutuante { animation: none !important; }
   .menu { will-change: transform, opacity; }
 }

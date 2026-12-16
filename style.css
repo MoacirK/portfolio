@@ -2025,3 +2025,14 @@ h1, h2, h3 { letter-spacing: -.03em; }
 @media (max-width: 900px), (pointer: coarse) {
   .entrada__nome .letra { filter: none; transition: opacity .32s ease, transform .45s cubic-bezier(.2,.9,.25,1.15); }
 }
+
+/* Faixas de ferramentas: o JavaScript move e dá para arrastar com o dedo ou o mouse (16/12) */
+.faixas-js .faixa__trilho { animation: none !important; will-change: transform; }
+.faixas-js .faixa { cursor: grab; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.faixas-js .faixa.arrastando { cursor: grabbing; }
+.faixas-js .faixa__trilho li { cursor: inherit; }
+.faixas-js .faixa__trilho img { -webkit-user-drag: none; pointer-events: none; }
+.faixas-js .faixa.arrastando .faixa__trilho li { translate: none; }
+@media (hover: hover) {
+  .faixas-js .faixa.arrastando .faixa__trilho li small { max-width: 0; max-height: 0; opacity: 0; margin-top: 0; }
+}

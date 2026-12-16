@@ -29,6 +29,105 @@ if (!menosMovimento) {
   });
 }
 
+// ---------- Faixas de ferramentas: andam sozinhas e dá para arrastar com o dedo ou o mouse ----------
+(() => {
+  if (menosMovimento) return;
+  const secao = document.getElementById('ferramentas');
+  const faixas = [...document.querySelectorAll('.faixa')].map((faixa) => {
+    const trilho = faixa.querySelector('.faixa__trilho');
+    return {
+      faixa, trilho,
+      lado: faixa.classList.contains('faixa--reversa') ? 1 : -1,
+      duracao: parseFloat(trilho.style.animationDuration || getComputedStyle(trilho).animationDuration) || 45,
+      metade: 0, velAuto: 0, x: 0, vel: 0,
+      arrasto: null, sobre: false,
+    };
+  });
+  if (!faixas.length) return;
+  const medir = () => faixas.forEach((f) => {
+    const vao = parseFloat(getComputedStyle(f.trilho).columnGap) || 0;
+    f.metade = (f.trilho.scrollWidth + vao) / 2;
+    f.velAuto = f.metade / f.duracao;
+  });
+  medir();
+  faixas.forEach((f) => { if (f.lado > 0) f.x = -f.metade; });
+  raiz.classList.add('faixas-js');
+  addEventListener('resize', medir);
+
+  // mantém a posição sempre dentro de uma volta, para o movimento não ter fim
+  const prender = (f) => { if (!f.metade) return; f.x %= f.metade; if (f.x > 0) f.x -= f.metade; };
+  const pintar = (f) => { f.trilho.style.transform = `translate3d(${f.x.toFixed(1)}px,0,0)`; };
+
+  let naTela = true, ultimo = 0, rodando = false;
+  function quadro(t) {
+    const dt = ultimo ? Math.min((t - ultimo) / 1000, 0.05) : 0;
+    ultimo = t;
+    const parada = secao && secao.classList.contains('ferr-parada');
+    faixas.forEach((f) => {
+      if (f.arrasto) return;
+      if (parada) { f.vel = 0; return; }
+      const alvo = f.sobre ? 0 : f.lado * f.velAuto;
+      f.vel += (alvo - f.vel) * Math.min(1, dt * 2.2); // depois de soltar, desacelera aos poucos
+      f.x += f.vel * dt;
+      prender(f); pintar(f);
+    });
+    if (naTela || faixas.some((f) => f.arrasto)) requestAnimationFrame(quadro);
+    else { rodando = false; ultimo = 0; }
+  }
+  const ligar = () => { if (!rodando) { rodando = true; ultimo = 0; requestAnimationFrame(quadro); } };
+  if (secao) new IntersectionObserver(([e]) => { naTela = e.isIntersecting; if (naTela) ligar(); }).observe(secao);
+  ligar();
+
+  faixas.forEach((f) => {
+    const { faixa } = f;
+    faixa.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') f.sobre = true; });
+    faixa.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') f.sobre = false; });
+    faixa.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;
+      f.arrasto = { id: e.pointerId, x0: e.clientX, y0: e.clientY, pos0: f.x, ativo: false, pontos: [[e.timeStamp, e.clientX]] };
+    });
+    faixa.addEventListener('pointermove', (e) => {
+      const a = f.arrasto;
+      if (!a || a.id !== e.pointerId) return;
+      const dx = e.clientX - a.x0;
+      if (!a.ativo) {
+        if (Math.abs(dx) < 6) return;
+        if (Math.abs(e.clientY - a.y0) > Math.abs(dx)) { f.arrasto = null; return; } // é rolagem da página
+        a.ativo = true;
+        faixa.classList.add('arrastando');
+        try { faixa.setPointerCapture(e.pointerId); } catch {}
+      }
+      f.x = a.pos0 + dx;
+      a.pontos.push([e.timeStamp, e.clientX]);
+      if (a.pontos.length > 6) a.pontos.shift();
+      prender(f); pintar(f);
+      a.pos0 = f.x - dx; // a posição pode ter dado a volta
+    });
+    const soltar = (e) => {
+      const a = f.arrasto;
+      if (!a || a.id !== e.pointerId) return;
+      f.arrasto = null;
+      faixa.classList.remove('arrastando');
+      if (!a.ativo) return;
+      const [t0, x0] = a.pontos[0], [t1, x1] = a.pontos[a.pontos.length - 1];
+      const v = t1 > t0 ? ((x1 - x0) / (t1 - t0)) * 1000 : 0;
+      f.vel = Math.max(-3000, Math.min(3000, v)); // continua no embalo do arrasto
+      ligar();
+    };
+    faixa.addEventListener('pointerup', soltar);
+    faixa.addEventListener('pointercancel', soltar);
+    // trackpad ou mouse com rolagem lateral (ou Shift + rodinha)
+    faixa.addEventListener('wheel', (e) => {
+      const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : (e.shiftKey ? e.deltaY : 0);
+      if (!d) return;
+      e.preventDefault();
+      f.x -= d; f.vel = 0;
+      prender(f); pintar(f);
+    }, { passive: false });
+    faixa.addEventListener('dragstart', (e) => e.preventDefault());
+  });
+})();
+
 // ---------- Idioma (português / inglês) ----------
 const botoesIdioma = document.querySelectorAll('#idioma button');
 const originais = new Map(); // guarda o texto em português de cada elemento
