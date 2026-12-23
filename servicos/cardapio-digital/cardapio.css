@@ -2,6 +2,8 @@
 .cd .topo__barra { justify-content: space-between; }
 .cd-voltar { margin-left: auto; color: var(--texto-2); font-weight: 600; font-size: .95rem; text-decoration: none; }
 .cd-voltar:hover { color: var(--texto); text-decoration: underline; }
+.cd-voltar { white-space: nowrap; }
+.cd-voltar span + span { display: none; }
 .cd-topo { padding: clamp(2.5rem, 6vw, 5rem) 0 clamp(2rem, 5vw, 4rem); }
 .cd-topo__grade { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: center; gap: clamp(2.5rem, 6vw, 5rem); }
 .cd-topo h1 { font-size: clamp(2.4rem, 5vw, 4rem); }
@@ -93,7 +95,21 @@
   .cd-duvidas .cabecalho { margin-bottom: 0; }
 }
 @media (max-width: 34rem) {
-  .cd-voltar { display: none; }
+  /* no celular cabe só "Serviços" */
+  .cd-voltar { padding: .7rem .3rem; font-size: .9rem; }
+  .cd-voltar span:first-child { display: none; }
+  .cd-voltar span + span { display: inline; }
+  .cd .topo__barra { gap: .5rem; padding-inline: .9rem .6rem; }
+  .cd .topo__barra .marca { font-size: 1.05rem; }
+  .cd .topo__barra .botao { padding-inline: .8rem; font-size: .84rem; white-space: nowrap; }
   .cd-inclui { grid-template-columns: 1fr; gap: 1.4rem; }
 }
+@media (max-width: 24.5rem) {
+  .cd .topo__barra { gap: .3rem; padding-inline: .7rem .4rem; }
+  .cd .topo__barra .marca { font-size: .92rem; }
+  .cd-voltar { font-size: .8rem; }
+  .cd .topo__barra .botao { padding-inline: .6rem; font-size: .75rem; }
+}
+/* telas muito estreitas: o orçamento fica no botão do WhatsApp, no canto */
+@media (max-width: 21.5rem) { .cd .topo__barra .botao[href*="wa.me"] { display: none; } .cd .topo__barra .cd-voltar { font-size: .9rem; } }
 @media (prefers-reduced-motion: reduce) { .cd-tela, .cd-balao { animation: none; } }
