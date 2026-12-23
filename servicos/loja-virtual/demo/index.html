@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Demonstração de loja virtual | Kauan Moacir</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#fffcf5">
+  <link rel="icon" href="fotos/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Marcellus&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilo.css?v=20261223d">
+  <script>if (self !== top) document.documentElement.classList.add('dentro');</script>
+</head>
+<body>
+  <div class="fundo" aria-hidden="true"><span></span><span></span><span></span></div>
+  <a class="pular" href="#pecas">Pular para as peças</a>
+  <p id="aviso" class="aviso">Demonstração: nada é vendido nem enviado. <a href="../">Voltar</a></p>
+
+  <header class="topo">
+    <a class="marca" href="#inicio">
+      <img src="fotos/logo.jpg" alt="" width="40" height="40">
+      <span>Point Beauty</span>
+    </a>
+    <nav aria-label="Principal">
+      <a class="so-largo" href="#pecas">Peças</a>
+      <a class="so-largo" href="#loja">A loja</a>
+      <button type="button" id="abrir-sacola" class="botao-sacola" aria-label="Abrir sacola">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12.5H6.2zM9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+        <span id="contador" hidden>0</span>
+      </button>
+    </nav>
+  </header>
+
+  <main id="inicio">
+    <section class="capa" aria-labelledby="campanha-titulo">
+      <div id="capa-foto" class="capa-foto" hidden></div>
+      <div class="capa-texto">
+        <h1 id="campanha-titulo"></h1>
+        <p id="campanha-texto"></p>
+        <button type="button" id="ver-looks" class="botao">Ver looks</button>
+      </div>
+    </section>
+
+    <section class="arara-secao" aria-label="Peças na arara">
+      <div class="arara"><ul id="arara"></ul></div>
+      <p id="frase-arara" class="assinatura" hidden></p>
+    </section>
+
+    <button type="button" id="faixa-promo" class="faixa-promo" hidden>
+      <span class="sr-only" id="faixa-promo-texto"></span>
+      <span class="faixa-promo-trilho" aria-hidden="true"></span>
+    </button>
+
+    <section id="pecas" class="secao">
+      <div class="cabecalho-pecas">
+        <h2>Peças</h2>
+        <div class="resumo">
+          <p id="contagem" class="contagem" aria-live="polite"></p>
+          <button type="button" id="limpar-filtros" class="limpar" data-limpar hidden>Limpar filtros</button>
+        </div>
+      </div>
+      <div class="filtros">
+        <div id="filtro-ocasiao" class="opcoes" role="group" aria-label="Categoria"></div>
+        <div class="tamanho">
+          <button type="button" id="tamanho-botao" class="tamanho-botao" aria-haspopup="listbox" aria-expanded="false" aria-controls="tamanho-lista">
+            <span id="tamanho-rotulo">Tamanho</span>
+            <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg>
+          </button>
+          <button type="button" id="tamanho-limpar" class="tamanho-limpar" aria-label="Remover filtro de tamanho" hidden>
+            <svg class="xis" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7"/></svg>
+          </button>
+          <div id="tamanho-lista" class="tamanho-lista" role="listbox" aria-label="Tamanho" hidden></div>
+        </div>
+      </div>
+      <div id="vazio" class="vazio" hidden>
+        <p>Nenhuma peça com esses filtros. Escolha outra categoria ou outro tamanho.</p>
+        <button type="button" class="limpar" data-limpar>Limpar filtros</button>
+      </div>
+      <ul id="grade" class="grade"></ul>
+    </section>
+
+    <figure id="faixa" class="faixa" hidden></figure>
+
+    <section id="clientes" class="secao" hidden>
+      <div class="clientes-topo">
+        <h2>Clientes Point Beauty</h2>
+        <p id="media-notas" class="media-notas"></p>
+      </div>
+      <ul id="depoimentos" class="depoimentos"></ul>
+    </section>
+
+    <section id="loja" class="secao loja">
+      <div id="loja-foto" class="loja-foto" hidden></div>
+      <div>
+        <h2>Visite a loja</h2>
+        <dl>
+          <dt>Endereço</dt><dd id="endereco"></dd>
+          <dt>Horário</dt><dd id="horario"></dd>
+          <dt>Formas de pagamento</dt><dd id="pagamentos"></dd>
+          <dt>Entrega e troca</dt><dd id="entrega"></dd>
+        </dl>
+        <div class="acoes">
+          <button type="button" id="loja-whats" class="botao whats">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.1 7.6c-.3 0-.7.1-1 .5-.4.5-.7 1.3-.4 2.3.5 1.8 2.5 3.9 4.6 4.6 1 .3 1.8 0 2.3-.4.3-.3.5-.7.5-1l-1.8-1-.9.9c-1-.4-2.3-1.6-2.7-2.6l.8-.9-.9-1.9c-.1-.3-.3-.5-.5-.5z" fill="currentColor"/></svg>
+            Chamar no WhatsApp
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <img src="fotos/logo.jpg" alt="" width="56" height="56" loading="lazy">
+    <p id="frase-rodape" hidden></p>
+  </footer>
+
+  <div id="barra" class="barra" hidden>
+    <span><strong id="barra-qtd"></strong><span id="barra-total"></span></span>
+    <button type="button" id="barra-abrir" class="botao">Ver sacola</button>
+  </div>
+
+  <dialog id="peca" class="peca folha" aria-labelledby="peca-nome">
+    <div class="folha-corpo">
+      <div id="peca-imagem" class="peca-imagem"></div>
+      <div class="detalhes">
+        <h2 id="peca-nome"></h2>
+        <p id="peca-preco" class="preco"></p>
+        <p id="peca-economia" class="economia" hidden></p>
+        <p id="peca-ocasioes" class="etiquetas"></p>
+        <fieldset id="peca-cores" hidden></fieldset>
+        <fieldset id="peca-tamanhos"></fieldset>
+        <p id="peca-erro" class="erro" role="alert"></p>
+        <p class="links">
+          <button type="button" id="peca-duvida">Tirar dúvida no WhatsApp</button>
+        </p>
+      </div>
+    </div>
+    <div class="folha-rodape">
+      <button type="button" id="quero" class="botao">Adicionar à sacola</button>
+    </div>
+    <form method="dialog" class="fechar-form"><button class="fechar" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
+  </dialog>
+
+  <dialog id="visor" class="visor" aria-label="Fotos e vídeos da cliente">
+    <div id="visor-trilho" class="visor-trilho"></div>
+    <p id="visor-conta" class="visor-conta" aria-live="polite"></p>
+    <form method="dialog" class="fechar-form"><button class="fechar" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
+  </dialog>
+
+  <dialog id="sacola" class="sacola folha" aria-labelledby="sacola-titulo">
+    <div class="folha-corpo">
+      <h2 id="sacola-titulo">Sua sacola</h2>
+      <div id="sacola-vazia" class="sacola-vazia">
+        <p>A sacola está vazia. Toque em uma peça para escolher o tamanho.</p>
+        <button type="button" id="ir-pecas" class="botao contorno">Ver peças</button>
+      </div>
+      <ul id="itens"></ul>
+    </div>
+    <div id="fechamento" class="folha-rodape">
+      <p class="total">Total <strong id="total"></strong></p>
+      <button type="button" id="enviar" class="botao">Enviar pedido pelo WhatsApp</button>
+      <button type="button" id="mais-roupas" class="botao contorno">Adicionar mais roupas</button>
+      <p class="nota">A loja confirma a disponibilidade e combina o pagamento na conversa.</p>
+    </div>
+    <form method="dialog" class="fechar-form"><button class="fechar" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
+  </dialog>
+
+  <dialog id="adicionada" class="adicionada folha" aria-labelledby="adicionada-titulo">
+    <div class="folha-corpo">
+      <div class="adicionada-topo">
+        <span class="check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <h2 id="adicionada-titulo">Adicionada à sacola</h2>
+      </div>
+      <div id="adicionada-item" class="adicionada-item"></div>
+      <p id="adicionada-resumo" class="adicionada-resumo"></p>
+    </div>
+    <div class="folha-rodape adicionada-acoes">
+      <button type="button" id="continuar" class="botao">Adicionar mais roupas</button>
+      <button type="button" id="ver-sacola" class="botao contorno">Ver sacola e finalizar pedido</button>
+    </div>
+    <form method="dialog" class="fechar-form"><button class="fechar" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
+  </dialog>
+
+  <dialog id="mensagem" class="adicionada folha" aria-labelledby="mensagem-titulo">
+    <div class="folha-corpo">
+      <h2 id="mensagem-titulo">Mensagem no WhatsApp da loja</h2>
+      <p id="mensagem-texto" class="balao"></p>
+      <p class="nota">É uma demonstração: nada foi enviado. Na sua loja, esta mensagem chega no seu WhatsApp.</p>
+    </div>
+    <div class="folha-rodape">
+      <button type="button" id="novo-pedido" class="botao">Montar outro pedido</button>
+    </div>
+    <form method="dialog" class="fechar-form"><button class="fechar" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
+  </dialog>
+
+  <script src="dados.js?v=20261223d"></script>
+  <script src="app.js?v=20261223d"></script>
+</body>
+</html>
