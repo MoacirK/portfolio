@@ -23,7 +23,8 @@
     const foto = $('.hero__foto img');
     const letra = (document.fonts?.load('800 1em "Bricolage Grotesque"') ?? Promise.resolve()).catch(() => {}).then(() => encher(.55));
     const imagem = foto.decode().catch(() => {}).then(() => letra).then(() => encher(1));
-    await Promise.race([Promise.all([letra, imagem, espera(1500)]), espera(4200)]);
+    await Promise.race([Promise.all([letra, imagem, espera(1500)]), espera(15000)]);
+    await window.deslize.folga();
     try {
       const bolinha = $('.abertura .ponto'), pula = $('.abertura__pula'), destino = $('.hero__nome .ponto');
       const a = bolinha.getBoundingClientRect();

@@ -189,12 +189,31 @@
   <link rel="icon" href="assets/favicon.svg?v=20261224i" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261224z">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="preload" as="style" href="style.css?v=20261226b">
+  <link rel="preload" as="image" href="assets/kauan-meio.webp" fetchpriority="high">
+  <style>
+    :root { --ceu: linear-gradient(#2F8FE0, #BFE1FA); }
+    [data-periodo="tarde"] { --ceu: linear-gradient(#0F55B3, #F09A4B 85%); }
+    [data-periodo="noite"] { --ceu: radial-gradient(circle at 12% 22%, #fff 0 1.5px, transparent 2px), radial-gradient(circle at 27% 68%, #fff 0 1px, transparent 1.5px), radial-gradient(circle at 44% 14%, #fff 0 1.5px, transparent 2px), radial-gradient(circle at 63% 80%, #fff 0 1px, transparent 1.5px), radial-gradient(circle at 86% 58%, #fff 0 1.5px, transparent 2px), radial-gradient(circle at 92% 16%, #fff 0 1px, transparent 1.5px), linear-gradient(#010B24, #0A3F8A); }
+    .carga { display: none; }
+    .carregando { overflow: hidden; }
+    .carregando .carga, .saudando .carga { position: fixed; inset: 0; z-index: 101; display: grid; place-content: center; justify-items: center; gap: 1.1rem; background: var(--ceu); color: #fff; font: 600 1rem/1 "Plus Jakarta Sans", system-ui, sans-serif; }
+    .saudando .carga { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .3s, visibility .3s; }
+    [data-periodo="dia"] .carga { color: #04163B; }
+    .carga > * { animation: carga-vem .3s .4s both; }
+    .carga svg { display: block; width: 5.5rem; height: 5.5rem; }
+    /* a barra anda devagar sozinha e salta quando cada parte chega */
+    .carga__linha { position: relative; width: 11rem; height: .3rem; overflow: hidden; border-radius: 1rem; background: rgb(6 8 14 / .35); }
+    .carga__linha i { display: block; height: 100%; border-radius: 1rem; background: #2DF240; transform-origin: 0 50%; transform: scaleX(var(--carga, .06)); transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+    .carga__linha::before { content: ""; position: absolute; inset: 0; border-radius: 1rem; background: #2DF240; transform-origin: 0 50%; animation: carga-anda 14s cubic-bezier(.1, .6, .4, 1) both; }
+    @keyframes carga-anda { from { transform: scaleX(.06); } to { transform: scaleX(.8); } }
+    @keyframes carga-vem { from { opacity: 0; } }
+  </style>
   <script>
     document.documentElement.classList.add('js');
     // Se algum script falhar, o conteúdo aparece mesmo assim.
-    window.addEventListener('error', () => document.documentElement.classList.remove('js'));
+    window.addEventListener('error', () => document.documentElement.classList.remove('js', 'carregando'));
     // Chegou por um link de seção (ex.: #planos): a página abre no topo primeiro,
     // para a pessoa ver que é uma página nova, e só depois desce até a seção.
     if (location.hash.length > 1) {
@@ -204,17 +223,44 @@
       // saudação de entrada pela hora de quem abriu
       (function (h, raiz) {
         raiz.dataset.periodo = h >= 5 && h < 12 ? 'dia' : h >= 12 && h < 18 ? 'tarde' : 'noite';
-        raiz.classList.add('saudando');
-        setTimeout(function () { raiz.classList.remove('saudando'); }, 3700);
+        raiz.classList.add('carregando');
       })(new Date().getHours(), document.documentElement);
     }
   </script>
-  <script src="../deslize.js?v=20261224z" defer></script>
+  <script src="../deslize.js?v=20261226a" defer></script>
   <script src="script.js?v=20261224z" defer></script>
-  <script src="../topo-whatsapp.js?v=20261225a" defer></script>
-  <script src="../navegador-app.js?v=20261224a" defer></script>
+  <script src="../topo-whatsapp.js?v=20261226a" defer></script>
+  <script src="../navegador-app.js?v=20261226a" defer></script>
 </head>
 <body>
+  <div class="carga" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><linearGradient id="verde-carga" x1="1" y1="0" x2="0" y2="1"><stop stop-color="#8BFF93"/><stop offset=".5" stop-color="#2DF240"/><stop offset="1" stop-color="#0FA628"/></linearGradient></defs><rect x="1" y="1" width="98" height="98" rx="25" fill="#06080E" stroke="#fff" stroke-opacity=".2" stroke-width="1.600"/><g transform="translate(12.500 12.500) scale(.75)"><path fill="#fff" d="M6 18H20V82H6ZM23.500 59 31 47.700 52 82H38ZM36 18H50L70 50 58.900 54.600ZM80 18H94V82H80Z"/><path fill="url(#verde-carga)" d="M20 46V67L50 18H36ZM59 54 80 18H94L66 66Z"/></g></svg><span class="carga__linha"><i></i></span><span>Carregando…</span></div>
+  <script>
+    // Segura a saudação até letras, foto e scripts chegarem e o aparelho parar de engasgar.
+    // Em aparelho rápido isso dura um instante e a tela de carregamento nem chega a aparecer.
+    (function (raiz) {
+      if (!raiz.classList.contains('carregando')) return;
+      var feitos = 0;
+      var conta = function () { raiz.style.setProperty('--carga', Math.min(1, .06 + ++feitos * .235)); };
+      var pagina = new Promise(function (r) { document.addEventListener('DOMContentLoaded', r); });
+      var letras = pagina.then(function () { return Promise.all([document.fonts.load('700 1em "Bricolage Grotesque"'), document.fonts.load('400 1em "Plus Jakarta Sans"')]); }).catch(function () {});
+      var foto = pagina.then(function () { return document.querySelector('.retrato img').decode(); }).catch(function () {});
+      [pagina, letras, foto].forEach(function (p) { p.then(conta); });
+      // uma foto ou letra que não chega não pode prender ninguém: no máximo mais 8 s
+      setTimeout(function () { raiz.classList.remove('carregando'); }, 30000);
+      pagina.then(function () { return Promise.race([Promise.all([letras, foto]), new Promise(function (r) { setTimeout(r, 8000); })]); })
+        .then(function () { return window.deslize && deslize.folga(); })
+        .then(function () {
+          if (!raiz.classList.contains('carregando')) return;
+          conta();
+          var fim = function () { raiz.classList.remove('saudando'); };
+          document.querySelector('.saudacao').addEventListener('animationend', function (e) { if (e.target === this) setTimeout(fim, 1100); });
+          setTimeout(fim, 9000);
+          raiz.classList.replace('carregando', 'saudando');
+        });
+    })(document.documentElement);
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20261226b">
   <div class="saudacao" aria-hidden="true"><i></i><p></p></div>
   <script>
     (function (p) {

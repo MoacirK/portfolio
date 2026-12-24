@@ -118,5 +118,17 @@
   }
 
   medir();
-  window.deslize = { irPara, medir, lugar, calmo, comMouse, fim: () => maximo };
+  // Espera o aparelho desocupar (6 quadros seguidos sem engasgo, no máximo 4 s) e a aba estar à vista
+  const folga = () => new Promise((pronto) => {
+    if (document.hidden) return document.addEventListener('visibilitychange', () => folga().then(pronto), { once: true });
+    let seguidos = 0, antes = performance.now();
+    const limite = antes + 4000;
+    requestAnimationFrame(function ve() {
+      const agora = performance.now();
+      seguidos = agora - antes < 50 ? seguidos + 1 : 0;
+      antes = agora;
+      if (seguidos > 5 || agora > limite) pronto(); else requestAnimationFrame(ve);
+    });
+  });
+  window.deslize = { folga, irPara, medir, lugar, calmo, comMouse, fim: () => maximo };
 })();

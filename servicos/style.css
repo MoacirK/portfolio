@@ -995,9 +995,8 @@ main .secao, main > .consultoria { position: relative; }
 
 /* Saudação de entrada */
 .saudacao { display: none; }
-.saudando .saudacao { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; overflow: hidden; pointer-events: none; background: linear-gradient(#2F8FE0, #BFE1FA); color: #04163B; animation: saudacao-sai .85s 1.75s cubic-bezier(.76, 0, .24, 1) both; }
-[data-periodo="tarde"] .saudacao { background: linear-gradient(#0F55B3, #F09A4B 85%); color: #fff; }
-[data-periodo="noite"] .saudacao { background: radial-gradient(circle at 12% 22%, #fff 0 1.5px, transparent 2px), radial-gradient(circle at 27% 68%, #fff 0 1px, transparent 1.5px), radial-gradient(circle at 44% 14%, #fff 0 1.5px, transparent 2px), radial-gradient(circle at 63% 80%, #fff 0 1px, transparent 1.5px), radial-gradient(circle at 86% 58%, #fff 0 1.5px, transparent 2px), radial-gradient(circle at 92% 16%, #fff 0 1px, transparent 1.5px), linear-gradient(#010B24, #0A3F8A); color: #fff; }
+.saudando .saudacao { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; overflow: hidden; pointer-events: none; background: var(--ceu); color: #04163B; animation: saudacao-sai .85s 1.75s cubic-bezier(.76, 0, .24, 1) both; }
+[data-periodo="tarde"] .saudacao, [data-periodo="noite"] .saudacao { color: #fff; }
 .saudacao p { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 .24em; margin: 0; font: 700 clamp(3.8rem, 13vw, 13rem)/1 var(--titulo); letter-spacing: -.05em; }
 .saudacao span { display: flex; overflow: hidden; padding: .06em .05em .12em 0; }
 .saudacao b { font-weight: inherit; animation: saudacao-letra .75s calc(.15s + var(--l) * .045s) cubic-bezier(.2, .8, .2, 1) both; }

@@ -81,6 +81,7 @@
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && el.isConnected) fechar(); });
 
   const mostrar = () => {
+    if (document.documentElement.matches('.carregando, .saudando, .abre')) return setTimeout(mostrar, 400);
     document.body.appendChild(el);
     requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('aberto')));
   };

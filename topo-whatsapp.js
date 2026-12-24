@@ -63,7 +63,7 @@
     document.body.appendChild(aviso);
     let espera = 0;
     // não aparece no fim da página, na abertura, com o menu aberto nem enquanto a pessoa escreve
-    const cabe = () => deslize.fim() - scrollY > innerHeight * .5 && !raiz.matches('.abre, .saudando')
+    const cabe = () => deslize.fim() - scrollY > innerHeight * .5 && !raiz.matches('.abre, .carregando, .saudando')
       && !document.querySelector('.menu.is-aberto, #menu.is-aberto, .aviso-app') && !document.activeElement.matches('input, select, textarea');
     const contar = () => {
       clearTimeout(espera);

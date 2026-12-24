@@ -40,19 +40,6 @@ svg .cheio { fill: currentColor; stroke: none; }
 .ponto { display: inline-block; width: .2em; height: .2em; margin-left: .05em; vertical-align: baseline; }
 
 /* Abertura */
-.abertura { display: none; }
-.abre .abertura { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; overflow: hidden; }
-.abre:not(.pousou) { overflow: hidden; }
-.abertura__pano { position: absolute; inset: 0 -6% -14%; border-radius: 0 0 50% 50% / 0 0 12% 12%; background: radial-gradient(60% 50% at 50% 46%, #0D5BB8, transparent), linear-gradient(#062660, #0A4FA0); }
-.abertura__marca { position: relative; font-size: clamp(8.5rem, 16vw, 12.5rem); line-height: 1; }
-.abertura__k { position: relative; display: block; width: 1em; height: 1em; filter: drop-shadow(0 .14em .16em rgb(1 11 36 / .5)); }
-.abertura__k svg { display: block; width: 100%; height: 100%; stroke: none; }
-.abertura__selo { fill: #06080E; stroke: rgb(255 255 255 / .2); stroke-width: 1.6; }
-.abertura__sombra { fill: rgb(255 255 255 / .13); }
-.abertura__k b { position: absolute; inset: 0; clip-path: inset(calc(100% - var(--carga, 0) * 100%) 0 0); transition: clip-path .85s cubic-bezier(.5, 0, .2, 1); }
-.abertura__pula { position: absolute; left: 39%; bottom: calc(100% + .01em); line-height: 0; animation: bate .46s infinite alternate cubic-bezier(.15, .6, .45, 1); transform-origin: 50% 100%; }
-.abertura .ponto { display: block; width: .22em; height: .22em; margin: 0; }
-@keyframes bate { 0% { transform: scale(1.22, .76); } 14% { transform: translateY(-.1em); } 100% { transform: translateY(-.62em); } }
 .abrindo .abertura__pano { animation: sobe-pano 1.05s both cubic-bezier(.7, 0, .2, 1); }
 .abrindo .abertura__k { animation: sobe-k .5s both cubic-bezier(.6, 0, .8, .4); }
 @keyframes sobe-pano { to { transform: translateY(-101%); } }
