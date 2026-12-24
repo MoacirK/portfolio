@@ -1,4 +1,4 @@
-// Nas duas páginas: o topo some ao descer e volta ao subir,
+// Nas duas páginas: o topo some ao descer e volta quando a pessoa sobe meia tela,
 // e o botão do WhatsApp fica no canto da tela.
 (() => {
   const raiz = document.documentElement;
@@ -10,29 +10,38 @@
 .topo-escondido .musica-aviso { visibility: hidden; }
 .zap-canto { position: fixed; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 45; display: grid; place-items: center; width: 3.6rem; height: 3.6rem; border-radius: 50%; background: #25D366; color: #fff; box-shadow: 0 .6rem 1.6rem -.4rem rgb(0 0 0 / .6); transition: transform .3s cubic-bezier(.34, 1.4, .64, 1), opacity .3s; -webkit-tap-highlight-color: transparent; }
 .zap-canto svg { width: 2.1rem; height: 2.1rem; fill: currentColor; }
-.zap-canto::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 50%; background: #25D366; opacity: 0; animation: zap-onda 2.2s ease-out 3s 3; }
+.zap-canto.chama { animation: zap-pulso 1.44s ease-in-out; }
+.zap-canto.chama svg { animation: zap-chama 1.44s ease-in-out; }
+.zap-canto::before, .zap-canto::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 50%; background: #25D366; opacity: 0; }
+.zap-canto.chama::before, .zap-canto.chama::after { animation: zap-onda 1.2s ease-out; }
+.zap-canto.chama::after { animation-delay: .4s; }
+.zap-canto:hover, .zap-canto:hover svg { animation-play-state: paused; }
 .zap-canto:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 .zap-canto.guardado { opacity: 0; transform: scale(.5); pointer-events: none; visibility: hidden; }
-.zap-canto__texto { position: absolute; right: calc(100% + .7rem); padding: .5rem .85rem; border-radius: .8rem; background: #fff; color: #12062A; font: 700 .9rem/1.2 "Plus Jakarta Sans", system-ui, sans-serif; white-space: nowrap; opacity: 0; transform: translateX(.5rem); pointer-events: none; transition: opacity .2s, transform .2s; }
+.zap-canto__texto { position: absolute; right: calc(100% + .7rem); padding: .5rem .85rem; border-radius: .8rem; background: #fff; color: #020817; font: 700 .9rem/1.2 "Plus Jakarta Sans", system-ui, sans-serif; white-space: nowrap; opacity: 0; transform: translateX(.5rem); pointer-events: none; transition: opacity .2s, transform .2s; }
 .zap-canto:focus-visible .zap-canto__texto { opacity: 1; transform: none; }
 @media (hover: hover) { .zap-canto:hover { transform: scale(1.08); } .zap-canto:hover .zap-canto__texto { opacity: 1; transform: none; } }
 @media (min-width: 901px) { .zap-canto { right: 1.6rem; bottom: 1.6rem; } }
-@keyframes zap-onda { 0% { opacity: .55; transform: scale(1); } 100% { opacity: 0; transform: scale(1.7); } }
-@media (prefers-reduced-motion: reduce) { .topo, .painel, .zap-canto, .zap-canto__texto { transition: none; } .zap-canto::before { animation: none; } }`;
+@keyframes zap-onda { from { opacity: .6; transform: scale(1); } to { opacity: 0; transform: scale(1.9); } }
+@keyframes zap-pulso { 0%, 100% { scale: 1; } 21% { scale: 1.14; } 46% { scale: 1; } 67% { scale: 1.08; } }
+@keyframes zap-chama { 0%, 17%, 100% { rotate: 0deg; } 29% { rotate: -16deg; } 46% { rotate: 14deg; } 63% { rotate: -11deg; } 79% { rotate: 7deg; } }
+@media (prefers-reduced-motion: reduce) { .topo, .painel, .zap-canto, .zap-canto__texto { transition: none; } .zap-canto.chama, .zap-canto.chama *, .zap-canto.chama::before, .zap-canto.chama::after { animation: none; } }`;
   document.head.appendChild(estilo);
 
   /* ---------- Topo ---------- */
   if (topo) {
-    let anterior = scrollY;
+    // escondido, guarda o ponto mais baixo; à mostra, guarda o mais alto
+    let marco = scrollY;
+    const limite = window.deslize?.fim ?? (() => raiz.scrollHeight - innerHeight);
     const mostrar = () => raiz.classList.remove('topo-escondido');
     addEventListener('scroll', () => {
       // sem passar dos limites: no iPhone a página "estica" no começo e no fim
-      const y = Math.max(0, Math.min(scrollY, raiz.scrollHeight - innerHeight));
-      const menuAberto = topo.querySelector('.menu.is-aberto');
-      if (y < 80 || menuAberto) { mostrar(); anterior = y; return; }
-      if (Math.abs(y - anterior) < 8) return; // ignora tremidinha do dedo
-      raiz.classList.toggle('topo-escondido', y > anterior);
-      anterior = y;
+      const y = Math.max(0, Math.min(scrollY, limite()));
+      if (y < 80 || topo.querySelector('.menu.is-aberto')) { mostrar(); marco = y; return; }
+      const escondido = raiz.classList.contains('topo-escondido');
+      marco = escondido ? Math.max(marco, y) : Math.min(marco, y);
+      if (escondido && marco - y > innerHeight * .5) { mostrar(); marco = y; }
+      else if (!escondido && y - marco > innerHeight * .26) { raiz.classList.add('topo-escondido'); marco = y; }
     }, { passive: true });
     // quem navega pelo teclado precisa ver o menu
     topo.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) mostrar(); });
@@ -57,6 +66,9 @@
   new MutationObserver(atualizar).observe(contato, { attributes: true, attributeFilter: ['href'] });
   new MutationObserver(atualizar).observe(raiz, { attributes: true, attributeFilter: ['lang'] });
   document.body.appendChild(zap);
+  // chama de 6 em 6 segundos; entre uma e outra não gasta nada
+  const chamar = () => { if (document.hidden || zap.matches(':hover')) return; zap.classList.add('chama'); setTimeout(() => zap.classList.remove('chama'), 1700); };
+  setTimeout(chamar, 1000); setInterval(chamar, 6000);
 
   // no formulário e no contato já existe botão de WhatsApp: some para não cobrir nada
   const cobrindo = new Set();

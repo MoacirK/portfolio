@@ -2,12 +2,12 @@
 .lv-topo { padding: clamp(2rem, 4vw, 3.5rem) 0 clamp(1rem, 3vw, 2rem); text-align: center; }
 .lv-topo h1 { font-size: clamp(2.4rem, 5vw, 4rem); }
 .lv-topo .cd-texto { margin-inline: auto; max-width: 38rem; }
-.lv-escolha { display: inline-flex; gap: .3rem; margin-bottom: 1.4rem; padding: .3rem; border: 1px solid rgb(255 255 255 / .16); border-radius: 999px; background: #1B1036; }
+.lv-escolha { display: inline-flex; gap: .3rem; margin-bottom: 1.4rem; padding: .3rem; border: 1px solid rgb(255 255 255 / .16); border-radius: 999px; background: #0C192C; }
 .lv-escolha button { min-height: 2.75rem; padding: 0 1.4rem; border: 0; border-radius: 999px; background: none; color: var(--texto-2); font: 700 1rem var(--corpo); cursor: pointer; transition: background-color .25s, color .25s; }
-.lv-escolha button[aria-pressed="true"] { background: #fff; color: #1B1036; }
+.lv-escolha button[aria-pressed="true"] { background: #fff; color: #0C192C; }
 .lv-escolha button:focus-visible, .lv-capa:focus-visible { outline: 3px solid var(--neon-2); outline-offset: 2px; }
 
-.lv-moldura { margin-inline: auto; overflow: hidden; background: #05030b; box-shadow: 0 0 0 1px rgb(255 255 255 / .16), 0 2rem 4rem -1.5rem rgb(109 40 217 / .7); }
+.lv-moldura { margin-inline: auto; overflow: hidden; background: #020509; box-shadow: 0 0 0 1px rgb(255 255 255 / .16), 0 2rem 4rem -1.5rem rgb(15 85 179 / .7); }
 .lv-janela { position: relative; overflow: hidden; background: #fffcf5; }
 .lv-janela iframe { display: block; border: 0; transform-origin: 0 0; }
 [data-modo="celular"] .lv-moldura { width: min(100%, 25.5rem); padding: .55rem; border-radius: 2.6rem; }
@@ -15,14 +15,14 @@
 [data-modo="celular"] .lv-barra { display: none; }
 [data-modo="computador"] .lv-moldura { width: 100%; border-radius: 1rem; }
 [data-modo="computador"] .lv-janela { height: clamp(21rem, 56vw, 43rem); }
-.lv-barra { display: flex; align-items: center; gap: .4rem; padding: .6rem .9rem; background: #F1EDF8; }
-.lv-barra i { width: .65rem; height: .65rem; border-radius: 50%; background: #CFC5DF; }
-.lv-barra b { margin-left: .6rem; padding: .15rem 1rem; border-radius: 999px; background: #fff; color: #65557F; font: 500 .8rem/1.5 var(--corpo); }
+.lv-barra { display: flex; align-items: center; gap: .4rem; padding: .6rem .9rem; background: #EDF2F8; }
+.lv-barra i { width: .65rem; height: .65rem; border-radius: 50%; background: #C4D0E0; }
+.lv-barra b { margin-left: .6rem; padding: .15rem 1rem; border-radius: 999px; background: #fff; color: #546680; font: 500 .8rem/1.5 var(--corpo); }
 
 /* No toque, a página continua rolando até a pessoa escolher mexer na loja */
-.lv-capa { position: absolute; inset: 0; display: grid; place-items: end center; width: 100%; padding: 0 1rem 1.5rem; border: 0; background: linear-gradient(transparent 55%, rgb(17 10 34 / .75)); cursor: pointer; }
+.lv-capa { position: absolute; inset: 0; display: grid; place-items: end center; width: 100%; padding: 0 1rem 1.5rem; border: 0; background: linear-gradient(transparent 55%, rgb(8 16 28 / .75)); cursor: pointer; }
 .lv-capa[hidden] { display: none; }
-.lv-capa span { padding: .8rem 1.3rem; border-radius: 999px; background: #1B1036; color: #fff; font: 700 1rem var(--corpo); box-shadow: 0 0 0 1px rgb(255 255 255 / .25); }
+.lv-capa span { padding: .8rem 1.3rem; border-radius: 999px; background: #0C192C; color: #fff; font: 700 1rem var(--corpo); box-shadow: 0 0 0 1px rgb(255 255 255 / .25); }
 .lv-cheia { margin-top: .6rem; }
 .lv-preco { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.6rem 3rem; }
 .lv-preco p { max-width: 36rem; margin-top: .8rem; color: var(--texto-2); font-size: 1.08rem; }

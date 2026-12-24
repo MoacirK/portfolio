@@ -13,7 +13,7 @@
 .cd-demo { justify-self: center; width: min(100%, 24rem); }
 .cd-demo__dica { margin-bottom: .9rem; text-align: center; color: var(--neon-2); font-weight: 600; font-size: .95rem; }
 .cd-demo__nota { margin-top: 1rem; text-align: center; color: var(--texto-2); font-size: .85rem; text-wrap: balance; }
-.cd-celular { --tinta: #2B1A12; --suave-2: #6B5348; --marca: #A3341B; --risco: rgb(43 26 18 / .12); position: relative; display: flex; flex-direction: column; height: 42rem; overflow: hidden; border: .55rem solid #05030b; border-radius: 2.6rem; background: #FFF8EF; color: var(--tinta); box-shadow: 0 0 0 1px rgb(255 255 255 / .16), 0 2rem 4rem -1.5rem rgb(109 40 217 / .7); }
+.cd-celular { --tinta: #2B1A12; --suave-2: #6B5348; --marca: #A3341B; --risco: rgb(43 26 18 / .12); position: relative; display: flex; flex-direction: column; height: 42rem; overflow: hidden; border: .55rem solid #020509; border-radius: 2.6rem; background: #FFF8EF; color: var(--tinta); box-shadow: 0 0 0 1px rgb(255 255 255 / .16), 0 2rem 4rem -1.5rem rgb(15 85 179 / .7); }
 .cd-tela { flex: 1; min-height: 0; display: flex; flex-direction: column; animation: cd-entra .35s var(--suave); }
 .cd-celular [hidden] { display: none; }
 .cd-lista { position: relative; flex: 1; min-height: 0; overflow-y: auto; padding: 0 1rem 1rem; scrollbar-width: thin; scrollbar-color: rgb(43 26 18 / .25) transparent; }
@@ -78,7 +78,7 @@
 .cd-enviar { flex: none; min-height: 3.2rem; margin: .7rem 1rem 1.1rem; border: 0; border-radius: 1rem; background: #1B7F43; color: #fff; font: 700 1rem var(--corpo); cursor: pointer; }
 .cd-enviar:hover:not(:disabled) { background: #15693A; }
 .cd-enviar:disabled { background: #EADFD3; color: #6B5348; cursor: default; }
-.cd-celular button:focus-visible, .cd-celular input:focus-visible, .cd-opcoes input:focus-visible + span { outline: 3px solid #6D28D9; outline-offset: 2px; }
+.cd-celular button:focus-visible, .cd-celular input:focus-visible, .cd-opcoes input:focus-visible + span { outline: 3px solid #0F55B3; outline-offset: 2px; }
 @keyframes cd-entra { from { opacity: 0; transform: translateX(1.2rem); } }
 @keyframes cd-chega { from { opacity: 0; transform: translateY(1rem) scale(.97); } }
 

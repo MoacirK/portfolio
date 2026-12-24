@@ -25,17 +25,17 @@
   };
 
   const css = `
-.aviso-app { position: fixed; inset: 0; z-index: 9999; display: grid; align-items: end; padding: 1rem; background: rgb(10 4 24 / .62); opacity: 0; transition: opacity .3s ease; font-family: "Plus Jakarta Sans", Manrope, system-ui, sans-serif; }
+.aviso-app { position: fixed; inset: 0; z-index: 9999; display: grid; align-items: end; padding: 1rem; background: rgb(3 10 20 / .62); opacity: 0; transition: opacity .3s ease; font-family: "Plus Jakarta Sans", Manrope, system-ui, sans-serif; }
 .aviso-app.aberto { opacity: 1; }
-.aviso-app__caixa { width: min(100%, 26rem); margin: 0 auto; padding: 1.5rem 1.3rem 1.3rem; border: 1px solid rgb(255 255 255 / .14); border-radius: 1.4rem; background: #1E0B3D; color: #F6F2FF; box-shadow: 0 1.5rem 3rem -1rem rgb(0 0 0 / .7); transform: translateY(110%); transition: transform .5s cubic-bezier(.34, 1.3, .64, 1); }
+.aviso-app__caixa { width: min(100%, 26rem); margin: 0 auto; padding: 1.5rem 1.3rem 1.3rem; border: 1px solid rgb(255 255 255 / .14); border-radius: 1.4rem; background: #010B24; color: #EEF5FD; box-shadow: 0 1.5rem 3rem -1rem rgb(0 0 0 / .7); transform: translateY(110%); transition: transform .5s cubic-bezier(.34, 1.3, .64, 1); }
 .aviso-app.aberto .aviso-app__caixa { transform: none; }
 .aviso-app .aviso-app__vixe { margin: 0 0 .35rem; color: #2DF240; font-size: 1.9rem; font-weight: 800; line-height: 1.1; letter-spacing: -.02em; }
 .aviso-app h2 { margin: 0 0 .45rem; font-size: 1.2rem; font-weight: 800; line-height: 1.25; letter-spacing: -.01em; color: #fff; }
-.aviso-app p { margin: 0; color: #CFC3EA; font-size: .95rem; line-height: 1.5; }
+.aviso-app p { margin: 0; color: #C2D3EB; font-size: .95rem; line-height: 1.5; }
 .aviso-app__botoes { display: grid; gap: .6rem; margin-top: 1.2rem; }
 .aviso-app__botoes a, .aviso-app__botoes button { display: flex; align-items: center; justify-content: center; min-height: 3.1rem; border-radius: 999px; font: inherit; font-size: 1rem; font-weight: 700; text-decoration: none; cursor: pointer; }
-.aviso-app__abrir { background: #2DF240; color: #12062A; border: 0; box-shadow: 0 .5rem 1.4rem -.5rem rgb(45 242 64 / .6); }
-.aviso-app__ficar { background: transparent; color: #F6F2FF; border: 1px solid rgb(255 255 255 / .2); }
+.aviso-app__abrir { background: #2DF240; color: #020817; border: 0; box-shadow: 0 .5rem 1.4rem -.5rem rgb(45 242 64 / .6); }
+.aviso-app__ficar { background: transparent; color: #EEF5FD; border: 1px solid rgb(255 255 255 / .2); }
 .aviso-app__dica { display: none; margin-top: .9rem !important; padding: .7rem .85rem; border-radius: .8rem; background: rgb(255 255 255 / .06); font-size: .86rem !important; }
 .aviso-app__dica.visivel { display: block; }
 @media (prefers-reduced-motion: reduce) { .aviso-app, .aviso-app__caixa { transition: none; } }`;
