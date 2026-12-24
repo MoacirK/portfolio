@@ -578,7 +578,9 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg) !impo
   .origem__texto h2 { font-size: clamp(2rem, 9vw, 3.4rem); }
   .origem__texto p { max-width: 15.5rem; margin-top: .8rem; font-size: 1.02rem; }
   .ferr__pe { grid-template-columns: 1fr; }
-  .alavanca { justify-self: center; }
+  .alavanca { justify-self: center; display: grid; grid-template-columns: 1fr auto 1fr; }
+  .alavanca__nome:first-child { text-align: right; }
+  .alavanca__nome:last-child { text-align: left; }
   .origem__cena::after { background: linear-gradient(rgb(2 26 74 / .7), rgb(2 26 74 / .35) 32%, transparent 48%); }
   .filas { --larg: 14.5rem; --vao: .8rem; }
   .fila button { height: 4.8rem; column-gap: .7rem; padding: .6rem .8rem; }
@@ -586,6 +588,7 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg) !impo
   .fila strong { font-size: 1.35rem; } .fila strong[data-i18n] { font-size: 1.08rem; }
   .fila [aria-pressed="true"] strong { font-size: 1.05rem; } .fila small { font-size: .8rem; }
   .ferr__todas { margin-top: 1rem; }
+  .ferr__todas > summary { display: flex; width: fit-content; margin-inline: auto; }
   .fluxo { min-height: min(27rem, 62svh); font-size: .84rem; }
   .no { width: 6.4rem; margin-left: -3.2rem; }
   .no--zap { left: 16%; } .no--ia { left: 48%; } .no--a { top: 14%; } .no--b { top: 46%; } .no--c { top: 78%; } .no--zap, .no--ia { top: 46%; }

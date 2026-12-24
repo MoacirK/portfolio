@@ -42,6 +42,7 @@
     const limite = window.deslize?.fim ?? (() => raiz.scrollHeight - innerHeight);
     const mostrar = () => raiz.classList.remove('topo-escondido');
     addEventListener('scroll', () => {
+      topo.classList.toggle('is-rolado', scrollY > 12);
       // sem passar dos limites: no iPhone a página "estica" no começo e no fim
       const y = Math.max(0, Math.min(scrollY, limite()));
       if (y < 80 || topo.querySelector('.menu.is-aberto')) { mostrar(); marco = y; return; }

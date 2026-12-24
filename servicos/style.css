@@ -995,17 +995,19 @@ main .secao, main > .consultoria { position: relative; }
 
 /* Saudação de entrada */
 .saudacao { display: none; }
-.saudando .saudacao { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; overflow: hidden; pointer-events: none; background: var(--ceu); color: #04163B; animation: saudacao-sai .85s 1.75s cubic-bezier(.76, 0, .24, 1) both; }
+.saudando .saudacao { position: fixed; inset: 0 0 -12vh; z-index: 100; display: grid; place-items: center; overflow: hidden; padding-bottom: 12vh; border-radius: 0 0 50% 50% / 0 0 12vh 12vh; pointer-events: none; background: var(--ceu); color: #04163B; transform: translateY(-101%); visibility: hidden; animation: saudacao-sai .85s 1.75s cubic-bezier(.76, 0, .24, 1) backwards; }
 [data-periodo="tarde"] .saudacao, [data-periodo="noite"] .saudacao { color: #fff; }
 .saudacao p { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 .24em; margin: 0; font: 700 clamp(3.8rem, 13vw, 13rem)/1 var(--titulo); letter-spacing: -.05em; }
 .saudacao span { display: flex; overflow: hidden; padding: .06em .05em .12em 0; }
 .saudacao b { font-weight: inherit; animation: saudacao-letra .75s calc(.15s + var(--l) * .045s) cubic-bezier(.2, .8, .2, 1) both; }
-.saudacao i { position: absolute; left: 50%; top: 50%; width: clamp(8rem, 17vw, 16rem); aspect-ratio: 1; border-radius: 50%; background: #FFD54A; box-shadow: 0 0 6rem 1.5rem rgb(255 226 120 / .75); animation: saudacao-astro 1.5s cubic-bezier(.2, .8, .2, 1) both; --x: 60%; --y: -125%; }
+.saudacao i { position: absolute; left: 50%; top: calc(50% - 6vh); width: clamp(8rem, 17vw, 16rem); aspect-ratio: 1; border-radius: 50%; background: #FFD54A; box-shadow: 0 0 6rem 1.5rem rgb(255 226 120 / .75); animation: saudacao-astro 1.5s cubic-bezier(.2, .8, .2, 1) both; --x: 60%; --y: -125%; }
 [data-periodo="tarde"] .saudacao i { background: #FFC46B; box-shadow: 0 0 6rem 1.5rem rgb(255 170 80 / .7); --x: -50%; --y: -20%; }
 [data-periodo="noite"] .saudacao i { background: none; box-shadow: inset -2.6rem -1.1rem 0 #EAF2FB; --x: 60%; --y: -140%; }
 @keyframes saudacao-letra { from { transform: translateY(110%); } }
 @keyframes saudacao-astro { from { transform: translate(var(--x), 70vh); } to { transform: translate(var(--x), var(--y)); } }
-@keyframes saudacao-sai { from { clip-path: inset(0 0 0 0 round 0 0 0 0); } to { clip-path: inset(0 0 100% 0 round 0 0 50vw 50vw); visibility: hidden; } }
+/* o estado final já é o estado parado (fora da tela): quando a animação acaba não há o que voltar */
+@keyframes saudacao-sai { from { transform: none; visibility: visible; } to { transform: translateY(-101%); visibility: visible; } }
+.carregando .hero__texto > *, .carregando .retrato, .carregando .cartao-flutuante { animation-name: none; }
 .saudando .hero__texto > * { animation-delay: 2s; }
 .saudando .hero__texto > :nth-child(2) { animation-delay: 2.08s; }
 .saudando .hero__texto > :nth-child(3) { animation-delay: 2.16s; }
@@ -1015,3 +1017,16 @@ main .secao, main > .consultoria { position: relative; }
 
 /* fora da tela, nada anima */
 .parado, .parado::before, .parado::after, .parado *, .parado *::before, .parado *::after { animation-play-state: paused !important; }
+
+/* Celular: topo discreto, sem caixa no começo da página; ao rolar ganha só um fundo leve */
+@media (max-width: 52rem) {
+  .topo .topo__barra { margin-top: .4rem; min-height: 3.4rem; border-color: transparent; border-radius: 99rem; background: rgb(1 11 36 / 0); box-shadow: none; transition: background-color .4s, box-shadow .4s; }
+  .topo.is-rolado .topo__barra { background: rgb(1 11 36 / .9); box-shadow: 0 .6rem 1.6rem -1rem rgb(0 0 0 / .7); }
+  .topo .topo__barra .marca { font-weight: 700; }
+  .topo .topo__barra .marca::before { width: 2.1rem; height: 2.1rem; }
+  .topo .topo__barra .botao--destaque { min-height: 2.75rem; padding-inline: .9rem; border: 0; background: none; box-shadow: none; color: #EEF5FD; font-weight: 600; position: relative; }
+  .topo .topo__barra .botao--destaque::before { content: ""; position: absolute; inset: .3rem 0; border-radius: 99rem; border: 1px solid rgb(45 242 64 / .5); background: rgb(45 242 64 / .1); }
+  .topo .topo__barra .botao--destaque:active::before { background: rgb(45 242 64 / .25); }
+  .topo .menu-botao { border-color: transparent; background: none; }
+  .topo .menu-botao[aria-expanded="true"] { background: rgb(255 255 255 / .08); }
+}

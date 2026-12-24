@@ -190,7 +190,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-  <link rel="preload" as="style" href="style.css?v=20261226b">
+  <link rel="preload" as="style" href="style.css?v=20261226c">
   <link rel="preload" as="image" href="assets/kauan-meio.webp" fetchpriority="high">
   <style>
     :root { --ceu: linear-gradient(#2F8FE0, #BFE1FA); }
@@ -198,7 +198,7 @@
     [data-periodo="noite"] { --ceu: radial-gradient(circle at 12% 22%, #fff 0 1.5px, transparent 2px), radial-gradient(circle at 27% 68%, #fff 0 1px, transparent 1.5px), radial-gradient(circle at 44% 14%, #fff 0 1.5px, transparent 2px), radial-gradient(circle at 63% 80%, #fff 0 1px, transparent 1.5px), radial-gradient(circle at 86% 58%, #fff 0 1.5px, transparent 2px), radial-gradient(circle at 92% 16%, #fff 0 1px, transparent 1.5px), linear-gradient(#010B24, #0A3F8A); }
     .carga { display: none; }
     .carregando { overflow: hidden; }
-    .carregando .carga, .saudando .carga { position: fixed; inset: 0; z-index: 101; display: grid; place-content: center; justify-items: center; gap: 1.1rem; background: var(--ceu); color: #fff; font: 600 1rem/1 "Plus Jakarta Sans", system-ui, sans-serif; }
+    .carregando .carga, .saudando .carga { position: fixed; inset: 0 0 -12vh; z-index: 101; display: grid; place-content: center; padding-bottom: 12vh; justify-items: center; gap: 1.1rem; background: var(--ceu); color: #fff; font: 600 1rem/1 "Plus Jakarta Sans", system-ui, sans-serif; }
     .saudando .carga { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .3s, visibility .3s; }
     [data-periodo="dia"] .carga { color: #04163B; }
     .carga > * { animation: carga-vem .3s .4s both; }
@@ -229,7 +229,7 @@
   </script>
   <script src="../deslize.js?v=20261226a" defer></script>
   <script src="script.js?v=20261224z" defer></script>
-  <script src="../topo-whatsapp.js?v=20261226a" defer></script>
+  <script src="../topo-whatsapp.js?v=20261226c" defer></script>
   <script src="../navegador-app.js?v=20261226a" defer></script>
 </head>
 <body>
@@ -252,7 +252,7 @@
         .then(function () {
           if (!raiz.classList.contains('carregando')) return;
           conta();
-          var fim = function () { raiz.classList.remove('saudando'); };
+          var fim = function () { raiz.classList.remove('saudando'); document.querySelectorAll('.saudacao, .carga').forEach(function (e) { e.remove(); }); };
           document.querySelector('.saudacao').addEventListener('animationend', function (e) { if (e.target === this) setTimeout(fim, 1100); });
           setTimeout(fim, 9000);
           raiz.classList.replace('carregando', 'saudando');
@@ -260,7 +260,7 @@
     })(document.documentElement);
   </script>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261226b">
+  <link rel="stylesheet" href="style.css?v=20261226c">
   <div class="saudacao" aria-hidden="true"><i></i><p></p></div>
   <script>
     (function (p) {
