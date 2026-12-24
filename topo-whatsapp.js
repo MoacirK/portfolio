@@ -25,6 +25,13 @@
 @keyframes zap-onda { from { opacity: .6; transform: scale(1); } to { opacity: 0; transform: scale(1.9); } }
 @keyframes zap-pulso { 0%, 100% { scale: 1; } 21% { scale: 1.14; } 46% { scale: 1; } 67% { scale: 1.08; } }
 @keyframes zap-chama { 0%, 17%, 100% { rotate: 0deg; } 29% { rotate: -16deg; } 46% { rotate: 14deg; } 63% { rotate: -11deg; } 79% { rotate: 7deg; } }
+.role-mais { position: fixed; left: 50%; bottom: max(1.1rem, env(safe-area-inset-bottom)); z-index: 40; display: flex; align-items: center; gap: .45rem; padding: .5rem .8rem .5rem 1rem; border-radius: 9rem; background: rgb(1 11 36 / .88); color: #EEF5FD; box-shadow: 0 0 0 1px rgb(255 255 255 / .16), 0 .6rem 1.4rem -.6rem rgb(0 0 0 / .6); font: 600 .86rem/1.2 "Plus Jakarta Sans", system-ui, sans-serif; white-space: nowrap; pointer-events: none; opacity: 0; visibility: hidden; transform: translate(-50%, .8rem); transition: opacity .3s, transform .4s cubic-bezier(.2, .8, .2, 1), visibility .3s; }
+.role-mais.aparece { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.role-mais svg { width: 1.05rem; height: 1.05rem; fill: none; stroke: #2DF240; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.role-mais.aparece svg { animation: role-seta 1.3s ease-in-out infinite; }
+@keyframes role-seta { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(3px); } }
+@media (max-width: 420px) { .role-mais { left: calc(50% - 2.2rem); font-size: .78rem; padding: .45rem .65rem .45rem .8rem; } }
+@media (prefers-reduced-motion: reduce) { .role-mais { transition: none; } .role-mais.aparece svg { animation: none; } }
 @media (prefers-reduced-motion: reduce) { .topo, .painel, .zap-canto, .zap-canto__texto { transition: none; } .zap-canto.chama, .zap-canto.chama *, .zap-canto.chama::before, .zap-canto.chama::after { animation: none; } }`;
   document.head.appendChild(estilo);
 
@@ -45,6 +52,30 @@
     }, { passive: true });
     // quem navega pelo teclado precisa ver o menu
     topo.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) mostrar(); });
+  }
+
+  /* ---------- "Continue rolando para ver mais": aparece depois de 2 segundos parado ---------- */
+  if (window.deslize && document.querySelector('.folhas')) {
+    const aviso = document.createElement('p');
+    aviso.className = 'role-mais';
+    aviso.setAttribute('aria-hidden', 'true');
+    aviso.innerHTML = '<span></span><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg>';
+    document.body.appendChild(aviso);
+    let espera = 0;
+    // não aparece no fim da página, na abertura, com o menu aberto nem enquanto a pessoa escreve
+    const cabe = () => deslize.fim() - scrollY > innerHeight * .5 && !raiz.matches('.abre, .saudando')
+      && !document.querySelector('.menu.is-aberto, #menu.is-aberto, .aviso-app') && !document.activeElement.matches('input, select, textarea');
+    const contar = () => {
+      clearTimeout(espera);
+      aviso.classList.remove('aparece');
+      espera = setTimeout(() => {
+        if (!cabe()) return contar();
+        aviso.firstChild.textContent = raiz.lang.startsWith('en') ? 'Keep scrolling to see more' : 'Continue rolando para ver mais';
+        aviso.classList.add('aparece');
+      }, 2000);
+    };
+    for (const n of ['scroll', 'click', 'focusin']) addEventListener(n, contar, { passive: true });
+    contar();
   }
 
   /* ---------- WhatsApp ---------- */

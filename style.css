@@ -519,10 +519,9 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg) !impo
 
 @media (max-width: 1020px) {
   .fm__colunas { grid-template-columns: 1fr; }
-  /* um trabalho por tela: demonstração em cima, uma frase embaixo */
+  /* um trabalho por tela: título e frase em cima, demonstração embaixo */
   .fazeres { display: grid; gap: clamp(3rem, 9vh, 5rem); }
   .faz { display: flex; flex-direction: column; gap: 1.5rem; }
-  .faz .demo { order: -1; }
   .faz button { pointer-events: none; }
   .faz__mais { margin-top: .8rem; }
   .fm, .cabeca { grid-template-columns: 1fr; }
@@ -571,7 +570,7 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg) !impo
   .topo { padding-block: .8rem; }
   .hero { min-height: 36rem; }
   /* a foto ocupa o espaço que sobra acima do nome e o queixo para antes dele */
-  .hero { display: flex; flex-direction: column; padding: 0 var(--lado) 1.4rem; background: linear-gradient(#010718, #011233 45%, var(--noite)); }
+  .hero { display: flex; flex-direction: column; padding: 0 var(--lado) 3.9rem; background: linear-gradient(#010718, #011233 45%, var(--noite)); }
   .hero__foto { position: relative; inset: auto; flex: 1; min-height: 0; container-type: size; }
   .hero__foto img { --h: clamp(108vw, 150cqh, 138vw); position: absolute; left: 50%; bottom: calc(var(--h) * -.335); width: auto; max-width: none; height: var(--h); aspect-ratio: 1000 / 941; transform: translateX(-50%); -webkit-mask: linear-gradient(transparent, #000 12%, #000 64%, transparent 97%); mask: linear-gradient(transparent, #000 12%, #000 64%, transparent 97%); }
   .hero::before { background: linear-gradient(transparent 45%, rgb(1 11 36 / .9) 76%); }
