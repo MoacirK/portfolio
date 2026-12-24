@@ -59,7 +59,8 @@
   bola.className = 'bola ponto';
   bola.setAttribute('aria-hidden', 'true');
   document.body.append(bola);
-  let fase = '';
+  let fase = '', deOnde = null, medida = null;
+  const fotoTopo = $('.hero__foto');
   function mudarFase(f) {
     if (f === fase) return;
     fase = f;
@@ -70,11 +71,14 @@
   function levarBola(y0 = scrollY) {
     const vh = lugar(comeco).h, borda = lugar(sobre).y - y0;
     const c = limitar(1 - borda / vh);
-    if (comeco._c !== c) { comeco._c = c; comeco.style.setProperty('--c', c.toFixed(4)); }
+    if (comeco._c !== c) { comeco._c = c; for (const el of [comeco, fotoTopo]) el.style.setProperty('--c', c.toFixed(4)); }
     if (y0 < 2) return mudarFase('comeco');
     const fim = vh * .1;
     if (borda <= fim) return mudarFase('fim');
-    const a = saida.getBoundingClientRect(), g = lugar(chegada), b = { left: g.x, top: g.y - y0, width: g.l };
+    // o começo fica parado enquanto é coberto: basta medir uma vez
+    const m = lugar(comeco);
+    if (medida !== m || raiz.classList.contains('abre')) { medida = m; deOnde = saida.getBoundingClientRect(); }
+    const a = deOnde, g = lugar(chegada), b = { left: g.x, top: g.y - y0, width: g.l };
     const q = limitar((a.bottom - borda) / (a.bottom - fim));
     if (!q) return mudarFase('comeco');
     mudarFase('viaja');
@@ -204,13 +208,35 @@
 
   /* ---------- Peças da trajetória: quadros em 3D tocados ao passar o mouse ou tocar ---------- */
   const COLUNAS = 5, QUADROS = 20;
+  // um ajudante em segundo plano abre a folha e devolve os quadros prontos: a rolagem não espera
+  const recortar = async (url, w, h, colunas, total) => {
+    const folha = await createImageBitmap(await (await fetch(url)).blob()), quadros = [];
+    for (let i = 0; i < total; i++) {
+      const c = self.OffscreenCanvas ? new OffscreenCanvas(w, h) : Object.assign(document.createElement('canvas'), { width: w, height: h });
+      c.getContext('2d').drawImage(folha, (i % colunas) * w, Math.floor(i / colunas) * h, w, h, 0, 0, w, h);
+      quadros.push(c.transferToImageBitmap ? c.transferToImageBitmap() : c);
+    }
+    folha.close();
+    return quadros;
+  };
+  let ajudante = null;
+  const cortar = (url, w, h) => new Promise((ok) => {
+    const aqui = () => recortar(url, w, h, COLUNAS, QUADROS).then(ok, () => ok(null));
+    if (!window.OffscreenCanvas || !window.Worker) return aqui();
+    try {
+      ajudante ??= new Worker(URL.createObjectURL(new Blob([`const recortar=${recortar};onmessage=async({data:d})=>{try{const q=await recortar(...d);postMessage(q,q)}catch{postMessage(null)}}`], { type: 'text/javascript' })));
+      ajudante.onmessage = ({ data }) => (data ? ok(data) : aqui());
+      ajudante.onerror = aqui;
+      ajudante.postMessage([url, w, h, COLUNAS, QUADROS]);
+    } catch { aqui(); }
+  });
   const pecas = $$('.peca').map((el) => {
     const img = $('img', el), tela = document.createElement('canvas');
     const p = { el, folha: null, n: 0, resta: 0, sobre: false, anda: 0, ultimo: 0 };
     const w = Number(img.getAttribute('width')), h = Number(img.getAttribute('height'));
     tela.width = w; tela.height = h; // mesma medida dos quadros
     const x = tela.getContext('2d');
-    p.desenhar = () => { x.clearRect(0, 0, w, h); x.drawImage(p.folha, (p.n % COLUNAS) * w, Math.floor(p.n / COLUNAS) * h, w, h, 0, 0, w, h); };
+    p.desenhar = () => { x.clearRect(0, 0, w, h); x.drawImage(p.folha[p.n], 0, 0); };
     p.rodar = (t) => {
       if (t - p.ultimo >= 62) {
         p.ultimo = t; p.n = (p.n + 1) % QUADROS; p.desenhar();
@@ -220,8 +246,8 @@
     };
     p.tocar = (vezes = 1) => { p.resta = Math.max(p.resta, vezes); if (p.folha && !p.anda) p.anda = requestAnimationFrame(p.rodar); };
     p.carregar = async () => {
-      const r = await fetch(`assets/3d/passo-${el.dataset.peca}-quadros.webp`);
-      p.folha = await createImageBitmap(await r.blob());
+      p.folha = await cortar(new URL(`assets/3d/passo-${el.dataset.peca}-quadros.webp`, document.baseURI).href, w, h);
+      if (!p.folha) return; // sem os quadros, fica a imagem parada
       p.desenhar(); el.append(tela); el.classList.add('viva');
       if (p.resta) p.tocar(p.resta);
     };
@@ -234,9 +260,13 @@
 
   /* ---------- Trajetória: presa na tela enquanto carrega com a rolagem ---------- */
   const palco = $('.palco'), itens = $$('.traj li'), carga = $('.traj__carga'), bolaT = $('.traj__bola'), linha = bolaT.parentElement;
+  const usamL = $$('[data-segue]', palco);
   let ultimoL = -1;
-  // uma de cada vez, para não engasgar a rolagem
-  new IntersectionObserver(async ([x], o) => { if (!x.isIntersecting) return; o.disconnect(); for (const p of pecas) await p.carregar().catch(() => {}); }, { rootMargin: '900px' }).observe(palco);
+  // uma de cada vez e nas pausas da rolagem, para não engasgar (espera no máximo 0,9 s)
+  let mexeu = 0;
+  addEventListener('scroll', () => { mexeu = performance.now(); }, { passive: true });
+  const parada = () => new Promise((ok) => { const limite = performance.now() + 900; (function ve() { const t = performance.now(); if (t - mexeu > 160 || t > limite) ok(); else setTimeout(ve, 80); })(); });
+  new IntersectionObserver(async ([x], o) => { if (!x.isIntersecting) return; o.disconnect(); for (const p of pecas) { await parada(); await p.carregar().catch(() => {}); } }, { rootMargin: '1400px' }).observe(palco);
   // altura do caminho em cada ponto (mesma curva do desenho)
   const curva = [];
   for (let i = 0; i <= 60; i++) { const t = i / 60; curva.push([1.5 * t * (1 - t) * (1 - t) + 1.5 * t * t * (1 - t) + t * t * t, 3 * t * t - 2 * t * t * t]); }
@@ -252,7 +282,7 @@
     if (l !== ultimoL) {
       ultimoL = l;
       const t = lugar(linha);
-      palco.style.setProperty('--l', l.toFixed(4));
+      for (const u of usamL) u.style.setProperty('--l', l.toFixed(4));
       bolaT.style.translate = `${(l * t.l).toFixed(1)}px ${((curto ? .5 : 1 - subida(l)) * t.h).toFixed(1)}px`;
       const txt = `${Math.round(l * 100)}%`;
       if (carga.textContent !== txt) carga.textContent = txt;
@@ -279,7 +309,7 @@
   }
   function pintarPalco() {
     const n = Math.min(fazeres.length - 1, Math.floor(mostra));
-    fazeres.forEach((f, i) => { const q = limitar(mostra - i).toFixed(3); if (f._q !== q) f.style.setProperty('--f', f._q = q); });
+    fazeres.forEach((f, i) => { const q = limitar(mostra - i).toFixed(3); if (f._q !== q) $('.faz__texto', f).style.setProperty('--f', f._q = q); });
     demos.forEach((d, i) => { if (i === n) pintarDemo(d, mostra - n); });
     if (n === ativo) return;
     ativo = n;

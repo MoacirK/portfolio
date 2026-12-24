@@ -351,7 +351,7 @@ $$('[data-vivo]').forEach((el) => olhaVivo.observe(el));
     if (!ocupado) (lista.open ? subir : descer)();
   });
 
-  new IntersectionObserver(([x]) => { naTela = x.isIntersecting; ligar(); }, { rootMargin: '80px' }).observe(caixa);
+  new IntersectionObserver(([x]) => { naTela = x.isIntersecting; caixa.classList.toggle('andando', naTela); ligar(); }, { rootMargin: '80px' }).observe(caixa);
   document.addEventListener('visibilitychange', ligar);
   new ResizeObserver(medir).observe(caixa);
   medir();

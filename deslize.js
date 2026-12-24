@@ -15,11 +15,13 @@
     if (!l) { const r = el.getBoundingClientRect(); l = { x: r.left, y: r.top + scrollY, l: r.width, h: r.height }; lugares.set(el, l); }
     return l;
   }
+  // só quem usa o valor da rolagem recebe; o resto da seção não é recalculado
+  const usam = (c) => { const l = [...c.querySelectorAll(c.matches('[data-palavras]') ? 'span' : '[data-segue]')]; return l.length ? l : [c]; };
   const topoDe = (el) => el.getBoundingClientRect().top + scrollY;
   function medir() {
     vw = innerWidth; vh = raiz.clientHeight; maximo = raiz.scrollHeight - innerHeight;
     lugares.clear();
-    cenas.forEach((c) => { c._topo = topoDe(c); c._alt = c.offsetHeight; });
+    cenas.forEach((c) => { c._e = c._p = null; c._topo = topoDe(c); c._alt = c.offsetHeight; c._usam = usam(c); });
     pedir();
   }
 
@@ -97,8 +99,8 @@
     for (const c of cenas) {
       // entra: 0 quando aponta embaixo da tela, 1 quando sai por cima. presa: 0 a 1 enquanto fica presa
       const entra = limitar((y + vh - c._topo) / (vh + c._alt)), presa = c._alt > vh + 2 ? limitar((y - c._topo) / (c._alt - vh)) : limitar((y + vh - c._topo) / vh);
-      if (c._e !== entra) { c._e = entra; c.style.setProperty('--entra', entra.toFixed(4)); }
-      if (c._p !== presa) { c._p = presa; c.style.setProperty('--p', presa.toFixed(4)); }
+      if (c._e !== entra) { c._e = entra; for (const u of c._usam) u.style.setProperty('--entra', entra.toFixed(4)); }
+      if (c._p !== presa) { c._p = presa; for (const u of c._usam) u.style.setProperty('--p', presa.toFixed(4)); }
     }
     dispatchEvent(new CustomEvent('desliza', { detail: { y, vh, fim: maximo } }));
   }

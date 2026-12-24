@@ -40,7 +40,7 @@
   <link rel="preload" as="image" href="assets/kauan-topo.webp" media="(min-width: 761px)" fetchpriority="high">
   <link rel="preload" as="image" href="assets/kauan-topo-cel.webp" media="(max-width: 760px)" fetchpriority="high">
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
-  <link rel="preload" as="style" href="style.css?v=20261226d">
+  <link rel="preload" as="style" href="style.css?v=20261226e">
   <!-- a abertura aparece antes de o resto chegar -->
   <style>
     *, *::before, *::after { box-sizing: border-box; }
@@ -75,7 +75,7 @@
 <body>
   <div class="abertura" aria-hidden="true"><div class="abertura__pano"></div><p class="abertura__marca"><span class="abertura__k"><svg viewBox="0 0 100 100"><rect class="abertura__selo" x="1" y="1" width="98" height="98" rx="25"/><path class="abertura__sombra" transform="translate(12.500 12.500) scale(.75)" d="M6 18H20V82H6ZM23.500 59 31 47.700 52 82H38ZM36 18H50L70 50 58.900 54.600ZM80 18H94V82H80ZM20 46V67L50 18H36ZM59 54 80 18H94L66 66Z"/></svg><b><svg viewBox="0 0 100 100"><defs><linearGradient id="verde-km" x1="1" y1="0" x2="0" y2="1"><stop stop-color="#8BFF93"/><stop offset=".5" stop-color="#2DF240"/><stop offset="1" stop-color="#0FA628"/></linearGradient></defs><g transform="translate(12.500 12.500) scale(.75)"><path fill="#fff" d="M6 18H20V82H6ZM23.500 59 31 47.700 52 82H38ZM36 18H50L70 50 62.500 60.400ZM80 18H94V82H80Z"/><path fill="url(#verde-km)" d="M20 46V67L50 18H36ZM59 54 80 18H94L66 66Z"/></g></svg></b></span><span class="abertura__pula"><i class="ponto"></i></span></p></div>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261226d">
+  <link rel="stylesheet" href="style.css?v=20261226e">
   <header class="topo topo--limpo" id="barra">
     <a class="marca" href="#topo" aria-label="Início" data-i18n-aria="inicio"><img src="assets/logo.svg?v=20261224l" width="48" height="48" alt=""></a>
     <nav class="menu" id="menu" aria-label="Seções" data-i18n-aria="secoes">
@@ -141,7 +141,7 @@
             <svg class="presilha" viewBox="0 0 40 64" aria-hidden="true"><path d="M20 2v14"/><rect x="11" y="14" width="18" height="9" rx="3"/><path d="M20 23c-9 0-11 7-11 14v10a11 11 0 0 0 22 0V37c0-3-1-6-3-8"/></svg>
             <div class="cracha__corpo">
             <div class="cracha__foto">
-              <img src="assets/kauan-busto.webp" width="562" height="780" alt="Kauan Moacir de terno preto e gravata" data-i18n-alt="cracha.alt" loading="lazy">
+              <img src="assets/kauan-busto.webp" width="562" height="780" alt="Kauan Moacir de terno preto e gravata" data-i18n-alt="cracha.alt" loading="lazy" decoding="async">
               <p>Kauan <span>Moacir<i class="ponto" aria-hidden="true"></i></span></p>
             </div>
             <dl class="fichas"><div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><dt data-i18n="ficha.idade">Idade</dt><dd data-i18n="ficha.idade.v">18 anos</dd></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><dt data-i18n="ficha.local">Localização</dt><dd data-i18n="ficha.local.v">Solidão, PE</dd></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v6"/></svg><dt data-i18n="ficha.formacao">Formação</dt><dd data-i18n="ficha.formacao.v">Análise e Desenvolvimento de Sistemas na UNIFIP (cursando)</dd></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg><dt data-i18n="ficha.foco">Foco</dt><dd data-i18n="ficha.foco.v">Desenvolvimento web e automação com IA</dd></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><dt data-i18n="ficha.idiomas">Idiomas</dt><dd data-i18n="ficha.idiomas.v">Português nativo e inglês intermediário</dd></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><dt data-i18n="ficha.atend">Atendimento</dt><dd data-i18n="ficha.atend.v">Atendo remotamente, no Brasil e no exterior</dd></div></dl>
@@ -153,8 +153,8 @@
         <div class="palco__tela">
         <h3 class="traj__titulo"><span data-i18n="traj.titulo">Minha trajetória</span> <span class="traj__carga" aria-hidden="true"></span></h3>
         <div class="traj">
-          <div class="traj__linha" aria-hidden="true"><svg viewBox="0 0 400 100" preserveAspectRatio="none"><path d="M0 100C50 100 50 75 100 75S150 50 200 50 250 25 300 25 350 0 400 0"/></svg><svg viewBox="0 0 400 100" preserveAspectRatio="none"><path d="M0 100C50 100 50 75 100 75S150 50 200 50 250 25 300 25 350 0 400 0"/></svg><i class="traj__bola ponto"></i></div>
-          <ol><li style="--i:0"><span class="peca" data-peca="1"><img src="assets/3d/passo-1.webp" width="420" height="298" alt="" loading="lazy" draggable="false"></span><div><strong data-i18n="traj.1.t">Curiosidade</strong><span data-i18n="traj.1">Desde pequeno querendo entender como jogos, aplicativos e sites funcionavam por dentro.</span></div></li><li style="--i:1"><span class="peca" data-peca="2"><img src="assets/3d/passo-2.webp" width="420" height="334" alt="" loading="lazy" draggable="false"></span><div><strong data-i18n="traj.2.t">Primeiros códigos</strong><span data-i18n="traj.2">A curiosidade virou estudo: comecei a programar e a criar meus próprios projetos.</span></div></li><li style="--i:2"><span class="peca" data-peca="3"><img src="assets/3d/passo-3.webp" width="415" height="400" alt="" loading="lazy" draggable="false"></span><div><strong data-i18n="traj.3.t">Faculdade</strong><span data-i18n="traj.3">Entrei em Análise e Desenvolvimento de Sistemas para aprofundar a base técnica.</span></div></li><li style="--i:3"><span class="peca" data-peca="4"><img src="assets/3d/passo-4.webp" width="391" height="400" alt="" loading="lazy" draggable="false"></span><div><strong data-i18n="traj.4.t">Primeiro projeto com IA no ar</strong><span data-i18n="traj.4">Publiquei o Fundo Mágico, com a IA do Google Gemini, servidor próprio e domínio configurado.</span></div></li><li style="--i:4"><span class="peca" data-peca="5"><img src="assets/3d/passo-5.webp" width="246" height="400" alt="" loading="lazy" draggable="false"></span><div><strong data-i18n="traj.5.t">Agora</strong><span data-i18n="traj.5">Aceitando projetos e construindo novas soluções com automação e IA.</span></div></li></ol>
+          <div class="traj__linha" data-segue aria-hidden="true"><svg viewBox="0 0 400 100" preserveAspectRatio="none"><path d="M0 100C50 100 50 75 100 75S150 50 200 50 250 25 300 25 350 0 400 0"/></svg><svg data-segue viewBox="0 0 400 100" preserveAspectRatio="none"><path d="M0 100C50 100 50 75 100 75S150 50 200 50 250 25 300 25 350 0 400 0"/></svg><i class="traj__bola ponto"></i></div>
+          <ol><li style="--i:0"><span class="peca" data-peca="1"><img src="assets/3d/passo-1.webp" width="420" height="298" alt="" loading="lazy" decoding="async" draggable="false"></span><div><strong data-i18n="traj.1.t">Curiosidade</strong><span data-i18n="traj.1">Desde pequeno querendo entender como jogos, aplicativos e sites funcionavam por dentro.</span></div></li><li style="--i:1"><span class="peca" data-peca="2"><img src="assets/3d/passo-2.webp" width="420" height="334" alt="" loading="lazy" decoding="async" draggable="false"></span><div><strong data-i18n="traj.2.t">Primeiros códigos</strong><span data-i18n="traj.2">A curiosidade virou estudo: comecei a programar e a criar meus próprios projetos.</span></div></li><li style="--i:2"><span class="peca" data-peca="3"><img src="assets/3d/passo-3.webp" width="415" height="400" alt="" loading="lazy" decoding="async" draggable="false"></span><div><strong data-i18n="traj.3.t">Faculdade</strong><span data-i18n="traj.3">Entrei em Análise e Desenvolvimento de Sistemas para aprofundar a base técnica.</span></div></li><li style="--i:3"><span class="peca" data-peca="4"><img src="assets/3d/passo-4.webp" width="391" height="400" alt="" loading="lazy" decoding="async" draggable="false"></span><div><strong data-i18n="traj.4.t">Primeiro projeto com IA no ar</strong><span data-i18n="traj.4">Publiquei o Fundo Mágico, com a IA do Google Gemini, servidor próprio e domínio configurado.</span></div></li><li style="--i:4"><span class="peca" data-peca="5"><img src="assets/3d/passo-5.webp" width="246" height="400" alt="" loading="lazy" decoding="async" draggable="false"></span><div><strong data-i18n="traj.5.t">Agora</strong><span data-i18n="traj.5">Aceitando projetos e construindo novas soluções com automação e IA.</span></div></li></ol>
         </div>
         </div>
         </div>
@@ -166,14 +166,14 @@
     <!-- DE ONDE EU SOU -->
     <section class="secao origem" id="origem" data-cena data-devagar aria-labelledby="t-origem">
       <div class="origem__palco">
-      <div class="origem__cena">
+      <div class="origem__cena" data-segue>
         <picture>
           <source media="(max-width: 760px)" srcset="assets/3d/solidao-dia-cel.webp?v=3" width="900" height="1350">
-          <img src="assets/3d/solidao-dia.webp?v=3" width="1920" height="1080" alt="Solidão vista do mirante, ao lado da estátua do Cristo: a praça com a matriz, as ruas de casas com telhado de barro, a estrada que sobe pelo pasto e um notebook aberto na mesa" data-i18n-alt="origem.alt" loading="lazy">
+          <img src="assets/3d/solidao-dia.webp?v=3" width="1920" height="1080" alt="Solidão vista do mirante, ao lado da estátua do Cristo: a praça com a matriz, as ruas de casas com telhado de barro, a estrada que sobe pelo pasto e um notebook aberto na mesa" data-i18n-alt="origem.alt" loading="lazy" decoding="async">
         </picture>
-        <picture class="origem__noite">
+        <picture class="origem__noite" data-segue>
           <source media="(max-width: 760px)" srcset="assets/3d/solidao-noite-cel.webp?v=3" width="900" height="1350">
-          <img src="assets/3d/solidao-noite.webp?v=3" width="1920" height="1080" alt="" loading="lazy">
+          <img src="assets/3d/solidao-noite.webp?v=3" width="1920" height="1080" alt="" loading="lazy" decoding="async">
         </picture>
       </div>
       <div class="origem__texto">
@@ -275,28 +275,28 @@
           <summary><span class="ver" data-i18n="ferr.como">Ver como eu uso cada uma</span><span class="fechar" data-i18n="ferr.ocultar">Ocultar ferramentas</span></summary>
           <h3 data-i18n="ferr.ling">Linguagens</h3>
           <ul>
-            <li><img src="assets/icons/html5.svg" alt="" width="34" height="34" loading="lazy"><span><strong>HTML</strong><small data-i18n="f.html">Estrutura semântica e acessível</small></span></li>
-            <li><img src="assets/icons/css3.svg" alt="" width="34" height="34" loading="lazy"><span><strong>CSS</strong><small data-i18n="f.css">Layouts responsivos, temas e animações</small></span></li>
-            <li><img src="assets/icons/javascript.svg" alt="" width="34" height="34" loading="lazy"><span><strong>JavaScript</strong><small data-i18n="f.js">Interatividade e consumo de APIs</small></span></li>
-            <li><img src="assets/icons/java.svg" alt="" width="34" height="34" loading="lazy"><span><strong>Java</strong><small data-i18n="f.java">Orientação a objetos e back-end</small></span></li>
-            <li><img src="assets/icons/python.svg" alt="" width="34" height="34" loading="lazy"><span><strong>Python</strong><small data-i18n="f.python">Automações, scripts e integrações com IA</small></span></li>
-            <li><img src="assets/icons/postgresql.svg" alt="" width="34" height="34" loading="lazy"><span><strong>SQL</strong><small data-i18n="f.sql">Consultas e modelagem de bancos de dados</small></span></li>
-            <li><img src="assets/icons/react.svg" alt="" width="34" height="34" loading="lazy"><span><strong>React</strong><small data-i18n="f.react">Interfaces em componentes</small></span></li>
-            <li><img class="escuro" src="assets/icons/nextjs.svg" alt="" width="34" height="34" loading="lazy"><span><strong>Next.js</strong><small data-i18n="f.next">Aplicações completas com front e back-end</small></span></li>
+            <li><img src="assets/icons/html5.svg" alt="" width="34" height="34" loading="lazy" decoding="async"><span><strong>HTML</strong><small data-i18n="f.html">Estrutura semântica e acessível</small></span></li>
+            <li><img src="assets/icons/css3.svg" alt="" width="34" height="34" loading="lazy" decoding="async"><span><strong>CSS</strong><small data-i18n="f.css">Layouts responsivos, temas e animações</small></span></li>
+            <li><img src="assets/icons/javascript.svg" alt="" width="34" height="34" loading="lazy" decoding="async"><span><strong>JavaScript</strong><small data-i18n="f.js">Interatividade e consumo de APIs</small></span></li>
+            <li><img src="assets/icons/java.svg" alt="" width="34" height="34" loading="lazy" decoding="async"><span><strong>Java</strong><small data-i18n="f.java">Orientação a objetos e back-end</small></span></li>
+            <li><img src="assets/icons/python.svg" alt="" width="34" height="34" loading="lazy" decoding="async"><span><strong>Python</strong><small data-i18n="f.python">Automações, scripts e integrações com IA</small></span></li>
+            <li><img src="assets/icons/postgresql.svg" alt="" width="34" height="34" loading="lazy" decoding="async"><span><strong>SQL</strong><small data-i18n="f.sql">Consultas e modelagem de bancos de dados</small></span></li>
+            <li><img src="assets/icons/react.svg" alt="" width="34" height="34" loading="lazy" decoding="async"><span><strong>React</strong><small data-i18n="f.react">Interfaces em componentes</small></span></li>
+            <li><img class="escuro" src="assets/icons/nextjs.svg" alt="" width="34" height="34" loading="lazy" decoding="async"><span><strong>Next.js</strong><small data-i18n="f.next">Aplicações completas com front e back-end</small></span></li>
           </ul>
           <h3 data-i18n="ferr.plat">Ferramentas e plataformas</h3>
           <ul>
-            <li><img src="assets/icons/vscode.svg" alt="" width="34" height="34" loading="lazy"><span><strong>VS Code</strong><small data-i18n="f.vscode">Meu editor do dia a dia</small></span></li>
-            <li><img src="assets/icons/intellij.svg" alt="" width="34" height="34" loading="lazy"><span><strong>IntelliJ IDEA</strong><small data-i18n="f.intellij">Projetos em Java</small></span></li>
-            <li><img src="assets/icons/git.svg" alt="" width="34" height="34" loading="lazy"><span><strong>Git</strong><small data-i18n="f.git">Versionamento de todo o código</small></span></li>
-            <li><img class="escuro" src="assets/icons/github.svg" alt="" width="34" height="34" loading="lazy"><span><strong>GitHub</strong><small data-i18n="f.github">Repositórios e código aberto</small></span></li>
-            <li><img src="assets/icons/nodejs.svg" alt="" width="34" height="34" loading="lazy"><span><strong>Node.js</strong><small data-i18n="f.node">APIs e funções serverless</small></span></li>
-            <li><img src="assets/icons/n8n.svg" alt="" width="34" height="34" loading="lazy"><span><strong>n8n</strong><small data-i18n="f.n8n">Fluxos de automação com IA</small></span></li>
-            <li><img src="assets/icons/make.svg" alt="" width="34" height="34" loading="lazy"><span><strong>Make</strong><small data-i18n="f.make">Integrações entre aplicativos</small></span></li>
+            <li><img src="assets/icons/vscode.svg" alt="" width="34" height="34" loading="lazy" decoding="async"><span><strong>VS Code</strong><small data-i18n="f.vscode">Meu editor do dia a dia</small></span></li>
+            <li><img src="assets/icons/intellij.svg" alt="" width="34" height="34" loading="lazy" decoding="async"><span><strong>IntelliJ IDEA</strong><small data-i18n="f.intellij">Projetos em Java</small></span></li>
+            <li><img src="assets/icons/git.svg" alt="" width="34" height="34" loading="lazy" decoding="async"><span><strong>Git</strong><small data-i18n="f.git">Versionamento de todo o código</small></span></li>
+            <li><img class="escuro" src="assets/icons/github.svg" alt="" width="34" height="34" loading="lazy" decoding="async"><span><strong>GitHub</strong><small data-i18n="f.github">Repositórios e código aberto</small></span></li>
+            <li><img src="assets/icons/nodejs.svg" alt="" width="34" height="34" loading="lazy" decoding="async"><span><strong>Node.js</strong><small data-i18n="f.node">APIs e funções serverless</small></span></li>
+            <li><img src="assets/icons/n8n.svg" alt="" width="34" height="34" loading="lazy" decoding="async"><span><strong>n8n</strong><small data-i18n="f.n8n">Fluxos de automação com IA</small></span></li>
+            <li><img src="assets/icons/make.svg" alt="" width="34" height="34" loading="lazy" decoding="async"><span><strong>Make</strong><small data-i18n="f.make">Integrações entre aplicativos</small></span></li>
             <li><svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path fill="#4285F4" d="M12 2c.4 5.3 4.7 9.6 10 10-5.3.4-9.6 4.7-10 10-.4-5.3-4.7-9.6-10-10 5.3-.4 9.6-4.7 10-10Z"/></svg><span><strong data-i18n="f.llm.n">LLMs e API do Gemini</strong><small data-i18n="f.llm">IA dentro dos meus sistemas</small></span></li>
-            <li><img class="escuro" src="assets/icons/vercel.svg" alt="" width="34" height="34" loading="lazy"><span><strong>Vercel</strong><small data-i18n="f.vercel">Publicação e domínio próprio</small></span></li>
-            <li><img src="assets/icons/linux.svg" alt="" width="34" height="34" loading="lazy"><span><strong>Linux</strong><small data-i18n="f.linux">Meu sistema de trabalho</small></span></li>
-            <li><img src="assets/icons/figma.svg" alt="" width="34" height="34" loading="lazy"><span><strong>Figma</strong><small data-i18n="f.figma">Rascunho de telas e protótipos</small></span></li>
+            <li><img class="escuro" src="assets/icons/vercel.svg" alt="" width="34" height="34" loading="lazy" decoding="async"><span><strong>Vercel</strong><small data-i18n="f.vercel">Publicação e domínio próprio</small></span></li>
+            <li><img src="assets/icons/linux.svg" alt="" width="34" height="34" loading="lazy" decoding="async"><span><strong>Linux</strong><small data-i18n="f.linux">Meu sistema de trabalho</small></span></li>
+            <li><img src="assets/icons/figma.svg" alt="" width="34" height="34" loading="lazy" decoding="async"><span><strong>Figma</strong><small data-i18n="f.figma">Rascunho de telas e protótipos</small></span></li>
           </ul>
         </details>
       </div>
@@ -335,7 +335,7 @@
           </details>
         </article>
         <article class="pf">
-          <img class="pf__cena" src="assets/3d/portfolio.webp" width="1200" height="900" alt="" loading="lazy">
+          <img class="pf__cena" src="assets/3d/portfolio.webp" width="1200" height="900" alt="" loading="lazy" decoding="async">
           <div>
             <h3 data-i18n="pf.titulo">Portfólio pessoal</h3>
             <p data-i18n="pf.desc">Este site. Feito do zero, sem frameworks, para apresentar quem eu sou, o que eu uso e o que eu já construí.</p>
@@ -363,15 +363,15 @@
             <li><a href="https://www.linkedin.com/in/kauanmoacir" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.5v.01M12 17v-6.5M12 13.5c0-2 1.2-3 2.6-3s2.4 1 2.4 3V17"/></svg><span><strong>LinkedIn</strong><small>kauanmoacir</small></span><svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
           </ul>
         </div>
-        <img class="contato__aviao" data-cena src="assets/3d/aviao.webp" width="956" height="665" alt="" loading="lazy">
+        <img class="contato__aviao" data-cena src="assets/3d/aviao.webp" width="956" height="665" alt="" loading="lazy" decoding="async">
       </div>
       <footer class="rodape"><p>© <span id="ano">2026</span> Kauan Moacir</p><a href="#topo" data-i18n="rodape.topo">Voltar ao topo</a></footer>
     </section>
   </main>
   <script src="i18n.js?v=20261224l"></script>
-  <script src="deslize.js?v=20261226a"></script>
-  <script src="script.js?v=20261224z"></script>
-  <script src="movimento.js?v=20261226a"></script>
+  <script src="deslize.js?v=20261226e"></script>
+  <script src="script.js?v=20261226e"></script>
+  <script src="movimento.js?v=20261226e"></script>
   <script src="topo-whatsapp.js?v=20261226c" defer></script>
   <script src="navegador-app.js?v=20261226a" defer></script>
 </body>
