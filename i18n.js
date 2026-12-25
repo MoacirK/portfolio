@@ -110,9 +110,9 @@ const TRADUCOES_EN = {
   'faz.1.t': 'Automations',
   'faz.1': 'I connect WhatsApp, spreadsheets and systems so the task gets done by itself.',
   'faz.2.t': 'AI solutions',
-  'faz.2': 'I understand the problem, build the prototype and deliver it working.',
+  'faz.2': 'An assistant that checks the company’s documents and answers the customer right away.',
   'faz.3.t': 'Websites and systems',
-  'faz.3': 'Pages and dashboards with an assistant that answers from the company’s own data.',
+  'faz.3': 'Websites, dashboards and custom systems, from the first sketch to going live.',
   'serv.cta': 'See services and plans',
 
   'nav.faco': 'What I do',

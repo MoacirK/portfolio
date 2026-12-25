@@ -297,7 +297,7 @@
 
   /* ---------- O que eu faço: a rolagem conduz a demonstração, para a frente e para trás ---------- */
   const pf = $('.faco__palco'), fazeres = $$('.faz');
-  const CICLO = [[.035, .66], [.05, .8], [.05, .62]]; // trecho útil de cada animação, sem o recomeço
+  const CICLO = [[.035, .66], [.05, .62], [.05, .8]]; // trecho útil de cada animação, sem o recomeço
   const SOLTAS = /pisca|fumaca/; // piscar e fumaça seguem sozinhos
   const demos = fazeres.map((f, i) => ({ f, el: $('.demo', f), ciclo: CICLO[i], anims: null, vai: 0, esta: 0 }));
   let ativo = -1, mostra = 0, vaiPara = 0, quadroDemo = 0, tDemo = 0;
