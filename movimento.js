@@ -349,7 +349,7 @@
     barra.innerHTML = '<i class="trilho__linha"></i><span class="trilho__bola"><b></b><i class="ponto"></i></span>';
     document.body.append(barra);
     raiz.classList.add('com-trilho');
-    const pega = $('.trilho__bola', barra), nome = $('b', barra), partes = $$('#menu a').map((a) => [a, $(a.hash)]);
+    const pega = $('.trilho__bola', barra), nome = $('b', barra), partes = $$('#menu a[href^="#"]').map((a) => [a, $(a.hash)]);
     let dif = null;
     const acertar = (y = scrollY, vh = innerHeight) => {
       barra.style.setProperty('--q', limitar(y / Math.max(1, window.deslize.fim())).toFixed(4));

@@ -115,6 +115,11 @@ html { scrollbar-width: thin; scrollbar-color: #2C74C9 #041638; }
 .idioma { display: flex; padding: .35rem; border-radius: 999px; background: rgb(1 11 36 / .82); }
 .idioma button { min-width: 2.6rem; min-height: 2.3rem; border: 0; border-radius: 999px; background: none; font-weight: 700; font-size: .9rem; color: var(--texto-2); }
 .idioma button[aria-pressed="true"] { background: rgb(238 245 253 / .16); color: var(--texto); }
+.topo__servicos { display: inline-flex; align-items: center; gap: .45rem; min-height: 3rem; padding: 0 1.15rem; border-radius: 999px; background: var(--ponto); color: var(--tinta); box-shadow: inset 0 0 0 1.5px var(--ponto); font-weight: 700; font-size: .95rem; text-decoration: none; white-space: nowrap; transition: background-color .4s, color .4s; }
+.topo__servicos .seta, .menu__servicos .seta { width: 1.05rem; height: 1.05rem; }
+.topo--limpo .topo__servicos { background: rgb(1 11 36 / .8); color: var(--texto); }
+@media (hover: hover) { .topo--limpo .topo__servicos:hover { background: var(--ponto); color: var(--tinta); } }
+.menu .menu__servicos { display: none; }
 .menu-botao { display: none; width: 3rem; height: 3rem; border: 0; border-radius: 50%; background: rgb(1 11 36 / .82); place-items: center; }
 .menu-botao span, .menu-botao span::before { display: block; width: 1.25rem; height: 2px; border-radius: 2px; background: currentColor; transition: transform .35s var(--suave); }
 .menu-botao span { transform: translateY(-3px); }
@@ -634,3 +639,9 @@ details[open] > summary::after { transform: translateY(2px) rotate(225deg) !impo
 .alavanca[hidden] { display: none; }
 /* deixa livre o canto do botão do WhatsApp */
 @media (min-width: 761px) and (max-width: 1500px) { .ferr__pe > .alavanca { margin-right: 3.6rem; } }
+
+/* celular: o topo não tem espaço, então "Veja meus serviços" fica dentro do menu */
+@media (max-width: 600px) {
+  .topo__servicos { display: none; }
+  .menu .menu__servicos, .topo--limpo .menu .menu__servicos { display: flex; align-items: center; justify-content: space-between; margin-top: .5rem; padding-inline: 1.1rem; background: var(--ponto); color: var(--tinta); }
+}

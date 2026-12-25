@@ -140,3 +140,17 @@
     }
   });
 })();
+
+// Orçamento: as respostas viram a mensagem do WhatsApp. O valor sou eu que passo.
+(() => {
+  const form = document.getElementById('orca');
+  const enviar = document.getElementById('orca-enviar');
+  const montar = () => {
+    const r = new FormData(form);
+    const texto = ['Olá, Kauan! Quero um orçamento de cardápio digital.', '', `Itens no cardápio: ${r.get('itens')}`, `Fotos dos pratos: ${r.get('fotos')}`, `Pedidos: ${r.get('entrega')}`].join('\n');
+    enviar.href = `https://wa.me/5587996211083?text=${encodeURIComponent(texto)}`;
+  };
+  form.addEventListener('change', montar);
+  form.addEventListener('submit', (e) => e.preventDefault());
+  montar();
+})();

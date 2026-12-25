@@ -80,7 +80,7 @@
           },
           {
             "@type": "Offer",
-            "itemOffered": { "@type": "Service", "name": "Cardápio digital", "description": "Cardápio digital por link ou QR Code, com pedidos pelo WhatsApp. R$ 690 por ano ou R$ 79 por mês, com o 1º mês a R$ 110.", "url": "https://moacirk.com.br/servicos/cardapio-digital/" }
+            "itemOffered": { "@type": "Service", "name": "Cardápio digital", "description": "Cardápio digital por link ou QR Code, com pedidos pelo WhatsApp.", "url": "https://moacirk.com.br/servicos/cardapio-digital/" }
           },
           {
             "@type": "Offer",
@@ -121,7 +121,7 @@
           "name": "Você cria loja virtual e cardápio digital?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sim. Na loja virtual, o cliente vê as fotos, os preços e os tamanhos, monta a sacola e envia o pedido pelo WhatsApp. No cardápio digital é parecido: ele abre pelo link ou QR Code, escolhe os pratos e faz o pedido. O pagamento e a entrega você combina direto com o cliente. O cardápio digital custa o mesmo que o site: R$ 690 por ano no Plano Pro ou R$ 79 por mês no Plano Flex, com o 1º mês a R$ 110. Na loja virtual, o valor depende da quantidade de produtos e eu passo antes de começar."
+            "text": "Sim. Na loja virtual, o cliente vê as fotos, os preços e os tamanhos, monta a sacola e envia o pedido pelo WhatsApp. No cardápio digital é parecido: ele abre pelo link ou QR Code, escolhe os pratos e faz o pedido. O pagamento e a entrega você combina direto com o cliente. O valor depende da quantidade de produtos ou de pratos, e eu passo antes de começar."
           }
         },
         {
@@ -181,7 +181,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-  <link rel="preload" as="style" href="style.css?v=20261226c">
+  <link rel="preload" as="style" href="style.css?v=20261226g">
   <link rel="preload" as="image" href="assets/kauan-meio.webp" fetchpriority="high">
   <style>
     :root { --ceu: linear-gradient(#2F8FE0, #BFE1FA); }
@@ -219,7 +219,7 @@
     }
   </script>
   <script src="../deslize.js?v=20261226a" defer></script>
-  <script src="script.js?v=20261224z" defer></script>
+  <script src="script.js?v=20261226g" defer></script>
   <script src="../topo-whatsapp.js?v=20261226c" defer></script>
   <script src="../navegador-app.js?v=20261226a" defer></script>
 </head>
@@ -251,7 +251,7 @@
     })(document.documentElement);
   </script>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261226c">
+  <link rel="stylesheet" href="style.css?v=20261226g">
   <div class="saudacao" aria-hidden="true"><i></i><p></p></div>
   <script>
     (function (p) {
@@ -284,7 +284,7 @@
 
   <main id="conteudo" tabindex="-1">
 
-    <!-- Início: "Negócios que já estão no ar" sobe por cima dele -->
+    <!-- Início: "O que seu negócio precisa?" sobe por cima dele -->
     <div class="folhas">
     <section class="hero" aria-labelledby="hero-titulo">
       <div class="hero__brilho" aria-hidden="true"></div>
@@ -321,6 +321,54 @@
         </div>
       </div>
     </section>
+
+    <!-- O que dá para criar -->
+    <section class="secao tipos secao--clara" id="tipos" aria-labelledby="tipos-titulo">
+      <div class="shell">
+        <header class="cabecalho" data-reveal>
+          <h2 id="tipos-titulo">O que seu negócio precisa?</h2>
+          <p>Em todos, o cliente abre no celular e chama você direto no WhatsApp.</p>
+        </header>
+
+        <div class="solucoes__grade">
+          <article class="solucao solucao--loja" data-reveal>
+            <img class="solucao__cena" src="../assets/foto-loja.webp" width="1200" height="900" alt="Três looks da loja Point Beauty" loading="lazy">
+            <div class="solucao__texto">
+              <h3>Loja virtual de roupas</h3>
+              <p>Suas peças com foto, preço e tamanho. A cliente monta a sacola e envia o pedido pronto, como na loja da Point Beauty.</p>
+              <a class="link" href="/servicos/loja-virtual/">Ver a loja virtual</a>
+            </div>
+          </article>
+          <article class="solucao solucao--cardapio" data-reveal>
+            <img class="solucao__cena" src="../assets/foto-hamburguer.webp" width="1200" height="900" alt="Hambúrguer com alface e carne grelhada" loading="lazy">
+            <div class="solucao__texto">
+              <h3>Cardápio digital</h3>
+              <p>Seus pratos, bebidas e preços em um link ou QR Code. O cliente escolhe e faz o pedido sem precisar perguntar.</p>
+              <a class="link" href="/servicos/cardapio-digital/">Ver cardápio digital</a>
+            </div>
+          </article>
+          <article class="solucao solucao--sites" data-reveal>
+            <div class="exemplos" id="exemplos">
+              <div class="exemplos__telas">
+                <img class="solucao__cena is-atual" src="../assets/3d/site-pessoa.webp" width="1200" height="900" alt="Exemplo de portfólio pessoal no computador e no celular" loading="lazy">
+                <img class="solucao__cena" src="../assets/3d/site-barbearia.webp" width="1200" height="900" alt="Exemplo de site de barbearia no computador e no celular" loading="lazy">
+                <img class="solucao__cena" src="../assets/3d/site-clinica.webp" width="1200" height="900" alt="Exemplo de site de clínica no computador e no celular" loading="lazy">
+              </div>
+              <div class="exemplos__nomes" role="group" aria-label="Exemplos de site">
+                <button type="button" aria-pressed="true">Portfólio</button><button type="button" aria-pressed="false">Barbearia</button><button type="button" aria-pressed="false">Clínica</button>
+              </div>
+            </div>
+            <div class="solucao__texto">
+              <h3>Site para o seu negócio</h3>
+              <p>Para salões, clínicas, oficinas e quem trabalha por conta própria. Mostra o que você faz, onde fica e como falar com você.</p>
+              <a class="link" href="#planos">Ver planos de site</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    </div>
 
     <!-- Projetos de clientes -->
     <section class="secao clientes" id="clientes" aria-labelledby="clientes-titulo">
@@ -363,60 +411,12 @@
       </div>
     </section>
 
-    </div>
-
-    <!-- O que dá para criar -->
-    <section class="secao tipos secao--clara" id="tipos" aria-labelledby="tipos-titulo">
-      <div class="shell">
-        <header class="cabecalho" data-reveal>
-          <h2 id="tipos-titulo">O que seu negócio precisa?</h2>
-          <p>Em todos, o cliente abre no celular e chama você direto no WhatsApp.</p>
-        </header>
-
-        <div class="solucoes__grade">
-          <article class="solucao solucao--loja" data-reveal>
-            <img class="solucao__cena" src="../assets/foto-loja.webp" width="1200" height="900" alt="Três looks da loja Point Beauty" loading="lazy">
-            <div class="solucao__texto">
-              <h3>Loja virtual de roupas</h3>
-              <p>Suas peças com foto, preço e tamanho. A cliente monta a sacola e envia o pedido pronto, como na loja da Point Beauty.</p>
-              <a class="link" href="/servicos/loja-virtual/">Ver a loja virtual</a>
-            </div>
-          </article>
-          <article class="solucao solucao--cardapio" data-reveal>
-            <img class="solucao__cena" src="../assets/foto-hamburguer.webp" width="1200" height="900" alt="Hambúrguer com alface e carne grelhada" loading="lazy">
-            <div class="solucao__texto">
-              <h3>Cardápio digital</h3>
-              <p>Seus pratos, bebidas e preços em um link ou QR Code. O cliente escolhe e faz o pedido sem precisar perguntar. A partir de R$&nbsp;79 por mês.</p>
-              <a class="link" href="/servicos/cardapio-digital/">Ver cardápio digital</a>
-            </div>
-          </article>
-          <article class="solucao solucao--sites" data-reveal>
-            <div class="exemplos" id="exemplos">
-              <div class="exemplos__telas">
-                <img class="solucao__cena is-atual" src="../assets/3d/site-pessoa.webp" width="1200" height="900" alt="Exemplo de portfólio pessoal no computador e no celular" loading="lazy">
-                <img class="solucao__cena" src="../assets/3d/site-barbearia.webp" width="1200" height="900" alt="Exemplo de site de barbearia no computador e no celular" loading="lazy">
-                <img class="solucao__cena" src="../assets/3d/site-clinica.webp" width="1200" height="900" alt="Exemplo de site de clínica no computador e no celular" loading="lazy">
-              </div>
-              <div class="exemplos__nomes" role="group" aria-label="Exemplos de site">
-                <button type="button" aria-pressed="true">Portfólio</button><button type="button" aria-pressed="false">Barbearia</button><button type="button" aria-pressed="false">Clínica</button>
-              </div>
-            </div>
-            <div class="solucao__texto">
-              <h3>Site para o seu negócio</h3>
-              <p>Para salões, clínicas, oficinas e quem trabalha por conta própria. Mostra o que você faz, onde fica e como falar com você.</p>
-              <a class="link" href="#planos">Ver planos de site</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
     <!-- Planos de site -->
     <section class="secao planos" id="planos" aria-labelledby="planos-titulo">
       <div class="shell">
         <header class="cabecalho" data-reveal>
           <h2 id="planos-titulo">Escolha como colocar seu site no ar</h2>
-          <p>Os planos valem para site ou cardápio digital. Muda só a forma de pagar.</p>
+          <p>O site é o mesmo nos dois planos. Muda só a forma de pagar.</p>
         </header>
 
         <div class="planos__grade">
@@ -446,7 +446,6 @@
             <p class="plano__etiqueta">Mais econômico</p>
             <h3>Plano Pro</h3>
             <p class="plano__preco">R$ <span class="conta" data-alvo="690">690</span> <small>à vista</small></p>
-            <p class="plano__equivale">Equivale a R$ 57,50 por mês</p>
             <ul class="plano__lista">
               <li>Criação do site inclusa</li>
               <li>Domínio e 12 meses no ar</li>
@@ -580,7 +579,7 @@
           </details>
           <details>
             <summary>Você cria loja virtual e cardápio digital?</summary>
-            <p>Sim. Na loja virtual, o cliente vê as fotos, os preços e os tamanhos, monta a sacola e envia o pedido pelo WhatsApp. No cardápio digital é parecido: ele abre pelo link ou QR Code, escolhe os pratos e faz o pedido. O pagamento e a entrega você combina direto com o cliente. O cardápio digital custa o mesmo que o site: R$ 690 por ano no Plano Pro ou R$ 79 por mês no Plano Flex, com o 1º mês a R$ 110. Na loja virtual, o valor depende da quantidade de produtos e eu passo antes de começar.</p>
+            <p>Sim. Na loja virtual, o cliente vê as fotos, os preços e os tamanhos, monta a sacola e envia o pedido pelo WhatsApp. No cardápio digital é parecido: ele abre pelo link ou QR Code, escolhe os pratos e faz o pedido. O pagamento e a entrega você combina direto com o cliente. O valor depende da quantidade de produtos ou de pratos, e eu passo antes de começar.</p>
           </details>
           <details>
             <summary>Você atende na minha cidade?</summary>
@@ -637,7 +636,7 @@
                 <option value="site-anual">Site para o meu negócio — Plano Pro, anual (R$ 690)</option>
                 <option value="site-mensal">Site para o meu negócio — Plano Flex, mensal (R$ 110 + R$ 79/mês)</option>
                 <option value="loja">Loja virtual com pedidos pelo WhatsApp</option>
-                <option value="cardapio">Cardápio digital (R$ 690/ano ou R$ 79/mês)</option>
+                <option value="cardapio">Cardápio digital com pedidos pelo WhatsApp</option>
                 <option value="automacao">Automação com Python</option>
                 <option value="ia">Chatbot com IA</option>
                 <option value="sistema">Sistema web</option>

@@ -3,9 +3,7 @@
   const demo = document.getElementById('demo');
   const janela = demo.querySelector('.lv-janela');
   const quadro = janela.querySelector('iframe');
-  const capa = document.getElementById('lv-capa');
   const botoes = [...demo.querySelectorAll('[data-ver]')];
-  const toque = matchMedia('(pointer: coarse)').matches;
 
   // a loja sempre "pensa" que está numa tela de verdade; aqui ela só é reduzida para caber
   function ajustar() {
@@ -27,11 +25,4 @@
   botoes.forEach((b) => b.addEventListener('click', () => ver(b.dataset.ver)));
   new ResizeObserver(ajustar).observe(janela);
   ver(innerWidth >= 900 ? 'computador' : 'celular');
-
-  if (toque) {
-    capa.hidden = false;
-    capa.addEventListener('click', () => { capa.hidden = true; });
-    // saiu da loja: volta a capa, para o dedo não ficar preso nela depois
-    new IntersectionObserver(([e]) => { if (!e.isIntersecting) capa.hidden = false; }).observe(janela);
-  }
 })();

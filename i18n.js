@@ -23,6 +23,7 @@ const TRADUCOES_EN = {
   'nav.ferramentas': 'Tools',
   'nav.projetos': 'Projects',
   'nav.contato': 'Contact',
+  'nav.servicos': 'See my services',
   'foto.alt': 'Kauan Moacir in a black T-shirt with blue light behind him',
   'idioma': 'Language',
 

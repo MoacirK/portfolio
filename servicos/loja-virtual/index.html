@@ -108,9 +108,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css?v=20261226c">
-  <link rel="stylesheet" href="../cardapio-digital/cardapio.css?v=20261224a">
-  <link rel="stylesheet" href="loja.css?v=20261224a">
-  <script src="loja.js?v=20261224a" defer></script>
+  <link rel="stylesheet" href="../cardapio-digital/cardapio.css?v=20261226b">
+  <link rel="stylesheet" href="loja.css?v=20261226a">
+  <script src="loja.js?v=20261226a" defer></script>
+  <script src="../janelinha.js?v=20261226a" defer></script>
   <script src="../../deslize.js?v=20261226a" defer></script>
   <script src="../../topo-whatsapp.js?v=20261226c" defer></script>
   <script src="../../navegador-app.js?v=20261226a" defer></script>
@@ -128,19 +129,24 @@
     <section class="lv-topo" aria-labelledby="lv-titulo">
       <div class="shell">
         <h1 id="lv-titulo">Loja virtual com pedido no WhatsApp</h1>
-        <p class="cd-texto">A cliente escolhe a peça e o tamanho, monta a sacola e o pedido chega pronto para você. Mexa na loja abaixo como se fosse a cliente.</p>
+        <p class="cd-texto">A cliente escolhe a peça e o tamanho, monta a sacola e o pedido chega pronto para você. Abra a loja abaixo e mexa como se fosse a cliente.</p>
         <div class="lv-demo" id="demo" data-modo="celular">
+          <div class="janelinha__lugar"><dialog class="janelinha" id="janelinha" aria-label="Loja virtual de demonstração">
+          <div class="janelinha__topo">
           <div class="lv-escolha" role="group" aria-label="Ver a loja no">
             <button type="button" data-ver="celular" aria-pressed="true">Celular</button>
             <button type="button" data-ver="computador" aria-pressed="false">Computador</button>
           </div>
+          <button type="button" class="janelinha__fechar" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+          </div>
           <div class="lv-moldura">
             <div class="lv-barra" aria-hidden="true"><i></i><i></i><i></i><b>Loja virtual</b></div>
             <div class="lv-janela">
-              <iframe src="demo/index.html" title="Loja virtual de demonstração" loading="lazy"></iframe>
-              <button type="button" class="lv-capa" id="lv-capa" hidden><span>Toque para mexer na loja</span></button>
+              <iframe data-miolo src="demo/index.html" title="Loja virtual de demonstração" loading="lazy"></iframe>
+              <button type="button" class="janelinha__capa" hidden><span>Abrir a loja</span></button>
             </div>
           </div>
+          </dialog></div>
           <p class="cd-demo__nota">Cópia de demonstração da loja que fiz para a Point Beauty. Nada é vendido nem enviado por aqui.</p>
           <p class="lv-cheia"><a class="link" href="demo/index.html" target="_blank" rel="noopener">Abrir a loja em tela cheia</a></p>
         </div>

@@ -358,7 +358,7 @@ $$('[data-vivo]').forEach((el) => olhaVivo.observe(el));
 })();
 
 /* ---------- Seção atual no menu ---------- */
-const links = $$('a', menu).map((a) => [a, document.querySelector(a.hash)]);
+const links = $$('a[href^="#"]', menu).map((a) => [a, document.querySelector(a.hash)]);
 const barra = document.getElementById('barra');
 addEventListener('desliza', ({ detail: { y, vh } }) => {
   barra.classList.toggle('topo--limpo', y < vh * .5);

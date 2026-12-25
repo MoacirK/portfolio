@@ -357,7 +357,7 @@ document.querySelectorAll('.plano, .regra, .solucao, .inclui').forEach((cartao) 
 (function () {
   const vigia = new IntersectionObserver((l) => l.forEach((x) => x.target.classList.toggle('parado', !x.isIntersecting)), { rootMargin: '60px' });
   document.querySelectorAll('.mock, .borda-luz').forEach((el) => vigia.observe(el));
-  const hero = document.querySelector('.hero'), folha = document.getElementById('clientes');
+  const hero = document.querySelector('.hero'), folha = document.getElementById('tipos');
   addEventListener('desliza', ({ detail: { y } }) => hero.classList.toggle('parado', y >= lugar(folha).y));
 })();
 
