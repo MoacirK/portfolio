@@ -38,7 +38,7 @@ document.addEventListener("click", (e) => {
   irPara(a.getAttribute("href").slice(1));
 });
 const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
-const semMovimento = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+const semMovimento = () => false; // as animações ficam ligadas para todos
 const espera = (ms) => new Promise((ok) => setTimeout(ok, ms));
 
 // Desenhos usados enquanto a peça não tem foto
@@ -179,7 +179,11 @@ $("mais-roupas").addEventListener("click", voltarPecas);
 // Janelas fecham deslizando para baixo (ou somem) em vez de sumir de uma vez
 function fechar(d) {
   if (!d.open || d.classList.contains("saindo")) return;
-  if (semMovimento()) return d.close();
+  if (semMovimento()) { // sem deslizar: só some, depressa
+    d.classList.add("saindo");
+    d.animate({ opacity: [1, 0] }, 150).finished.catch(() => {}).then(() => { d.classList.remove("saindo"); d.close(); });
+    return;
+  }
   d.classList.add("saindo");
   setTimeout(() => { d.classList.remove("saindo"); d.close(); }, 240);
 }
@@ -226,6 +230,40 @@ $("peca-duvida").addEventListener("click", () => mostrarMensagem(`Oi! Tenho uma 
 /* ---------- Galeria da peça: várias fotos e vídeos, passando sozinhas ---------- */
 
 let galeriaTimer;
+
+// Setas da galeria e da foto ampliada: funcionam com mouse comum, toque e teclado, em qualquer modo
+const SETA = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+function setasGaleria(trilho, aoUsar) {
+  const caixa = trilho.parentElement;
+  caixa.querySelectorAll(".galeria-seta").forEach((b) => b.remove());
+  const total = trilho.children.length;
+  let destino = null; // cliques rápidos contam a partir da foto para onde já está indo
+  let chegou;
+  const ir = (n) => {
+    destino = (n + total) % total;
+    clearTimeout(chegou);
+    chegou = setTimeout(() => (destino = null), 700);
+    trilho.scrollTo({ left: destino * trilho.clientWidth, behavior: semMovimento() ? "auto" : "smooth" });
+  };
+  const passar = (passo) => ir((destino ?? Math.round(trilho.scrollLeft / Math.max(trilho.clientWidth, 1))) + passo);
+  if (total > 1) {
+    trilho.insertAdjacentHTML("afterend", `
+      <button type="button" class="galeria-seta anterior" aria-label="Foto anterior">${SETA("M15 5l-7 7 7 7")}</button>
+      <button type="button" class="galeria-seta proxima" aria-label="Próxima foto">${SETA("M9 5l7 7-7 7")}</button>`);
+    caixa.querySelector(".galeria-seta.anterior").addEventListener("click", () => { aoUsar?.(); passar(-1); });
+    caixa.querySelector(".galeria-seta.proxima").addEventListener("click", () => { aoUsar?.(); passar(1); });
+  }
+  return {
+    ir: (n) => { aoUsar?.(); ir(n); },
+    teclas: (e) => {
+      const passo = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+      if (!passo || total < 2 || e.target.matches("input, video")) return;
+      e.preventDefault();
+      aoUsar?.();
+      passar(passo);
+    },
+  };
+}
 const midiasPeca = (p) => [...(p.foto ? [p.foto] : []), ...(Array.isArray(p.midias) ? p.midias : [])].filter(Boolean);
 
 function montarGaleria(p) {
@@ -257,6 +295,11 @@ function montarGaleria(p) {
   };
   trilho.addEventListener("scroll", () => { clearTimeout(trilho.parado); trilho.parado = setTimeout(tocar, 120); }, { passive: true });
   setTimeout(tocar, 50);
+  // Os controles entram antes: a troca sozinha pode ficar desligada, passar as fotos não
+  const parar = () => clearInterval(galeriaTimer);
+  const setas = setasGaleria(trilho, parar);
+  caixa.onkeydown = setas.teclas;
+  pontos.forEach((pt, i) => pt.addEventListener("click", () => setas.ir(i)));
   if (midias.length < 2 || semMovimento()) return;
   // Passa sozinha a cada 3,5 s (vídeo: deixa tocar até 8 s); para de vez quando a cliente mexe na galeria
   let tempo = 0;
@@ -269,7 +312,6 @@ function montarGaleria(p) {
     tempo = 0;
     trilho.scrollTo({ left: ((atual() + 1) % midias.length) * trilho.clientWidth, behavior: "smooth" });
   }, 500);
-  const parar = () => clearInterval(galeriaTimer);
   trilho.addEventListener("pointerdown", parar, { once: true });
   trilho.addEventListener("wheel", parar, { once: true, passive: true });
 }
@@ -576,7 +618,6 @@ function iniciarCapa() {
   const el = $("capa-foto");
   el.hidden = slides.length === 0;
   const varias = slides.length > 1;
-  const SETA = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
   el.innerHTML = slides.map((s, n) => {
     const img = `<img src="${caminho(s.foto)}" alt=""${n ? ' loading="lazy"' : ' fetchpriority="high"'} decoding="async" draggable="false"${enquadre(s.enq)}>`;
     const classe = `slide${n ? "" : " ativo"}`;
@@ -611,18 +652,20 @@ function iniciarCapa() {
     }, 4500);
   };
   const ir = (passo) => { mostrar(atual + passo); automatico(); };
-  // As setas só aparecem depois de um toque na foto e somem sozinhas
+  // As setas aparecem com o mouse em cima ou depois de um toque na foto, e somem sozinhas.
+  // Sem a troca automática, elas ficam sempre à vista.
   let esconderTimer;
   const mostrarSetas = () => {
     el.classList.add("controles");
     clearTimeout(esconderTimer);
+    if (semMovimento()) return;
     esconderTimer = setTimeout(() => el.classList.remove("controles"), 4000);
   };
   el.querySelector(".anterior").addEventListener("click", () => { ir(-1); mostrarSetas(); });
   el.querySelector(".proxima").addEventListener("click", () => { ir(1); mostrarSetas(); });
   // Primeiro toque na foto mostra as setas; com elas à vista, o toque abre a peça
   el.addEventListener("click", (e) => {
-    if (el.classList.contains("controles") || !e.target.closest(".slide")) return;
+    if (el.classList.contains("controles") || e.pointerType === "mouse" || !e.target.closest(".slide")) return;
     e.stopPropagation();
     e.preventDefault();
     mostrarSetas();
@@ -642,6 +685,7 @@ function iniciarCapa() {
     el.addEventListener("click", bloquear, { capture: true, once: true });
     setTimeout(() => el.removeEventListener("click", bloquear, { capture: true }), 0);
   });
+  if (semMovimento()) mostrarSetas();
   automatico();
 }
 
@@ -650,11 +694,11 @@ function iniciarCapa() {
 function fisicaArara() {
   const trilho = document.querySelector(".arara");
   const pecas = [...trilho.querySelectorAll("button")];
-  if (!pecas.length || semMovimento()) return;
+  if (!pecas.length) return;
   // Cada peça com um "peso" diferente, para não balançarem iguais
   const estado = pecas.map((_, i) => ({ angulo: 0, vel: 0, peso: 0.8 + (i % 3) * 0.15 }));
   const PASSO = 1000 / 120; // a conta anda sempre no mesmo ritmo, em telas de 60 ou de 120 Hz
-  const INCLINACAO = 11;    // graus que a roupa fica para trás com a barra correndo
+  const INCLINACAO = semMovimento() ? 3 : 11; // graus que a roupa fica para trás com a barra correndo
   let rodando = false;
   let ultimoT = 0;
   let ultimoX = 0;
@@ -702,7 +746,7 @@ function fisicaArara() {
   trilho.addEventListener("scroll", acordar, { passive: true });
 
   pecas.forEach((p, i) => p.addEventListener("pointerenter", (e) => {
-    if (e.pointerType !== "mouse") return;
+    if (e.pointerType !== "mouse" || semMovimento()) return;
     estado[i].vel += 0.6 / estado[i].peso;
     acordar();
   }));
@@ -815,6 +859,7 @@ function abrirVisor(midias, inicio, nome) {
     });
   };
   trilho.onscroll = () => { clearTimeout(trilho.parado); trilho.parado = setTimeout(contar, 120); };
+  $("visor").onkeydown = setasGaleria(trilho).teclas;
   $("visor").showModal();
   // Espera a janela ganhar tamanho para ir direto à foto tocada
   requestAnimationFrame(() => {

@@ -2,7 +2,7 @@
 // Usado no portfólio e na página de serviços. No celular a inércia é a do próprio aparelho.
 (() => {
   const raiz = document.documentElement;
-  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const calmo = false; // as animações ficam ligadas para todos, no portfólio e nos serviços
   const comMouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const cenas = [...document.querySelectorAll('[data-cena]')];
   const limitar = (n, a = 0, b = 1) => Math.min(b, Math.max(a, n));
@@ -118,6 +118,35 @@
     const o = new IntersectionObserver((l) => l.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('surgiu'); o.unobserve(x.target); } }), { rootMargin: '0px 0px -9% 0px', threshold: .08 });
     itens.forEach((i) => o.observe(i));
   }
+
+  /* ---------- Caixas que abrem: deslizam ao abrir e fechar; um novo toque no meio do caminho inverte dali mesmo ---------- */
+  // é curto e responde ao toque, então vale também para quem pediu menos movimento (só mais rápido e sem o texto subir)
+  // a lista de ferramentas tem a própria animação, com os trens
+  document.querySelectorAll(calmo ? 'details' : 'details:not(.ferr__todas)').forEach((caixa) => {
+    const titulo = caixa.querySelector('summary'), resposta = titulo.nextElementSibling;
+    let anima = null;
+    titulo.addEventListener('click', (event) => {
+      event.preventDefault();
+      const abrir = !caixa.open || caixa.classList.contains('fechando');
+      const de = caixa.offsetHeight, visivel = anima ? getComputedStyle(resposta).opacity : abrir ? 0 : 1;
+      anima?.forEach((a) => a.cancel());
+      caixa.open = true;
+      caixa.classList.toggle('fechando', !abrir);
+      const borda = caixa.offsetHeight - caixa.clientHeight;
+      const ate = abrir ? caixa.offsetHeight : titulo.offsetHeight + borda;
+      const tempo = { duration: calmo ? 240 : abrir ? 420 : 320, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'forwards' };
+      caixa.style.overflow = 'hidden';
+      const desta = anima = [
+        caixa.animate({ height: [`${de}px`, `${ate}px`] }, tempo),
+        resposta.animate({ opacity: [visivel, abrir ? 1 : 0], ...(!calmo && { transform: abrir ? ['translateY(-.6rem)', 'none'] : ['none', 'translateY(-.6rem)'] }) }, tempo),
+      ];
+      desta[0].onfinish = () => {
+        if (!abrir) caixa.open = false;
+        caixa.classList.remove('fechando'); caixa.style.overflow = '';
+        desta.forEach((a) => a.cancel()); anima = null;
+      };
+    });
+  });
 
   medir();
   // Espera o aparelho desocupar (6 quadros seguidos sem engasgo, no máximo 4 s) e a aba estar à vista

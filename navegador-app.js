@@ -37,8 +37,7 @@
 .aviso-app__abrir { background: #2DF240; color: #020817; border: 0; box-shadow: 0 .5rem 1.4rem -.5rem rgb(45 242 64 / .6); }
 .aviso-app__ficar { background: transparent; color: #EEF5FD; border: 1px solid rgb(255 255 255 / .2); }
 .aviso-app__dica { display: none; margin-top: .9rem !important; padding: .7rem .85rem; border-radius: .8rem; background: rgb(255 255 255 / .06); font-size: .86rem !important; }
-.aviso-app__dica.visivel { display: block; }
-@media (prefers-reduced-motion: reduce) { .aviso-app, .aviso-app__caixa { transition: none; } }`;
+.aviso-app__dica.visivel { display: block; }`;
 
   const el = document.createElement('div');
   el.className = 'aviso-app';

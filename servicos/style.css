@@ -104,17 +104,6 @@ h3 { font-size: 1.35rem; line-height: 1.2; }
 .retrato__disco::after { content: ""; position: absolute; inset: -1.1rem; border: 1px dashed rgb(156 203 245 / .35); border-radius: 50%; }
 .retrato__foto { position: absolute; inset: 0; display: grid; align-items: end; }
 .retrato__foto img { width: 100%; height: auto; }
-.cartao-flutuante {
-  position: absolute; z-index: 3; left: -2.5rem; bottom: 1.5rem; display: flex; align-items: center; gap: .8rem;
-  padding: .6rem 1rem .6rem .6rem; border: 1px solid rgb(255 255 255 / .18); border-radius: 1rem;
-  box-shadow: var(--sombra); text-decoration: none; transition: transform .35s var(--suave), border-color .25s;
-}
-.cartao-flutuante:hover { transform: translateY(-4px); border-color: var(--cor-claro); }
-.cartao-flutuante img { width: 2.9rem; height: 4rem; border-radius: .5rem; object-fit: cover; object-position: top; }
-.cartao-flutuante span { display: grid; line-height: 1.25; }
-.cartao-flutuante small { letter-spacing: .06em; text-transform: uppercase; }
-.cartao-flutuante strong { font: 800 1rem var(--titulo); }
-.cartao-flutuante em { color: var(--texto-2); font-size: .82rem; font-style: normal; }
 
 /* Seções */
 .secao { padding-block: clamp(4.5rem, 9vw, 7.5rem); }
@@ -216,7 +205,7 @@ h3 { font-size: 1.35rem; line-height: 1.2; }
 .etapas::after { background: linear-gradient(90deg, var(--cor-principal), var(--cor-claro)); box-shadow: 0 0 .8rem rgb(156 203 245 / .6); transform-origin: left; transform: scaleX(var(--progresso, 1)); transition: transform .6s var(--suave); }
 .etapas li { position: relative; counter-increment: etapa; }
 .etapas li::before { position: relative; z-index: 1; content: counter(etapa); display: grid; place-items: center; width: 3rem; height: 3rem; margin-bottom: 1.1rem; border-radius: 50%; background: var(--cor-principal); color: #fff; font: 800 1.15rem var(--titulo); box-shadow: 0 0 0 6px var(--fundo-2); }
-.etapas li:last-child::before { background: var(--cor-claro); color: var(--sobre-destaque); }
+.etapas li:last-child::before { background: var(--cor-claro); color: #fff; }
 .etapas p { margin-top: .4rem; color: var(--texto-2); font-size: .97rem; }
 
 /* Lab */
@@ -300,7 +289,7 @@ details p { padding: 0 1.25rem 1.2rem; color: var(--texto-2); }
 .rede svg { width: 1.1rem; height: 1.1rem; fill: currentColor; transition: transform .3s var(--suave); }
 .rede:hover svg { transform: translateY(-2px) scale(1.1); }
 
-/* Animações (só para quem não pediu menos movimento) */
+/* Animações */
 @keyframes subir { from { opacity: 0; transform: translateY(1.5rem); } to { opacity: 1; transform: none; } }
 @keyframes flutuar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 @keyframes respirar { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-3rem, 2rem) scale(1.08); } }
@@ -309,41 +298,29 @@ details p { padding: 0 1.25rem 1.2rem; color: var(--texto-2); }
 @keyframes balancar { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-10px) rotate(1.5deg); } }
 @keyframes pulsar-texto { 0%, 100% { color: var(--cor-claro); text-shadow: 0 0 0 rgb(156 203 245 / 0); } 50% { color: #D6E7FF; text-shadow: 0 0 1.4rem rgb(156 203 245 / .75); } }
 @keyframes flutuar-leve { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-@media (prefers-reduced-motion: no-preference) {
-  .mock__tela img { animation: rolar-pagina 16s ease-in-out infinite; }
-  .mock__celular { animation: balancar 6s ease-in-out infinite; }
-  .mock__celular .mock__tela img { animation-delay: -4s; }
-  .mock__navegador { animation: flutuar-leve 8s ease-in-out infinite; }
-  .realce { animation: pulsar-texto 2.8s ease-in-out infinite; }
-}
+.mock__tela img { animation: rolar-pagina 16s ease-in-out infinite; }
+.mock__celular { animation: balancar 6s ease-in-out infinite; }
+.mock__celular .mock__tela img { animation-delay: -4s; }
+.mock__navegador { animation: flutuar-leve 8s ease-in-out infinite; }
+.realce { animation: pulsar-texto 2.8s ease-in-out infinite; }
 @keyframes etapa-pulso { 0% { box-shadow: 0 0 0 6px var(--fundo-2), 0 0 0 6px rgb(156 203 245 / .6); } 100% { box-shadow: 0 0 0 6px var(--fundo-2), 0 0 0 1.4rem rgb(156 203 245 / 0); } }
-@media (prefers-reduced-motion: no-preference) {
-  .etapas.is-sequencia li > * { opacity: 0; transform: translateY(1.2rem); transition: opacity .6s ease, transform .7s var(--suave); }
-  .etapas.is-sequencia li > p { transition-delay: .08s; }
-  .etapas.is-sequencia li::before { opacity: .35; transform: scale(.7); background: var(--cartao); transition: opacity .5s ease, transform .6s var(--suave), background-color .4s; }
-  .etapas.is-sequencia li.is-ativa > * { opacity: 1; transform: none; }
-  .etapas.is-sequencia li.is-ativa::before { opacity: 1; transform: none; background: var(--cor-principal); animation: etapa-pulso .9s ease-out; }
-  .etapas.is-sequencia li.is-ativa:last-child::before { background: var(--cor-claro); }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .hero__texto > * { animation: subir .8s var(--suave) both; }
-  .hero__texto > :nth-child(2) { animation-delay: .08s; }
-  .hero__texto > :nth-child(3) { animation-delay: .16s; }
-  .hero__texto > :nth-child(4) { animation-delay: .24s; }
-  .hero__texto > :nth-child(5) { animation-delay: .32s; }
-  .retrato { animation: subir 1s .2s var(--suave) both; }
-  .cartao-flutuante { animation: subir .9s .55s var(--suave) both, flutuar 6s 1.6s ease-in-out infinite; }
-  .cartao-flutuante:hover { animation-play-state: paused; }
-  .hero__brilho::before { animation: respirar 14s ease-in-out infinite; }
+.etapas.is-sequencia li > * { opacity: 0; transform: translateY(1.2rem); transition: opacity .6s ease, transform .7s var(--suave); }
+.etapas.is-sequencia li > p { transition-delay: .08s; }
+.etapas.is-sequencia li::before { opacity: .35; transform: scale(.7); background: var(--cartao); transition: opacity .5s ease, transform .6s var(--suave), background-color .4s; }
+.etapas.is-sequencia li.is-ativa > * { opacity: 1; transform: none; }
+.etapas.is-sequencia li.is-ativa::before { opacity: 1; transform: none; background: var(--cor-principal); animation: etapa-pulso .9s ease-out; }
+.etapas.is-sequencia li.is-ativa:last-child::before { background: var(--cor-claro); }
+.hero__texto > * { animation: subir .8s var(--suave) both; }
+.hero__texto > :nth-child(2) { animation-delay: .08s; }
+.hero__texto > :nth-child(3) { animation-delay: .16s; }
+.hero__texto > :nth-child(4) { animation-delay: .24s; }
+.hero__texto > :nth-child(5) { animation-delay: .32s; }
+.retrato { animation: subir 1s .2s var(--suave) both; }
+.hero__brilho::before { animation: respirar 14s ease-in-out infinite; }
 
-  .js [data-reveal].is-visible { transform: none; }
-  .planos__grade > :nth-child(2), .solucoes__grade > :nth-child(2), .formulario { --atraso: .1s; }
-  .planos__grade > :nth-child(3), .solucoes__grade > :nth-child(3) { --atraso: .2s; }
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { transition-duration: .01ms !important; }
-}
+.js [data-reveal].is-visible { transform: none; }
+.planos__grade > :nth-child(2), .solucoes__grade > :nth-child(2), .formulario { --atraso: .1s; }
+.planos__grade > :nth-child(3), .solucoes__grade > :nth-child(3) { --atraso: .2s; }
 
 /* Telas menores */
 @media (max-width: 62rem) {
@@ -377,7 +354,6 @@ details p { padding: 0 1.25rem 1.2rem; color: var(--texto-2); }
 
   .hero__grade, .caso, .duvidas__grade, .orcamento__grade { grid-template-columns: 1fr; }
   .hero__visual { width: min(100% - 1rem, 28rem); margin-top: 1rem; }
-  .cartao-flutuante { left: -1.5rem; }
   .retrato__selo { right: 0; }
   .consultoria__cartao { grid-template-columns: 1fr; }
 
@@ -506,8 +482,6 @@ body { background: radial-gradient(60rem 40rem at 85% -10%, rgb(15 85 179 / .35)
 .circuito { position: absolute; inset: -6% -14% 0; z-index: -1; width: 128%; height: 106%; pointer-events: none; will-change: transform; }
 .circuito path { fill: none; stroke: rgb(156 203 245 / .28); stroke-width: 1.2; }
 .retrato__selo { background: rgb(10 21 36 / .7); border-color: rgb(255 255 255 / .18); }
-.cartao-flutuante { background: rgb(10 21 36 / .9); border-color: rgb(255 255 255 / .14); }
-.cartao-flutuante small { font: 500 .7rem var(--mono); color: var(--neon-2); }
 
 /* Planos: agora escuros, de vidro */
 .planos { background: transparent; color: var(--texto); color-scheme: dark; }
@@ -606,16 +580,13 @@ details[open] { background: rgb(255 255 255 / .06); border-color: rgb(156 203 24
 }
 
 /* Aparecer e recolher ao rolar */
-@media (prefers-reduced-motion: no-preference) {
-  .js [data-reveal] {
-    opacity: 0; translate: 0 32px; scale: .97; transform: none;
-    transition: opacity .75s var(--suave), translate .75s var(--suave), scale .75s var(--suave),
-      transform .4s var(--suave), border-color .3s, box-shadow .4s;
-    transition-delay: var(--atraso, 0s), var(--atraso, 0s), var(--atraso, 0s), 0s, 0s, 0s;
-  }
-  .js [data-reveal].is-visible { opacity: 1; translate: 0 0; scale: 1; }
+.js [data-reveal] {
+  opacity: 0; translate: 0 32px; scale: .97; transform: none;
+  transition: opacity .75s var(--suave), translate .75s var(--suave), scale .75s var(--suave),
+    transform .4s var(--suave), border-color .3s, box-shadow .4s;
+  transition-delay: var(--atraso, 0s), var(--atraso, 0s), var(--atraso, 0s), 0s, 0s, 0s;
 }
-@media (prefers-reduced-motion: reduce) { .borda-luz__aro::before { animation: none; } }
+.js [data-reveal].is-visible { opacity: 1; translate: 0 0; scale: 1; }
 @media (max-width: 52rem) {
   .topo__barra { margin-top: .5rem; }
   .topo { background: none; }
@@ -641,26 +612,24 @@ details[open] { background: rgb(255 255 255 / .06); border-color: rgb(156 203 24
 .circuito .peca__linha { fill: none; stroke: rgb(156 203 245 / .55); stroke-width: 3; stroke-linecap: round; }
 .circuito .peca__verde { stroke: rgb(52 211 153 / .8); }
 .circuito .peca__check { fill: rgb(12 25 42 / .9); stroke: rgb(156 203 245 / .5); }
-@media (prefers-reduced-motion: no-preference) {
-  .circuito .pulsos path { opacity: 1; animation: pulso-fio 2.8s linear infinite; }
-  .circuito .pulsos path:nth-child(2) { animation-delay: -1s; animation-duration: 3.2s; }
-  .circuito .pulsos path:nth-child(3) { animation-delay: -2s; }
-  .circuito .pulsos path:nth-child(4) { animation-delay: -.5s; animation-duration: 3.6s; }
-  .circuito .pulsos path:nth-child(5) { animation-delay: -1.5s; animation-duration: 2.4s; }
-  .circuito .nos circle { animation: pulsa-no 2.2s ease-in-out infinite; }
-  .circuito .nos circle:nth-child(2n) { animation-delay: .7s; }
-  .circuito .nos circle:nth-child(3n) { animation-delay: 1.4s; }
-  .circuito .ondas circle { animation: onda 2.4s ease-out infinite; }
-  .circuito .ondas circle:nth-child(2) { animation-delay: .6s; }
-  .circuito .ondas circle:nth-child(3) { animation-delay: 1.2s; }
-  .circuito .ondas circle:nth-child(4) { animation-delay: 1.8s; }
-  .circuito .p1 { animation: flutua-peca 6s ease-in-out infinite; }
-  .circuito .p2 { animation: flutua-peca 7s ease-in-out -2.5s infinite; }
-  .circuito .p3 { animation: flutua-peca 8s ease-in-out -5s infinite; }
-  .circuito .escreve { stroke-dasharray: 80; animation: escreve 4.5s ease-in-out infinite; }
-  .circuito .peca__verde { animation-delay: .9s; }
-  .circuito .peca__check { animation: marca-check 3s ease-in-out infinite; }
-}
+.circuito .pulsos path { opacity: 1; animation: pulso-fio 2.8s linear infinite; }
+.circuito .pulsos path:nth-child(2) { animation-delay: -1s; animation-duration: 3.2s; }
+.circuito .pulsos path:nth-child(3) { animation-delay: -2s; }
+.circuito .pulsos path:nth-child(4) { animation-delay: -.5s; animation-duration: 3.6s; }
+.circuito .pulsos path:nth-child(5) { animation-delay: -1.5s; animation-duration: 2.4s; }
+.circuito .nos circle { animation: pulsa-no 2.2s ease-in-out infinite; }
+.circuito .nos circle:nth-child(2n) { animation-delay: .7s; }
+.circuito .nos circle:nth-child(3n) { animation-delay: 1.4s; }
+.circuito .ondas circle { animation: onda 2.4s ease-out infinite; }
+.circuito .ondas circle:nth-child(2) { animation-delay: .6s; }
+.circuito .ondas circle:nth-child(3) { animation-delay: 1.2s; }
+.circuito .ondas circle:nth-child(4) { animation-delay: 1.8s; }
+.circuito .p1 { animation: flutua-peca 6s ease-in-out infinite; }
+.circuito .p2 { animation: flutua-peca 7s ease-in-out -2.5s infinite; }
+.circuito .p3 { animation: flutua-peca 8s ease-in-out -5s infinite; }
+.circuito .escreve { stroke-dasharray: 80; animation: escreve 4.5s ease-in-out infinite; }
+.circuito .peca__verde { animation-delay: .9s; }
+.circuito .peca__check { animation: marca-check 3s ease-in-out infinite; }
 @keyframes pulso-fio { from { stroke-dashoffset: 670; } to { stroke-dashoffset: 0; } }
 @keyframes pulsa-no { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.6); } }
 @keyframes onda { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(4.5); opacity: 0; } }
@@ -718,7 +687,6 @@ details[open] { background: rgb(255 255 255 / .06); border-color: rgb(156 203 24
     mask: linear-gradient(to bottom, #000 calc(var(--foto-corte, 100%) - 9rem), transparent var(--foto-corte, 100%));
   }
 
-  .cartao-flutuante { right: 4%; left: auto; bottom: auto; }
 }
 
 /* Foto gigante: a cabeça quase encosta no menu */
@@ -734,7 +702,6 @@ details[open] { background: rgb(255 255 255 / .06); border-color: rgb(156 203 24
     content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 7rem; z-index: 4; pointer-events: none;
     background: linear-gradient(to bottom, transparent, var(--fundo));
   }
-  .cartao-flutuante { top: calc(var(--foto-corte, 100%) - 15rem); }
 }
 
 /* Menu do celular: abre saindo do botão ☰, com os itens entrando um a um */
@@ -751,12 +718,6 @@ details[open] { background: rgb(255 255 255 / .06); border-color: rgb(156 203 24
   .menu a:active { transform: scale(.97); }
 
   .menu-botao[aria-expanded="true"] { transform: rotate(180deg); background: rgb(45 242 64 / .14); border-color: rgb(45 242 64 / .5); }
-}
-@media (max-width: 52rem) and (prefers-reduced-motion: reduce) {
-  .menu, .menu.is-aberto { clip-path: none; transform: none; animation: none; }
-  .menu { opacity: 0; transition: opacity .2s, visibility 0s .2s; }
-  .menu.is-aberto { opacity: 1; transition: opacity .2s; }
-  .menu a, .menu.is-aberto a { opacity: 1; transform: none; filter: none; transition: none; }
 }
 
 /* =========================================================
@@ -800,16 +761,13 @@ details[open] { background: rgb(255 255 255 / .06); border-color: rgb(156 203 24
   /* no celular os fundos ficam firmes */
   .topo, .topo.is-rolado { background: none; }
   .topo__barra, .topo.is-rolado .topo__barra { background: rgb(10 23 42); }
-  .retrato__selo, .cartao-flutuante { background: rgb(1 11 36 / .95); }
+  .retrato__selo { background: rgb(1 11 36 / .95); }
   /* borda girando redesenha a cada quadro: fica parada */
   .borda-luz__aro::before { animation: none !important; }
   .circuito .pulsos path { stroke-width: 3.5; }
   .circuito { animation: circuito-flutua 7s ease-in-out infinite; }
   @keyframes circuito-flutua { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-6px, -10px); } }
-  .hero__brilho, .cartao-flutuante, .mock__navegador, .mock__celular { will-change: transform; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .circuito { animation: none; }
+  .hero__brilho, .mock__navegador, .mock__celular { will-change: transform; }
 }
 @media (max-width: 62rem), (pointer: coarse) {
   .menu { will-change: transform, opacity; }
@@ -888,10 +846,8 @@ main .secao, main > .consultoria { position: relative; }
 /* "O que seu negócio precisa?" passa por cima do começo, que fica parado */
 .folhas { position: relative; }
 .folhas .tipos { position: relative; z-index: 5; border-radius: clamp(1.8rem, 4vw, 3.5rem) clamp(1.8rem, 4vw, 3.5rem) 0 0; }
-@media (prefers-reduced-motion: no-preference) {
-  .folhas .hero { position: sticky; top: var(--folha-topo, 0px); }
-  .folhas .tipos { box-shadow: 0 -1.5rem 4rem rgb(1 6 20 / .5); }
-}
+.folhas .hero { position: sticky; top: var(--folha-topo, 0px); }
+.folhas .tipos { box-shadow: 0 -1.5rem 4rem rgb(1 6 20 / .5); }
 .solucao--loja .solucao__texto, .solucao--cardapio .solucao__texto { padding-top: 1.3rem; }
 
 /* Exemplos de site no cartão */
@@ -1007,12 +963,11 @@ main .secao, main > .consultoria { position: relative; }
 @keyframes saudacao-astro { from { transform: translate(var(--x), 70vh); } to { transform: translate(var(--x), var(--y)); } }
 /* o estado final já é o estado parado (fora da tela): quando a animação acaba não há o que voltar */
 @keyframes saudacao-sai { from { transform: none; visibility: visible; } to { transform: translateY(-101%); visibility: visible; } }
-.carregando .hero__texto > *, .carregando .retrato, .carregando .cartao-flutuante { animation-name: none; }
+.carregando .hero__texto > *, .carregando .retrato { animation-name: none; }
 .saudando .hero__texto > * { animation-delay: 2s; }
 .saudando .hero__texto > :nth-child(2) { animation-delay: 2.08s; }
 .saudando .hero__texto > :nth-child(3) { animation-delay: 2.16s; }
 .saudando .retrato { animation-delay: 1.9s; }
-.saudando .cartao-flutuante { animation-delay: 2.4s, 3.5s; }
 @media (max-width: 40rem) { .saudacao i, [data-periodo="noite"] .saudacao i { --x: 0%; --y: -150%; } }
 
 /* fora da tela, nada anima */

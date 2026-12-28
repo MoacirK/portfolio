@@ -40,7 +40,7 @@
   <link rel="preload" as="image" href="assets/kauan-topo.webp" media="(min-width: 761px)" fetchpriority="high">
   <link rel="preload" as="image" href="assets/kauan-topo-cel.webp" media="(max-width: 760px)" fetchpriority="high">
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
-  <link rel="preload" as="style" href="style.css?v=20261226h">
+  <link rel="preload" as="style" href="style.css?v=20261228d">
   <!-- a abertura aparece antes de o resto chegar -->
   <style>
     *, *::before, *::after { box-sizing: border-box; }
@@ -64,7 +64,7 @@
   </style>
   <script>
     document.documentElement.classList.add('js');
-    if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (!location.hash) {
       document.documentElement.classList.add('abre');
       setTimeout(function () { if (!window.abriu) document.documentElement.classList.remove('abre'); }, 20000);
     }
@@ -75,7 +75,7 @@
 <body>
   <div class="abertura" aria-hidden="true"><div class="abertura__pano"></div><p class="abertura__marca"><span class="abertura__k"><svg viewBox="0 0 100 100"><rect class="abertura__selo" x="1" y="1" width="98" height="98" rx="25"/><path class="abertura__sombra" transform="translate(12.500 12.500) scale(.75)" d="M6 18H20V82H6ZM23.500 59 31 47.700 52 82H38ZM36 18H50L70 50 58.900 54.600ZM80 18H94V82H80ZM20 46V67L50 18H36ZM59 54 80 18H94L66 66Z"/></svg><b><svg viewBox="0 0 100 100"><defs><linearGradient id="verde-km" x1="1" y1="0" x2="0" y2="1"><stop stop-color="#8BFF93"/><stop offset=".5" stop-color="#2DF240"/><stop offset="1" stop-color="#0FA628"/></linearGradient></defs><g transform="translate(12.500 12.500) scale(.75)"><path fill="#fff" d="M6 18H20V82H6ZM23.500 59 31 47.700 52 82H38ZM36 18H50L70 50 62.500 60.400ZM80 18H94V82H80Z"/><path fill="url(#verde-km)" d="M20 46V67L50 18H36ZM59 54 80 18H94L66 66Z"/></g></svg></b></span><span class="abertura__pula"><i class="ponto"></i></span></p></div>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261226h">
+  <link rel="stylesheet" href="style.css?v=20261228d">
   <header class="topo topo--limpo" id="barra">
     <a class="marca" href="#topo" aria-label="Início" data-i18n-aria="inicio"><img src="assets/logo.svg?v=20261224l" width="48" height="48" alt=""></a>
     <nav class="menu" id="menu" aria-label="Seções" data-i18n-aria="secoes">
@@ -104,13 +104,12 @@
         <source media="(max-width: 760px)" srcset="assets/kauan-topo-cel.webp" width="1000" height="941">
         <img src="assets/kauan-topo.webp" width="1672" height="941" alt="Kauan Moacir de camiseta preta, com luz azul ao fundo" data-i18n-alt="foto.alt" fetchpriority="high">
       </picture>
-      <h1 class="hero__nome" id="nome"><span>Kauan</span> <span>Moacir<i class="ponto" aria-hidden="true"></i></span></h1>
+      <h1 class="hero__titulo" id="nome"><span class="so-leitor">Kauan Moacir:</span> <span class="hero__eu" data-i18n="hero.prefixo">Eu <span class="efe">f</span>aço</span> <span class="hero__gira"><span class="rotativo">sites</span> <span class="hero__fim"><span class="rotativo">modernos</span><i class="ponto" aria-hidden="true"></i></span></span></h1>
       <div class="hero__texto">
-        <p class="hero__papel"><span data-i18n="hero.prefixo">Eu crio</span> <span class="rotativo" id="rotativo">sites modernos</span></p>
         <p data-i18n="hero.intro" class="hero__intro">Sites, automações e soluções com inteligência artificial que funcionam de verdade, do layout ao servidor.</p>
         <div class="acoes">
-          <a class="botao botao--verde" href="#projetos"><span data-i18n="hero.projetos">Ver projetos</span></a>
-          <a class="botao botao--linha" href="/servicos/" target="_blank" rel="noopener"><span data-i18n="hero.servicos">Serviços e preços</span><svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          <a class="botao botao--verde" href="/servicos/" target="_blank" rel="noopener"><span data-i18n="hero.servicos">Serviços e preços</span><svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          <a class="botao botao--linha" href="#projetos"><span data-i18n="hero.projetos">Ver projetos</span></a>
         </div>
       </div>
       <div class="hero__pe">
@@ -190,7 +189,7 @@
       <div class="faco__palco" data-devagar>
       <div class="faco__tela miolo">
         <div class="faco__topo">
-          <h2 id="t-serv"><span data-i18n="faco.titulo">O que eu faço</span><i class="ponto" aria-hidden="true"></i></h2>
+          <h2 id="t-serv"><span data-i18n="faco.titulo">O que eu <span class="efe">f</span>aço</span><i class="ponto" aria-hidden="true"></i></h2>
           <a class="botao botao--verde" href="/servicos/" target="_blank" rel="noopener"><span data-i18n="serv.cta">Ver serviços e planos</span><svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         </div>
         <ol class="fazeres">
@@ -344,7 +343,7 @@
             <ul class="tracos">
               <li data-i18n="pf.1">Em português e em inglês</li>
               <li data-i18n="pf.2">Rolagem fluida e cenas 3D feitas em código, leves no celular</li>
-              <li data-i18n="pf.3">Responsivo, acessível por teclado e respeita quem prefere menos animação</li>
+              <li data-i18n="pf.3">Responsivo e acessível por teclado</li>
             </ul>
           </div>
         </article>
@@ -370,11 +369,11 @@
       <footer class="rodape"><p>© <span id="ano">2026</span> Kauan Moacir</p><a href="#topo" data-i18n="rodape.topo">Voltar ao topo</a></footer>
     </section>
   </main>
-  <script src="i18n.js?v=20261226h"></script>
-  <script src="deslize.js?v=20261226e"></script>
-  <script src="script.js?v=20261226h"></script>
-  <script src="movimento.js?v=20261226h"></script>
-  <script src="topo-whatsapp.js?v=20261226c" defer></script>
-  <script src="navegador-app.js?v=20261226a" defer></script>
+  <script src="i18n.js?v=20261228d"></script>
+  <script src="deslize.js?v=20261228e"></script>
+  <script src="script.js?v=20261228e"></script>
+  <script src="movimento.js?v=20261227b"></script>
+  <script src="topo-whatsapp.js?v=20261228e" defer></script>
+  <script src="navegador-app.js?v=20261228e" defer></script>
 </body>
 </html>

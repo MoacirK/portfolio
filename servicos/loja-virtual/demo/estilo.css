@@ -82,7 +82,8 @@ section[id] { scroll-margin-top: var(--topo); }
 .capa-seta.anterior { transform: translateX(-10px); }
 .capa-seta.proxima { transform: translateX(10px); }
 .capa-foto.controles .capa-seta, .capa-seta:focus-visible { opacity: 1; pointer-events: auto; transform: none; }
-.capa-foto.controles .capa-seta:hover { background: var(--papel); transform: scale(1.08); }
+@media (hover: hover) { .capa-foto:hover .capa-seta { opacity: 1; pointer-events: auto; transform: none; } }
+.capa-foto .capa-seta:hover { background: var(--papel); transform: scale(1.08); }
 .capa-seta svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .capa-seta.anterior { left: .75rem; }
 .capa-seta.proxima { right: .75rem; }
@@ -271,7 +272,7 @@ dialog::backdrop { background: rgb(52 38 26 / .55); }
 .folha-rodape { padding: .9rem var(--margem) calc(.9rem + env(safe-area-inset-bottom)); border-top: 1px solid var(--areia); background: var(--papel); }
 .folha-rodape .botao { width: 100%; }
 .fechar-form { position: absolute; top: .75rem; right: .75rem; z-index: 2; margin: 0; }
-.fechar { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgb(255 252 245 / .92); box-shadow: 0 2px 8px rgb(52 38 26 / .18); }
+.fechar { color: var(--cafe); display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgb(255 252 245 / .92); box-shadow: 0 2px 8px rgb(52 38 26 / .18); }
 .fechar svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 @keyframes subir { from { transform: translateY(100%); } }
 @keyframes entrar-lado { from { transform: translateX(100%); } }
@@ -499,19 +500,7 @@ dialog.saindo::backdrop { animation: clarear .25s ease both; }
 .botao-sacola:has(#contador.pulsa) { animation: sacudir .5s ease; }
 @keyframes sacudir { 25% { transform: rotate(-12deg); } 50% { transform: rotate(10deg); } 75% { transform: rotate(-5deg); } }
 
-@media (prefers-reduced-motion: reduce) {
-  .revelar, .arara-secao.obs .arara li { opacity: 1; translate: none; transition: none; }
-  .loja.obs .loja-foto, .faixa.obs img { clip-path: none; opacity: 1; transform: none; transition: none; }
-  .brilhos { display: none; }
-  .faixa-promo-trilho { width: auto; flex-wrap: wrap; justify-content: center; }
-  .faixa-promo-grupo:nth-child(n + 2), .faixa-promo-grupo span:nth-of-type(n + 2), .faixa-promo-grupo b:nth-of-type(n + 2) { display: none; }
-  .check svg { stroke-dashoffset: 0; }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation: none !important; }
-}
 /* No cartão em arco, o selo fica embaixo (em cima o arco cortaria) */
 .cartao .selo-promo.grande { top: auto; bottom: .7rem; left: .7rem; }
 
@@ -523,6 +512,15 @@ dialog.saindo::backdrop { animation: clarear .25s ease both; }
 .galeria-item img, .galeria-item video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
 .galeria-pontos { position: absolute; left: 0; right: 0; bottom: .8rem; display: flex; justify-content: center; gap: 6px; pointer-events: none; }
 .galeria-pontos span { width: 7px; height: 7px; border-radius: 99px; background: rgb(255 252 245 / .65); box-shadow: 0 1px 3px rgb(52 38 26 / .4); transition: width .35s ease, background .35s; }
+.galeria-pontos span { position: relative; pointer-events: auto; cursor: pointer; }
+.galeria-pontos span::before { content: ""; position: absolute; inset: -12px -3px; }
+.galeria-seta { position: absolute; top: 50%; z-index: 2; display: grid; place-items: center; width: 44px; height: 44px; margin-top: -22px; padding: 0; border: 0; border-radius: 50%; background: rgb(255 252 245 / .88); color: var(--cafe); box-shadow: 0 4px 14px rgb(52 38 26 / .25); transition: background .2s, transform .2s; }
+.galeria-seta.anterior { left: .75rem; }
+.galeria-seta.proxima { right: .75rem; }
+.galeria-seta:hover { background: var(--papel); transform: scale(1.08); }
+.galeria-seta:focus-visible { outline: 3px solid var(--rubi); outline-offset: 2px; }
+.visor .galeria-seta:focus-visible { outline-color: var(--papel); }
+.galeria-seta svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .galeria-pontos span.ativo { width: 22px; background: var(--papel); }
 .som { position: absolute; left: .75rem; bottom: 2.1rem; display: inline-flex; align-items: center; gap: .35rem; padding: .3rem .7rem; border-radius: 99px; background: rgb(52 38 26 / .72); color: var(--papel); font-size: .8rem; font-weight: 600; pointer-events: none; }
 .som svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }

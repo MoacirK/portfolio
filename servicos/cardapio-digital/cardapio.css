@@ -123,7 +123,6 @@
 }
 /* telas muito estreitas: o orçamento fica no botão do WhatsApp, no canto */
 @media (max-width: 21.5rem) { .cd .topo__barra .botao[href*="wa.me"] { display: none; } .cd .topo__barra .cd-voltar { font-size: .9rem; } }
-@media (prefers-reduced-motion: reduce) { .cd-tela, .cd-balao { animation: none; } }
 
 /* Janelinha do exemplo: parada na página, aberta por cima dela (cardápio e loja virtual) */
 .janelinha { position: static; display: block; width: 100%; max-width: none; height: auto; max-height: none; margin: 0; padding: 0; border: 0; background: none; color: inherit; overflow: visible; }
@@ -145,4 +144,3 @@
 .janelinha[open] .cd-celular { height: 100%; }
 @keyframes janelinha-abre { from { opacity: 0; transform: translateY(1.5rem) scale(.97); } }
 @keyframes janelinha-fundo { from { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .janelinha[open], .janelinha::backdrop { animation: none; } .janelinha__capa span { transition: none; } }

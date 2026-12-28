@@ -101,7 +101,7 @@ const TRADUCOES_EN = {
   'pf.desc': 'This website. Built from scratch, without frameworks, to show who I am, what I use and what I’ve built.',
   'pf.1': 'In Portuguese and English',
   'pf.2': 'Smooth scrolling and 3D scenes built in code, light on phones',
-  'pf.3': 'Responsive, keyboard accessible and respects reduced motion preferences',
+  'pf.3': 'Responsive and keyboard accessible',
   'fm.video': 'Fundo Mágico demo: the request is sent and the page background changes instantly',
   'cont.wpp': 'Chat now',
   'cont.wpp.aria': 'Chat on WhatsApp',

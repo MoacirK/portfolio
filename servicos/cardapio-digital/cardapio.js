@@ -8,7 +8,6 @@
   const grupos = [...document.querySelectorAll('.cd-grupo')];
   const botao = id('demo-botao');
   const mensagem = id('demo-mensagem');
-  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const TAXA = 5;
   const MAPA = 'maps.google.com/?q=-8.0631,-34.8711'; // ponto de exemplo: a página não pede a localização de ninguém
   const endereco = id('demo-endereco');
@@ -71,13 +70,13 @@
     const atual = a.dataset.ir === nome;
     if (atual === (a.getAttribute('aria-current') === 'true')) return;
     a.setAttribute('aria-current', String(atual));
-    if (atual) a.parentElement.scrollTo({ left: a.offsetLeft - 60, behavior: calmo ? 'auto' : 'smooth' });
+    if (atual) a.parentElement.scrollTo({ left: a.offsetLeft - 60, behavior: 'smooth' });
   });
   let indo = 0;
   abas.forEach((a) => a.addEventListener('click', () => {
     clearTimeout(indo);
     indo = setTimeout(() => { indo = 0; }, 700);
-    lista.scrollTo({ top: grupos.find((g) => g.dataset.grupo === a.dataset.ir).offsetTop, behavior: calmo ? 'auto' : 'smooth' });
+    lista.scrollTo({ top: grupos.find((g) => g.dataset.grupo === a.dataset.ir).offsetTop, behavior: 'smooth' });
     marcarAba(a.dataset.ir);
   }));
   lista.addEventListener('scroll', () => {

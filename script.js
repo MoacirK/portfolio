@@ -34,15 +34,16 @@ for (const chave in ATRIBUTOS) {
 let idioma = 'pt';
 try { idioma = localStorage.getItem('idioma') === 'en' ? 'en' : 'pt'; } catch { /* sem armazenamento */ }
 const FRASES = {
-  pt: ['sites modernos', 'automações em Python', 'chatbots com IA', 'sistemas web'],
-  en: ['modern websites', 'Python automations', 'AI chatbots', 'web systems'],
+  pt: [['sites', 'modernos'], ['automações', 'em Python'], ['chatbots', 'com IA'], ['sistemas', 'web']],
+  en: [['modern', 'websites'], ['Python', 'automations'], ['AI', 'chatbots'], ['web', 'systems']],
 };
 const MENSAGEM = {
   pt: 'Olá, Kauan! Vi seu portfólio e quero pedir um orçamento.',
   en: 'Hi, Kauan! I saw your portfolio and would like a quote.',
 };
-const rotativo = document.getElementById('rotativo');
+const rotativos = $$('.rotativo'), pontoGira = document.querySelector('.hero__fim .ponto');
 let vez = 0;
+const escrever = () => rotativos.forEach((r, i) => { r.textContent = FRASES[idioma][vez][i]; });
 
 function aplicarIdioma() {
   const en = idioma === 'en';
@@ -55,7 +56,7 @@ function aplicarIdioma() {
   });
   $$('[data-whatsapp]').forEach((a) => { a.href = `${a.href.split('?')[0]}?text=${encodeURIComponent(MENSAGEM[idioma])}`; });
   $$('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === idioma)));
-  rotativo.textContent = FRASES[idioma][vez];
+  escrever();
   separarPalavras();
   window.deslize.medir();
 }
@@ -74,16 +75,21 @@ $$('[data-lang]').forEach((b) => b.addEventListener('click', () => {
 }));
 aplicarIdioma();
 
-/* ---------- "Eu crio ...": a frase gira ---------- */
+/* ---------- "Eu faço ...": a frase gira ---------- */
 if (!calmo) {
   setInterval(() => {
-    if (document.hidden || scrollY > innerHeight) return;
-    rotativo.classList.add('troca');
+    // quando a página desce, a bolinha sai daqui: a frase espera
+    if (document.hidden || scrollY > 2 || raiz.classList.contains('abre')) return;
+    rotativos.forEach((r) => r.classList.add('troca'));
     setTimeout(() => {
+      const antes = pontoGira.offsetLeft;
       vez = (vez + 1) % FRASES.pt.length;
-      rotativo.textContent = FRASES[idioma][vez];
-      rotativo.classList.replace('troca', 'chega');
-      requestAnimationFrame(() => requestAnimationFrame(() => rotativo.classList.remove('chega')));
+      escrever();
+      rotativos.forEach((r) => r.classList.replace('troca', 'chega'));
+      requestAnimationFrame(() => requestAnimationFrame(() => rotativos.forEach((r) => r.classList.remove('chega'))));
+      // a bolinha rola até o fim da palavra nova
+      const falta = antes - pontoGira.offsetLeft;
+      pontoGira.animate({ transform: [`translateX(${falta}px)`, 'none'] }, { duration: 420, easing: 'cubic-bezier(.3, 1.3, .5, 1)' }).onfinish = () => dispatchEvent(new Event('bolinha'));
     }, 280);
   }, 2800);
 }

@@ -23,7 +23,7 @@ Mostra quem eu sou, as ferramentas que uso, os projetos publicados e como me con
 - Rolagem fluida, com inércia no computador; no celular vale a do próprio aparelho.
 - Cenas 3D modeladas em código (three.js) e salvas como imagem, com as telas dos projetos nos aparelhos.
 - Português e inglês, com a escolha salva no navegador.
-- Acessível: navegação por teclado, textos alternativos e respeito a quem pede menos movimento no sistema (`prefers-reduced-motion`).
+- Acessível: navegação por teclado e textos alternativos.
 - Leve: HTML, CSS e JavaScript puros, sem frameworks e sem etapa de build. Imagens em WebP e vídeo que só carrega quando aparece na tela.
 
 ## Tecnologias

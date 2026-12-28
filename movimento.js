@@ -26,7 +26,7 @@
     await Promise.race([Promise.all([letra, imagem, espera(1500)]), espera(15000)]);
     await window.deslize.folga();
     try {
-      const bolinha = $('.abertura .ponto'), pula = $('.abertura__pula'), destino = $('.hero__nome .ponto');
+      const bolinha = $('.abertura .ponto'), pula = $('.abertura__pula'), destino = $('.hero__titulo .ponto');
       const a = bolinha.getBoundingClientRect();
       pula.style.animation = 'none';
       const b = bolinha.getBoundingClientRect(), d = destino.getBoundingClientRect(), k = d.width / b.width;
@@ -54,13 +54,14 @@
 
   /* ---------- O Sobre passa por cima do começo e empurra a bolinha até o próprio título ---------- */
   const comeco = $('.hero'), sobre = $('#sobre');
-  const saida = $('.hero__nome .ponto'), chegada = $('#t-sobre .ponto');
+  const saida = $('.hero__titulo .ponto'), chegada = $('#t-sobre .ponto');
   const bola = document.createElement('i');
   bola.className = 'bola ponto';
   bola.setAttribute('aria-hidden', 'true');
   document.body.append(bola);
   let fase = '', deOnde = null, medida = null;
   const fotoTopo = $('.hero__foto');
+  addEventListener('bolinha', () => { medida = null; }); // a frase mudou de tamanho: mede de novo de onde ela sai
   function mudarFase(f) {
     if (f === fase) return;
     fase = f;

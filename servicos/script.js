@@ -1,5 +1,4 @@
 const WHATSAPP_NUMBER = '5587996211083';
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 document.documentElement.classList.add('js');
 const { lugar } = window.deslize;
@@ -114,8 +113,8 @@ function medirMockups() {
 medirMockups();
 window.addEventListener('resize', medirMockups);
 
-/* Interação com o mouse (só com mouse e sem pedido de menos movimento) */
-if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reducedMotion.matches) {
+/* Interação com o mouse (só com mouse) */
+if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
   const raiz = document.documentElement;
   const luz = document.querySelector('.luz-fundo');
   const retrato = document.querySelector('.retrato');
@@ -166,7 +165,7 @@ if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reducedM
 
 /* Como funciona: cada etapa surge conforme a página desce */
 const etapas = document.querySelector('.etapas');
-if (etapas && !reducedMotion.matches) {
+if (etapas) {
   const itens = Array.from(etapas.children);
   let emLinha = false, ultima = null;
   etapas.classList.add('is-sequencia');
@@ -194,7 +193,7 @@ if (etapas && !reducedMotion.matches) {
 
 /* Entrada suave das seções */
 const revealItems = document.querySelectorAll('[data-reveal]');
-if ('IntersectionObserver' in window && !reducedMotion.matches) {
+if ('IntersectionObserver' in window) {
   // cartões da mesma grade entram em cascata: 0, 100, 200 e 300 ms
   revealItems.forEach((el) => {
     const irmaos = [...el.parentElement.children].filter((c) => c.hasAttribute('data-reveal'));
@@ -224,7 +223,7 @@ addEventListener('desliza', ({ detail: d }) => { barraLeitura.style.transform = 
 /* Preços que sobem de 0 até o valor quando o cartão aparece */
 const contadores = document.querySelectorAll('.conta');
 const formatar = new Intl.NumberFormat('pt-BR').format;
-if ('IntersectionObserver' in window && !reducedMotion.matches) {
+if ('IntersectionObserver' in window) {
   const animar = (el) => {
     const alvo = Number(el.dataset.alvo);
     const inicio = performance.now();
@@ -264,7 +263,6 @@ document.querySelectorAll('.plano, .regra, .solucao, .inclui').forEach((cartao) 
   const area = svg.parentElement;
   const total = caminho.getTotalLength();
   caminho.style.strokeDasharray = total;
-  if (reducedMotion.matches) { caminho.style.strokeDashoffset = 0; return; }
   let antes = -1;
   addEventListener('desliza', ({ detail: { y, vh } }) => {
     const r = lugar(area), p = Math.min(1, Math.max(0, (vh - r.y + y) / (vh * 0.6 + r.h * 0.5)));
@@ -318,7 +316,7 @@ document.querySelectorAll('.plano, .regra, .solucao, .inclui').forEach((cartao) 
   const caixa = document.getElementById('exemplos');
   if (!caixa) return;
   const fotos = [...caixa.querySelectorAll('img')], nomes = [...caixa.querySelectorAll('button')];
-  let atual = 0, vez = 0, escolhido = matchMedia('(prefers-reduced-motion: reduce)').matches, naTela = false;
+  let atual = 0, vez = 0, escolhido = false, naTela = false;
   function mostrar(n) {
     atual = n;
     fotos.forEach((f, i) => { f.loading = 'eager'; f.classList.toggle('is-atual', i === n); f.setAttribute('aria-hidden', i !== n); });
@@ -335,7 +333,6 @@ document.querySelectorAll('.plano, .regra, .solucao, .inclui').forEach((cartao) 
 
 /* Sistemas nos cartões: a planilha é preenchida, a conversa anda e as barras sobem enquanto aparecem na tela */
 (function () {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   document.querySelectorAll('.sist').forEach((caixa) => {
     const itens = [...caixa.querySelectorAll('.sist--planilha li, .sist__conversa p, .sist__barras i')];
     const barras = caixa.classList.contains('sist--painel'), conversa = caixa.classList.contains('sist--chat');
@@ -360,30 +357,3 @@ document.querySelectorAll('.plano, .regra, .solucao, .inclui').forEach((cartao) 
   const hero = document.querySelector('.hero'), folha = document.getElementById('tipos');
   addEventListener('desliza', ({ detail: { y } }) => hero.classList.toggle('parado', y >= lugar(folha).y));
 })();
-
-/* Dúvidas: a caixa abre e fecha suave; um novo toque no meio do caminho inverte dali mesmo */
-if (!reducedMotion.matches) document.querySelectorAll('details').forEach((caixa) => {
-  const titulo = caixa.querySelector('summary'), resposta = titulo.nextElementSibling;
-  let anima = null;
-  titulo.addEventListener('click', (event) => {
-    event.preventDefault();
-    const abrir = !caixa.open || caixa.classList.contains('fechando');
-    const de = caixa.offsetHeight, visivel = anima ? getComputedStyle(resposta).opacity : abrir ? 0 : 1;
-    anima?.forEach((a) => a.cancel());
-    caixa.open = true;
-    caixa.classList.toggle('fechando', !abrir);
-    const borda = caixa.offsetHeight - caixa.clientHeight;
-    const ate = abrir ? caixa.offsetHeight : titulo.offsetHeight + borda;
-    const tempo = { duration: abrir ? 420 : 320, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'forwards' };
-    caixa.style.overflow = 'hidden';
-    const desta = anima = [
-      caixa.animate({ height: [`${de}px`, `${ate}px`] }, tempo),
-      resposta.animate({ opacity: [visivel, abrir ? 1 : 0], transform: abrir ? ['translateY(-.6rem)', 'none'] : ['none', 'translateY(-.6rem)'] }, tempo),
-    ];
-    desta[0].onfinish = () => {
-      if (!abrir) caixa.open = false;
-      caixa.classList.remove('fechando'); caixa.style.overflow = '';
-      desta.forEach((a) => a.cancel()); anima = null;
-    };
-  });
-});

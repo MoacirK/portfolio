@@ -181,7 +181,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-  <link rel="preload" as="style" href="style.css?v=20261226g">
+  <link rel="preload" as="style" href="style.css?v=20261228e">
   <link rel="preload" as="image" href="assets/kauan-meio.webp" fetchpriority="high">
   <style>
     :root { --ceu: linear-gradient(#2F8FE0, #BFE1FA); }
@@ -210,7 +210,7 @@
     if (location.hash.length > 1) {
       window.secaoInicial = location.hash;
       history.replaceState(null, '', location.pathname + location.search);
-    } else if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    } else {
       // saudação de entrada pela hora de quem abriu
       (function (h, raiz) {
         raiz.dataset.periodo = h >= 5 && h < 12 ? 'dia' : h >= 12 && h < 18 ? 'tarde' : 'noite';
@@ -218,10 +218,10 @@
       })(new Date().getHours(), document.documentElement);
     }
   </script>
-  <script src="../deslize.js?v=20261226a" defer></script>
-  <script src="script.js?v=20261226g" defer></script>
-  <script src="../topo-whatsapp.js?v=20261226c" defer></script>
-  <script src="../navegador-app.js?v=20261226a" defer></script>
+  <script src="../deslize.js?v=20261228e" defer></script>
+  <script src="script.js?v=20261228e" defer></script>
+  <script src="../topo-whatsapp.js?v=20261228e" defer></script>
+  <script src="../navegador-app.js?v=20261228e" defer></script>
 </head>
 <body>
   <div class="carga" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><linearGradient id="verde-carga" x1="1" y1="0" x2="0" y2="1"><stop stop-color="#8BFF93"/><stop offset=".5" stop-color="#2DF240"/><stop offset="1" stop-color="#0FA628"/></linearGradient></defs><rect x="1" y="1" width="98" height="98" rx="25" fill="#06080E" stroke="#fff" stroke-opacity=".2" stroke-width="1.600"/><g transform="translate(12.500 12.500) scale(.75)"><path fill="#fff" d="M6 18H20V82H6ZM23.500 59 31 47.700 52 82H38ZM36 18H50L70 50 58.900 54.600ZM80 18H94V82H80Z"/><path fill="url(#verde-carga)" d="M20 46V67L50 18H36ZM59 54 80 18H94L66 66Z"/></g></svg><span class="carga__linha"><i></i></span><span>Carregando…</span></div>
@@ -251,7 +251,7 @@
     })(document.documentElement);
   </script>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261226g">
+  <link rel="stylesheet" href="style.css?v=20261228e">
   <div class="saudacao" aria-hidden="true"><i></i><p></p></div>
   <script>
     (function (p) {
@@ -313,10 +313,6 @@
             <span class="retrato__disco" aria-hidden="true"></span>
             <span class="retrato__foto"><img src="assets/kauan-meio.webp" alt="Retrato de Kauan Moacir" width="1160" height="1200" fetchpriority="high"></span>
             <span class="retrato__selo">Ver portfólio <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
-          </a>
-          <a class="cartao-flutuante" href="#clientes">
-            <img src="assets/cliente-pointbeauty-celular.webp" alt="" width="390" height="2800">
-            <span><small>Projeto recente</small><strong>Point Beauty</strong><em>Vitrine com pedido no WhatsApp</em></span>
           </a>
         </div>
       </div>
