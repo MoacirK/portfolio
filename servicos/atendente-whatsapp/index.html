@@ -117,8 +117,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css?v=20261228e">
   <link rel="stylesheet" href="../cardapio-digital/cardapio.css?v=20261228e">
-  <link rel="stylesheet" href="atendente.css?v=20261229a">
-  <script src="atendente.js?v=20261229a" defer></script>
+  <link rel="stylesheet" href="atendente.css?v=20261229b">
+  <script src="atendente.js?v=20261229b" defer></script>
   <script src="../../deslize.js?v=20261228e" defer></script>
   <script src="../../topo-whatsapp.js?v=20261228e" defer></script>
   <script src="../../navegador-app.js?v=20261228e" defer></script>
@@ -145,13 +145,14 @@
         </div>
 
         <div class="at-demo">
-          <p class="cd-demo__dica" id="at-dica">Teste: toque em uma pergunta</p>
+          <p class="cd-demo__dica" id="at-dica">Escreva como se fosse o cliente</p>
           <div class="at-celular" role="group" aria-labelledby="at-dica">
             <div class="at-barra"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#d5e8ea"/><path d="M9 14c-3 6-2 13 2 14l4-12zM35 14c3 6 2 13-2 14l-4-12z" fill="#8a5a22"/><path d="M12 19c0-7 4-10 10-10s10 3 10 10v7c0 6-4 10-10 10s-10-4-10-10z" fill="#c98a3f"/><ellipse cx="22" cy="28" rx="6" ry="5" fill="#f3dfc2"/><circle cx="17.5" cy="20" r="1.7" fill="#12343b"/><circle cx="26.5" cy="20" r="1.7" fill="#12343b"/><ellipse cx="22" cy="25.5" rx="2.4" ry="1.7" fill="#12343b"/><circle cx="15" cy="9" r="4" fill="#fff"/><circle cx="20" cy="7" r="5" fill="#fff"/><circle cx="26" cy="8" r="4" fill="#fff"/></svg><p><b>Banho e Tosa Caramelo</b><small>atendimento automático</small></p><button type="button" id="at-nova" hidden>Recomeçar</button></div>
             <div class="at-papo" id="at-papo" role="log" tabindex="0" aria-label="Conversa"><p class="at-b">Olá! Aqui é o atendimento do Banho e Tosa Caramelo. Como posso ajudar?</p></div>
             <div class="at-perguntas" id="at-perguntas"></div>
+            <form class="at-form" id="at-form"><input id="at-campo" type="text" maxlength="300" autocomplete="off" enterkeyhint="send" placeholder="Escreva sua pergunta" aria-label="Sua pergunta" aria-describedby="at-nota"><button type="submit" aria-label="Enviar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 20 4l-4 16-4-6z"/></svg></button></form>
           </div>
-          <p class="cd-demo__nota">Empresa inventada. As respostas foram gravadas do sistema funcionando.</p>
+          <p class="cd-demo__nota" id="at-nota">Empresa inventada. O que você escreve vai para a IA do Google e é respondido na hora: não coloque dados pessoais.</p>
         </div>
 
         <div class="at-dono">
@@ -201,6 +202,7 @@
           <p>A IA sugere, mas quem decide é uma etapa de código em <strong>JavaScript</strong>. Ela compara a resposta com as linhas apontadas e barra o que não bate. </p>
           <p>Assunto de fora, como "quanto é 2 mais 2?", recebe uma recusa educada. Pedido de chave, senha ou para ignorar as regras também, e o dono não é incomodado. As chaves de acesso nunca são enviadas para a IA, então ela não tem como revelar.</p>
           <p>As regras têm 14 testes automáticos. Se a IA sair do ar, o cliente recebe um aviso de que a equipe vai responder e a conversa fica anotada.</p>
+          <p>Aqui no site, as perguntas prontas mostram respostas gravadas. O que você escreve passa por um servidor na <strong>Vercel</strong>, com as mesmas regras e uma cópia da planilha, e com limite de mensagens por visitante.</p>
           <p><strong>O que esta demonstração ainda não faz:</strong> ela simula o WhatsApp. Em um projeto de verdade, entra a ligação com a plataforma oficial da Meta e o aviso para o dono chega por mensagem.</p>
         </div>
       </div>

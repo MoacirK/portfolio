@@ -114,7 +114,7 @@ const TRADUCOES_EN = {
   'at.antes.d': 'A workflow that only summarized form requests and saved them to a spreadsheet. When two arrived together, one erased the other.',
   'at.agora.d': 'It talks to the customer, remembers the topic, refuses unrelated questions and only calls the owner when needed. Simultaneous requests are all saved.',
   'at.titulo': 'WhatsApp assistant',
-  'at.desc': 'It answers customers using the company’s own data and calls the owner when it doesn’t know. The demo (in Portuguese) simulates the WhatsApp of a made-up pet shop, with answers recorded from the working system.',
+  'at.desc': 'It answers customers using the company’s own data and calls the owner when it doesn’t know. In the demo (in Portuguese), you write as a customer of a made-up pet shop and see what would reach the owner.',
   'at.1': 'n8n workflow with Gemini and Google Sheets',
   'at.2': 'Prices, numbers and links are checked before replying',
   'at.3': 'Refuses off-topic questions and attempts to bypass its rules',

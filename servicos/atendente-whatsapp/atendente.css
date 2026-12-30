@@ -20,11 +20,21 @@
 .at-pontos i:nth-child(2) { animation-delay: .15s; }
 .at-pontos i:nth-child(3) { animation-delay: .3s; }
 @keyframes at-pisca { 50% { opacity: .25; } }
-.at-perguntas { display: flex; flex-wrap: wrap; gap: .45rem; padding: .8rem .8rem 1rem; border-top: 1px solid rgb(18 52 59 / .14); background: #fff; }
+.at-perguntas { display: flex; flex-wrap: wrap; gap: .45rem; padding: .7rem .8rem .2rem; border-top: 1px solid rgb(18 52 59 / .14); background: #fff; }
+.at-perguntas:not(:empty) + .at-form { border-top: 0; }
 .at-perguntas:empty { display: none; }
 .at-perguntas button { min-height: 2.6rem; padding: .4rem .8rem; border: 1px solid #0F6B75; border-radius: 1rem; background: #fff; color: #0B545C; font: 600 .84rem/1.25 var(--corpo); text-align: left; cursor: pointer; }
 .at-perguntas button:hover { background: #E3F1F2; }
 .at-perguntas[inert] { opacity: .5; }
+.at-perguntas button:nth-child(n + 4) { display: none; }
+.at-form { display: flex; gap: .5rem; padding: .7rem .8rem 1rem; border-top: 1px solid rgb(18 52 59 / .14); background: #fff; }
+.at-form input { flex: 1; min-width: 0; min-height: 2.9rem; padding: .4rem 1rem; border: 1.5px solid #6E9095; border-radius: 1.45rem; background: #fff; color: var(--tinta); font: 500 1rem var(--corpo); }
+.at-form input::placeholder { color: #55737A; }
+.at-form button { flex: none; display: grid; place-items: center; width: 2.9rem; height: 2.9rem; padding: 0; border: 0; border-radius: 50%; background: #0F6B75; cursor: pointer; }
+.at-form button svg { width: 1.3rem; height: 1.3rem; fill: #fff; }
+.at-form.is-ocupado button { opacity: .5; }
+.at-form :focus-visible { outline: 3px solid #C98A3F; outline-offset: 2px; }
+.at-erro { color: #9A2B12; font-weight: 600; }
 
 .at-dono h2 { margin-bottom: .9rem; font-size: 1.35rem; }
 .at-dono ul { display: grid; gap: .6rem; margin: 0; padding: 0; list-style: none; }
