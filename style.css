@@ -646,3 +646,5 @@ html:not(.mov) .palco__tela { padding-bottom: clamp(2.5rem, 6vw, 5rem); }
   .topo__servicos { display: none; }
   .menu .menu__servicos, .topo--limpo .menu .menu__servicos { display: flex; align-items: center; justify-content: space-between; margin-top: .5rem; padding-inline: 1.1rem; background: var(--ponto); color: var(--tinta); }
 }
+.pf__link { justify-self: center; display: block; }
+.pf .acoes { margin-top: 1.8rem; }
